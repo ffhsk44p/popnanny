@@ -39,6 +39,14 @@ a{color:var(--ink)}
 .big{font-family:Bagel,Nunito,sans-serif;font-size:2.3rem;line-height:1;font-variant-numeric:tabular-nums}
 .big.pulse{animation:pulse .35s}
 @keyframes pulse{50%{transform:scale(1.12)}}
+.stage svg.bucket.hop{animation:hop .22s ease-out}
+@keyframes hop{35%{transform:translateY(-6px) scale(1.03,.96)}70%{transform:translateY(1px) scale(.98,1.02)}}
+.tally{position:absolute;right:-4%;top:6%;z-index:3;background:var(--paper);border:3px solid var(--ink);border-radius:50%;width:88px;height:88px;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:3px 3px 0 var(--ink);transform:rotate(8deg);text-align:center;line-height:1}
+.tally b{font-family:'Bagel Fat One',system-ui,sans-serif;font-weight:400;font-size:26px;color:var(--ink)}
+.tally span{font-size:11px;font-weight:800;color:var(--ink);margin-top:3px;max-width:70px}
+.tally small{font-size:11px;font-weight:700;color:var(--ink);opacity:.7;margin-top:2px}
+.tally.bump{animation:bump .25s}
+@keyframes bump{50%{transform:rotate(8deg) scale(1.15)}}
 .lbl{font-size:.85rem;font-weight:700}
 .status{text-align:center;font-weight:800;font-size:1.15rem;min-height:1.6em;margin:10px 0 6px}
 .thr-note{text-align:center;font-size:.85rem;margin:-4px 0 8px}
@@ -92,7 +100,7 @@ footer p{margin:.3em 0}
 #alarm h2{font-family:Bagel,Nunito,sans-serif;font-weight:400;font-size:3rem;margin:.2em 0;line-height:1.05}
 #alarm button{background:#fff;color:var(--red);font-family:Bagel,Nunito,sans-serif;font-size:1.4rem;margin-top:18px;padding:16px 34px;border-radius:18px;border:3px solid var(--ink);box-shadow:0 6px 0 var(--ink)}
 @keyframes blink{from{background:var(--red)}to{background:#B0221A}}
-@media (prefers-reduced-motion:reduce){#alarm{animation:none}.big.pulse{animation:none}}
+@media (prefers-reduced-motion:reduce){#alarm{animation:none}.big.pulse,.tally.bump,.stage svg.bucket.hop{animation:none}}
 </style>
 </head>
 <body>
@@ -117,6 +125,7 @@ footer p{margin:.3em 0}
           <circle id="pr" cx="178" cy="162" r="5" fill="#1F2A55"/>
         </g>
       </svg>
+    <div class="tally" id="tally" aria-live="off"><b id="tP">0</b><span id="tL" data-i="tallyPops">pops</span><small id="tN"></small></div>
     <div class="label"><div class="big" id="risk">0</div><div class="lbl" data-i="riskLbl">% burn risk</div></div>
   </div>
   <div class="status" id="status" aria-live="polite">Ready</div>
@@ -222,6 +231,6 @@ footer p{margin:.3em 0}
   <button id="ack" data-i="ack">Stopped</button>
 </div>
 
-<script src="app.js?v=6" defer></script>
+<script src="app.js?v=7" defer></script>
 </body>
 </html>
