@@ -6,8 +6,8 @@ const store = {
 };
 
 const L = {
- en: {sub:'Put your phone 30–50 cm from the microwave door, tap Start, then start the microwave.', riskLbl:'% burn risk', pops:'pops', rate:'pops/s', gap:'s quiet', start:'Start listening', stopBtn:'Stop', ready:'Ready', how:'How did it turn out?', fbRaw:'Lots unpopped', fbOk:'Perfect', fbBurnt:'Burnt', fbHint:'Your answer adjusts the threshold a little for next time.', thrQ:'How much risk will you take?', scaleLo:'Careful<br>(more unpopped)', scaleHi:'Max pop<br>(may burn)', settings:'Settings', sens:'Pop sensitivity', sensHint:'Raise it if pops are missed, lower it if kitchen noise counts as pops.', hook:'Home Assistant webhook (optional)', hookHint:'Gets a POST with the risk when the alarm goes off. Stored only in this browser.', reset:'Reset learning', privacy:'Sound is processed only on your phone. Nothing is stored or sent, except the webhook if you add one.', stop:'Stop the microwave!', ack:'Stopped', careful:'careful', normal:'normal', max:'max pop', noMic:'No microphone access. Allow the microphone for this page and try again.', learning:'Learning background noise …', starting:'Popping is starting …', waiting:'Waiting for pops …', popping:'Popping', done:'Done!', alarmTxt:' % burn risk · ', fbKeep:'Great! Threshold kept.', fbAdj:'Threshold adjusted to ', modeQ:'Pick your popping style', mSafe:'Safe Nanny', mSafeD:'Never burnt, a few unpopped', mClassic:'Movie Night', mClassicD:'Balanced', mDare:'Daredevil', mDareD:'Every last kernel', mSmart:'Smart', mSmartD:'Learns from your feedback', thrQ:'Fine-tune burn-risk threshold', autoSens:'Auto-tune listening', poppedLbl:'popped (est.)', qualLbl:'listening', wakeLbl:'screen', wakeHint:'Keep this screen open while popping – PopNanny keeps it awake for you.', qGood:'good', qOk:'ok', qWeak:'weak', qWeakMsg:'Weak signal – move the phone closer to the microwave door.', wakeOn:'awake', wakeOff:'may sleep', wakeOffMsg:'Your browser can’t keep the screen on – turn off auto-lock while popping.', hintSafe:'Stops early. You may get a few unpopped kernels, but never a burnt bag.', hintClassic:'The sweet spot for most microwaves.', hintDare:'Waits for the very last pops. Living dangerously.', hintSmart:'Starts balanced and adjusts to your microwave from your feedback.', pauseBtn:'⏸ Pause', resumeBtn:'▶ Resume', cancelBtn:'⏹ Cancel', again:'🍿 New bag', newBag:'🍿 New bag', paused:'Paused', alarmAt:'Alarm at', sponsorBy:'Tonight’s popcorn is brought to you by', partner:'Popcorn brand? Partner with PopNanny'},
- nb: {sub:'Legg telefonen 30–50 cm fra ovnsdøra, trykk Start, og start mikrobølgeovnen.', riskLbl:'% brennrisiko', pops:'popp', rate:'popp/s', gap:'s stille', start:'Start lytting', stopBtn:'Stopp', ready:'Klar', how:'Hvordan ble det?', fbRaw:'Mye upoppet', fbOk:'Perfekt', fbBurnt:'Svidd', fbHint:'Svaret justerer terskelen litt for neste gang.', thrQ:'Hvor mye risiko tar du?', scaleLo:'Forsiktig<br>(mer upoppet)', scaleHi:'Maks popp<br>(kan svi seg)', settings:'Innstillinger', sens:'Følsomhet for popp', sensHint:'Øk hvis den ikke hører poppene, senk hvis den teller kjøkkenlyd.', hook:'Home Assistant-webhook (valgfritt)', hookHint:'Får et POST-kall med risiko når alarmen går. Lagres bare i denne nettleseren.', reset:'Nullstill læring', privacy:'Lyden behandles bare på telefonen din. Ingenting lagres eller sendes, bortsett fra webhook hvis du legger inn en.', stop:'Stopp ovnen!', ack:'Stoppet', careful:'forsiktig', normal:'normal', max:'maks popp', noMic:'Fikk ikke tilgang til mikrofonen. Tillat mikrofon for denne siden og prøv igjen.', learning:'Lærer bakgrunnslyden …', starting:'Poppingen starter …', waiting:'Venter på popp …', popping:'Popper', done:'Ferdig!', alarmTxt:' % brennrisiko · ', fbKeep:'Flott! Terskelen beholdes.', fbAdj:'Terskelen er justert til ', modeQ:'Velg poppestil', mSafe:'Bestemor', mSafeD:'Aldri svidd, litt upoppet', mClassic:'Kinokveld', mClassicD:'Balansert', mDare:'Våghals', mDareD:'Hvert eneste korn', mSmart:'Smart', mSmartD:'Lærer av svarene dine', thrQ:'Finjuster terskelen for brennrisiko', autoSens:'Automatisk justering av lyttingen', poppedLbl:'poppet (anslag)', qualLbl:'lytting', wakeLbl:'skjerm', wakeHint:'Hold skjermen åpen mens det popper – PopNanny holder den våken for deg.', qGood:'god', qOk:'ok', qWeak:'svak', qWeakMsg:'Svakt signal – flytt telefonen nærmere ovnsdøra.', wakeOn:'våken', wakeOff:'kan sovne', wakeOffMsg:'Nettleseren kan ikke holde skjermen på – slå av automatisk skjermlås mens det popper.', hintSafe:'Stopper tidlig. Kanskje noen upoppede korn, men aldri en svidd pose.', hintClassic:'Det beste kompromisset for de fleste ovner.', hintDare:'Venter på de aller siste poppene. Lever farlig.', hintSmart:'Starter balansert og tilpasser seg ovnen din ut fra svarene dine.', pauseBtn:'⏸ Pause', resumeBtn:'▶ Fortsett', cancelBtn:'⏹ Avbryt', again:'🍿 Ny pose', newBag:'🍿 Ny pose', paused:'Pause', alarmAt:'Alarm ved', sponsorBy:'Kveldens popcorn er levert av', partner:'Popcornmerke? Bli partner med PopNanny'}
+ en: {sub:'Put your phone 30–50 cm from the microwave door, tap Start, then start the microwave.', riskLbl:'% burn risk', pops:'pops', rate:'pops/s', gap:'s quiet', start:'Start listening', stopBtn:'Stop', ready:'Ready', how:'How did it turn out?', fbRaw:'Lots unpopped', fbOk:'Perfect', fbBurnt:'Burnt', fbHint:'Your answer adjusts the threshold a little for next time.', thrQ:'How much risk will you take?', scaleLo:'Careful<br>(more unpopped)', scaleHi:'Max pop<br>(may burn)', settings:'Settings', sens:'Pop sensitivity', sensHint:'Raise it if pops are missed, lower it if kitchen noise counts as pops.', hook:'Home Assistant webhook (optional)', hookHint:'Gets a POST with the risk when the alarm goes off. Stored only in this browser.', reset:'Reset learning', privacy:'Sound is processed only on your phone. Nothing is stored or sent, except the webhook if you add one.', stop:'Stop the microwave!', ack:'Stopped', careful:'careful', normal:'normal', max:'max pop', noMic:'No microphone access. Allow the microphone for this page and try again.', learning:'Learning background noise …', starting:'Popping is starting …', waiting:'Waiting for pops …', popping:'Popping', done:'Done!', alarmTxt:' % burn risk · ', fbKeep:'Great! Threshold kept.', fbAdj:'Threshold adjusted to ', modeQ:'Pick your popping style', mSafe:'Safe Nanny', mSafeD:'Never burnt, a few unpopped', mClassic:'Movie Night', mClassicD:'Balanced', mDare:'Daredevil', mDareD:'Every last kernel', mSmart:'Smart', mSmartD:'Learns from your feedback', thrQ:'Fine-tune burn-risk threshold', autoSens:'Auto-tune listening', poppedLbl:'popped (est.)', qualLbl:'listening', wakeLbl:'screen', wakeHint:'Keep this screen open while popping – PopNanny keeps it awake for you.', qGood:'good', qOk:'ok', qWeak:'weak', qWeakMsg:'Weak signal – move the phone closer to the microwave door.', wakeOn:'awake', wakeOff:'may sleep', wakeOffMsg:'Your browser can’t keep the screen on – turn off auto-lock while popping.', hintSafe:'Stops early. You may get a few unpopped kernels, but never a burnt bag.', hintClassic:'The sweet spot for most microwaves.', hintDare:'Waits for the very last pops. Living dangerously.', hintSmart:'Starts balanced and adjusts to your microwave from your feedback.', pauseBtn:'⏸ Pause', resumeBtn:'▶ Resume', cancelBtn:'⏹ Cancel', again:'🍿 New bag', newBag:'🍿 New bag', paused:'Paused', nerdT:'My setup (optional, for nerds)', nerdHint:'Not needed to get started. PopNanny learns separately for each microwave and popcorn you set up here.', sBrand:'Popcorn brand', sBag:'Bag size', sOven:'Microwave brand', sWatt:'Power', unknown:'Don’t know', bagStd:'Standard', bagLarge:'Large / family', profile:'Profile', history:'Your last bags', hWhen:'When', hMode:'Mode', hPops:'Pops', hTime:'Time', hResult:'Result', noHist:'No bags yet.', rOk:'Perfect', rBurnt:'Burnt', rRaw:'Unpopped', rNone:'–', defaultProf:'Standard', alarmAt:'Alarm at', sponsorBy:'Tonight’s popcorn is brought to you by', partner:'Popcorn brand? Partner with PopNanny'},
+ nb: {sub:'Legg telefonen 30–50 cm fra ovnsdøra, trykk Start, og start mikrobølgeovnen.', riskLbl:'% brennrisiko', pops:'popp', rate:'popp/s', gap:'s stille', start:'Start lytting', stopBtn:'Stopp', ready:'Klar', how:'Hvordan ble det?', fbRaw:'Mye upoppet', fbOk:'Perfekt', fbBurnt:'Svidd', fbHint:'Svaret justerer terskelen litt for neste gang.', thrQ:'Hvor mye risiko tar du?', scaleLo:'Forsiktig<br>(mer upoppet)', scaleHi:'Maks popp<br>(kan svi seg)', settings:'Innstillinger', sens:'Følsomhet for popp', sensHint:'Øk hvis den ikke hører poppene, senk hvis den teller kjøkkenlyd.', hook:'Home Assistant-webhook (valgfritt)', hookHint:'Får et POST-kall med risiko når alarmen går. Lagres bare i denne nettleseren.', reset:'Nullstill læring', privacy:'Lyden behandles bare på telefonen din. Ingenting lagres eller sendes, bortsett fra webhook hvis du legger inn en.', stop:'Stopp ovnen!', ack:'Stoppet', careful:'forsiktig', normal:'normal', max:'maks popp', noMic:'Fikk ikke tilgang til mikrofonen. Tillat mikrofon for denne siden og prøv igjen.', learning:'Lærer bakgrunnslyden …', starting:'Poppingen starter …', waiting:'Venter på popp …', popping:'Popper', done:'Ferdig!', alarmTxt:' % brennrisiko · ', fbKeep:'Flott! Terskelen beholdes.', fbAdj:'Terskelen er justert til ', modeQ:'Velg poppestil', mSafe:'Bestemor', mSafeD:'Aldri svidd, litt upoppet', mClassic:'Kinokveld', mClassicD:'Balansert', mDare:'Våghals', mDareD:'Hvert eneste korn', mSmart:'Smart', mSmartD:'Lærer av svarene dine', thrQ:'Finjuster terskelen for brennrisiko', autoSens:'Automatisk justering av lyttingen', poppedLbl:'poppet (anslag)', qualLbl:'lytting', wakeLbl:'skjerm', wakeHint:'Hold skjermen åpen mens det popper – PopNanny holder den våken for deg.', qGood:'god', qOk:'ok', qWeak:'svak', qWeakMsg:'Svakt signal – flytt telefonen nærmere ovnsdøra.', wakeOn:'våken', wakeOff:'kan sovne', wakeOffMsg:'Nettleseren kan ikke holde skjermen på – slå av automatisk skjermlås mens det popper.', hintSafe:'Stopper tidlig. Kanskje noen upoppede korn, men aldri en svidd pose.', hintClassic:'Det beste kompromisset for de fleste ovner.', hintDare:'Venter på de aller siste poppene. Lever farlig.', hintSmart:'Starter balansert og tilpasser seg ovnen din ut fra svarene dine.', pauseBtn:'⏸ Pause', resumeBtn:'▶ Fortsett', cancelBtn:'⏹ Avbryt', again:'🍿 Ny pose', newBag:'🍿 Ny pose', paused:'Pause', nerdT:'Mitt oppsett (valgfritt, for nerder)', nerdHint:'Trengs ikke for å komme i gang. PopNanny lærer for hver mikrobølgeovn og popcorntype du legger inn her.', sBrand:'Popcornmerke', sBag:'Posestørrelse', sOven:'Mikrobølgeovn (merke)', sWatt:'Effekt', unknown:'Vet ikke', bagStd:'Vanlig', bagLarge:'Stor / familie', profile:'Profil', history:'Dine siste poser', hWhen:'Når', hMode:'Modus', hPops:'Popp', hTime:'Tid', hResult:'Resultat', noHist:'Ingen poser ennå.', rOk:'Perfekt', rBurnt:'Svidd', rRaw:'Upoppet', rNone:'–', defaultProf:'Standard', alarmAt:'Alarm ved', sponsorBy:'Kveldens popcorn er levert av', partner:'Popcornmerke? Bli partner med PopNanny'}
 };
 const lang = /^(nb|no|nn)/i.test(navigator.language || '') ? 'nb' : 'en';
 const T = L[lang];
@@ -19,7 +19,13 @@ $('go').textContent = T.start; $('status').textContent = T.ready;
 const thr = $('thr'), sens = $('sens'), hook = $('hook'), autosens = $('autosens');
 const MODES = { safe:35, classic:55, dare:75, smart:55 };
 let mode = store.get('mode', 'classic'); if (!MODES[mode]) mode = 'classic';
-const offsets = store.get('offsets', {});              // læring per modus
+// Oppsett (valgfritt): læringen lagres per profil = ovn + effekt + popcorn + pose
+const setup = store.get('setup', {brand:'', oven:'', watt:'', bag:''});
+const profKey = () => [setup.oven, setup.watt, setup.brand, setup.bag].map(x => (x || '').trim().toLowerCase()).join('|');
+const allOffsets = store.get('offsetsByProfile', {});
+const legacy = store.get('offsets', null); if (legacy && !allOffsets['|||']) { allOffsets['|||'] = legacy; }
+let offsets = allOffsets[profKey()] || (allOffsets[profKey()] = {});
+const saveOffsets = () => { allOffsets[profKey()] = offsets; store.set('offsetsByProfile', allOffsets); };
 const modeThr = m => Math.max(20, Math.min(90, MODES[m] + (offsets[m] || 0)));
 sens.value = store.get('sens', 5); hook.value = store.get('hook', ''); autosens.checked = store.get('autosens', true);
 const thrText = v => v < 40 ? T.careful : v < 65 ? T.normal : T.max;
@@ -32,7 +38,7 @@ function setMode(m, keepThr){
   showThr();
 }
 document.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => { setMode(b.dataset.mode); burst(18); });
-thr.oninput = () => { offsets[mode] = +thr.value - MODES[mode]; store.set('offsets', offsets); showThr(); };
+thr.oninput = () => { offsets[mode] = +thr.value - MODES[mode]; saveOffsets(); showThr(); };
 sens.oninput = () => { store.set('sens', +sens.value); $('sensv').textContent = sens.value; sendSens(); };
 autosens.onchange = () => { store.set('autosens', autosens.checked); sens.disabled = autosens.checked; sendSens(); };
 sens.disabled = autosens.checked;
@@ -135,7 +141,14 @@ async function start(){
   timer = setInterval(tick, 100);
 }
 
+function logRun(){
+  if (!ctx || pops.length < 8) return;
+  const runs = store.get('runs', []);
+  runs.push({t: Date.now(), mode, pops: pops.length, secs: Math.round((pops[pops.length - 1] || t0) - t0), prof: profKey(), fb: null});
+  store.set('runs', runs.slice(-30)); drawHist();
+}
 function stop(showFb){
+  if (running) logRun();
   running = false; clearInterval(timer); stopAlarm();
   try{ node?.disconnect(); stream?.getTracks().forEach(t => t.stop()); ctx?.close(); }catch(e){}
   try{ wakeLock?.release(); }catch(e){} $('wake').textContent = '–';
@@ -225,13 +238,13 @@ $('pause').onclick = () => {
 document.querySelectorAll('[data-fb]').forEach(b => b.onclick = () => {
   const fb = b.dataset.fb, step = mode === 'smart' ? 5 : 3;
   const d = fb === 'burnt' ? -step : fb === 'raw' ? step : 0;
-  offsets[mode] = Math.max(-30, Math.min(30, (offsets[mode] || 0) + d)); store.set('offsets', offsets);
+  offsets[mode] = Math.max(-30, Math.min(30, (offsets[mode] || 0) + d)); saveOffsets();
   thr.value = modeThr(mode); showThr();
-  const hist = store.get('hist', []); hist.push({t: Date.now(), fb, mode, thr: +thr.value}); store.set('hist', hist.slice(-50));
+  const runs = store.get('runs', []); if (runs.length) { runs[runs.length - 1].fb = fb; store.set('runs', runs); drawHist(); }
   $('fbmsg').textContent = fb === 'ok' ? T.fbKeep : T.fbAdj + thr.value + ' %.';
   if (fb === 'ok') burst(30);
 });
-$('reset').onclick = () => { store.set('hist', []); for (const k in offsets) delete offsets[k]; store.set('offsets', offsets); setMode(mode); };
+$('reset').onclick = () => { store.set('hist', []); for (const k in offsets) delete offsets[k]; saveOffsets(); store.set('runs', []); drawHist(); setMode(mode); };
 
 // --- Grafikk: popcorn som spretter ut av måleren ved hvert popp ---
 const fx = $('fx'), g2 = fx.getContext('2d'); let parts = [], fxOn = false;
@@ -264,5 +277,33 @@ fetch('sponsor.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : null).the
   $('sponsorimg').src = sp.img; $('sponsorimg').alt = sp.name || ''; if (/^https:\/\//.test(sp.url || '')) $('sponsorlink').href = sp.url;
   $('sponsor').style.display = 'block';
 }).catch(() => {});
+
+// --- Oppsett-skjema og historikk ---
+const MODE_NAME = {safe: T.mSafe, classic: T.mClassic, dare: T.mDare, smart: T.mSmart};
+function profLabel(){ const p = [setup.oven, setup.watt && setup.watt + ' W', setup.brand, setup.bag && ({mini:'Mini', std:T.bagStd, large:T.bagLarge})[setup.bag]].filter(Boolean); return p.length ? p.join(' · ') : T.defaultProf; }
+function drawHist(){
+  const runs = store.get('runs', []).slice(-10).reverse(), tb = $('histBody');
+  if (!runs.length){ tb.innerHTML = '<tr><td colspan="5">' + T.noHist + '</td></tr>'; return; }
+  const fmt = new Intl.DateTimeFormat(lang === 'nb' ? 'nb-NO' : 'en-GB', {day:'numeric', month:'short', hour:'2-digit', minute:'2-digit'});
+  tb.textContent = '';
+  for (const r of runs){
+    const tr = document.createElement('tr');
+    for (const v of [fmt.format(r.t), MODE_NAME[r.mode] || r.mode, r.pops, r.secs + ' s', r.fb === 'ok' ? T.rOk : r.fb === 'burnt' ? T.rBurnt : r.fb === 'raw' ? T.rRaw : T.rNone]){ const td = document.createElement('td'); td.textContent = v; tr.appendChild(td); }
+    tb.appendChild(tr);
+  }
+}
+const FIELDS = {sBrand:'brand', sOven:'oven', sWatt:'watt', sBag:'bag'};
+for (const [id, k] of Object.entries(FIELDS)){
+  $(id).value = setup[k] || '';
+  $(id).addEventListener('change', () => {
+    setup[k] = $(id).value.trim().slice(0, 40); store.set('setup', setup);
+    offsets = allOffsets[profKey()] || (allOffsets[profKey()] = {});
+    $('profName').textContent = profLabel(); setMode(mode);
+  });
+}
+// tidligere brukte popcornmerker som forslag
+const usedBrands = [...new Set(Object.keys(allOffsets).map(k => k.split('|')[2]).filter(Boolean))];
+$('brands').innerHTML = ''; usedBrands.forEach(b => { const o = document.createElement('option'); o.value = b; $('brands').appendChild(o); });
+$('profName').textContent = profLabel(); drawHist();
 
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});

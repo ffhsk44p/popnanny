@@ -67,6 +67,11 @@ button{font:inherit;border:0;cursor:pointer;color:var(--ink)}
 .modes button small{font-size:.8rem;color:var(--dim);font-weight:600}
 .modes button.on{background:var(--red);color:#fff;border-style:solid;transform:rotate(-1.5deg)}
 .modes button.on small{color:#ffe7e4}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.grid2 input,.grid2 select{width:100%;padding:9px;border-radius:10px;border:2px solid var(--ink);background:#fff;color:var(--ink);font:inherit;font-size:.95rem}
+.nerdh{font-size:1rem;margin:14px 0 6px}
+.hist{width:100%;border-collapse:collapse;font-size:.85rem;font-variant-numeric:tabular-nums}
+.hist th,.hist td{text-align:left;padding:4px 3px;border-bottom:1px solid rgba(31,42,85,.2)}
 label{display:block;font-weight:800;margin-bottom:4px}
 input[type=range]{width:100%;accent-color:var(--red);height:32px}
 .scale{display:flex;justify-content:space-between;color:var(--dim);font-size:.8rem;margin-top:-4px}
@@ -156,6 +161,22 @@ footer p{margin:.3em 0}
   </section>
 
   <section class="panel">
+    <details id="nerd">
+      <summary data-i="nerdT">My setup (optional, for nerds)</summary>
+      <p class="hint" data-i="nerdHint">Not needed to get started. PopNanny learns separately for each microwave and popcorn you set up here.</p>
+      <div class="grid2">
+        <div><label for="sBrand" data-i="sBrand">Popcorn brand</label><input id="sBrand" list="brands" autocomplete="off"><datalist id="brands"></datalist></div>
+        <div><label for="sBag" data-i="sBag">Bag size</label><select id="sBag"><option value="" data-i="unknown">Don’t know</option><option value="mini">Mini</option><option value="std" data-i="bagStd">Standard</option><option value="large" data-i="bagLarge">Large / family</option></select></div>
+        <div><label for="sOven" data-i="sOven">Microwave brand</label><input id="sOven" list="ovens" autocomplete="off"><datalist id="ovens"><option value="Samsung"><option value="LG"><option value="Whirlpool"><option value="Bosch"><option value="Siemens"><option value="Electrolux"><option value="Panasonic"><option value="Sharp"><option value="Miele"><option value="Severin"><option value="OBH Nordica"><option value="Exido"><option value="Melissa"><option value="Clas Ohlson"></datalist></div>
+        <div><label for="sWatt" data-i="sWatt">Power</label><select id="sWatt"><option value="" data-i="unknown">Don’t know</option><option>600</option><option>700</option><option>800</option><option>900</option><option>1000</option><option value="1100+">1100+</option></select></div>
+      </div>
+      <p class="hint"><span data-i="profile">Profile</span>: <b id="profName">–</b></p>
+      <h3 class="nerdh" data-i="history">Your last bags</h3>
+      <table class="hist"><thead><tr><th data-i="hWhen">When</th><th data-i="hMode">Mode</th><th data-i="hPops">Pops</th><th data-i="hTime">Time</th><th data-i="hResult">Result</th></tr></thead><tbody id="histBody"><tr><td colspan="5" data-i="noHist">No bags yet.</td></tr></tbody></table>
+    </details>
+  </section>
+
+  <section class="panel">
     <details>
       <summary data-i="settings">Settings</summary>
       <div style="margin-top:12px">
@@ -201,6 +222,6 @@ footer p{margin:.3em 0}
   <button id="ack" data-i="ack">Stopped</button>
 </div>
 
-<script src="app.js?v=5" defer></script>
+<script src="app.js?v=6" defer></script>
 </body>
 </html>
