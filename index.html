@@ -108,7 +108,7 @@ footer p{margin:.3em 0}
 <body>
 <main>
   <h1 class="logo">PopNanny</h1>
-  <p class="sub" data-i="sub">Put your phone 30–50 cm from the microwave door, tap Start, then start the microwave.</p>
+  <p class="sub" data-i="sub">Put your phone 30–50 cm from the microwave door. Tap Start first, then start the microwave.</p>
 
   <div class="stage">
     <canvas id="fx" aria-hidden="true"></canvas>
@@ -173,22 +173,6 @@ footer p{margin:.3em 0}
   </section>
 
   <section class="panel">
-    <details id="nerd">
-      <summary data-i="nerdT">My setup (optional, for nerds)</summary>
-      <p class="hint" data-i="nerdHint">Not needed to get started. PopNanny learns separately for each microwave and popcorn you set up here.</p>
-      <div class="grid2">
-        <div><label for="sBrand" data-i="sBrand">Popcorn brand</label><input id="sBrand" list="brands" autocomplete="off"><datalist id="brands"></datalist></div>
-        <div><label for="sBag" data-i="sBag">Bag size</label><select id="sBag"><option value="" data-i="unknown">Don’t know</option><option value="mini">Mini</option><option value="std" data-i="bagStd">Standard</option><option value="large" data-i="bagLarge">Large / family</option></select></div>
-        <div><label for="sOven" data-i="sOven">Microwave brand</label><input id="sOven" list="ovens" autocomplete="off"><datalist id="ovens"><option value="Samsung"><option value="LG"><option value="Whirlpool"><option value="Bosch"><option value="Siemens"><option value="Electrolux"><option value="Panasonic"><option value="Sharp"><option value="Miele"><option value="Severin"><option value="OBH Nordica"><option value="Exido"><option value="Melissa"><option value="Clas Ohlson"></datalist></div>
-        <div><label for="sWatt" data-i="sWatt">Power</label><select id="sWatt"><option value="" data-i="unknown">Don’t know</option><option>600</option><option>700</option><option>800</option><option>900</option><option>1000</option><option value="1100+">1100+</option></select></div>
-      </div>
-      <p class="hint"><span data-i="profile">Profile</span>: <b id="profName">–</b></p>
-      <h3 class="nerdh" data-i="history">Your last bags</h3>
-      <table class="hist"><thead><tr><th data-i="hWhen">When</th><th data-i="hMode">Mode</th><th data-i="hPops">Pops</th><th data-i="hTime">Time</th><th data-i="hResult">Result</th></tr></thead><tbody id="histBody"><tr><td colspan="5" data-i="noHist">No bags yet.</td></tr></tbody></table>
-    </details>
-  </section>
-
-  <section class="panel">
     <details>
       <summary data-i="settings">Settings</summary>
       <div style="margin-top:12px">
@@ -199,9 +183,6 @@ footer p{margin:.3em 0}
         <label for="sens"><span data-i="sens">Pop sensitivity</span> <span id="sensv"></span></label>
         <input type="range" id="sens" min="1" max="10" step="1" value="5">
         <p class="hint" data-i="sensHint">Raise it if pops are missed, lower it if kitchen noise counts as pops.</p>
-        <label for="hook" style="margin-top:12px" data-i="hook">Home Assistant webhook (optional)</label>
-        <input id="hook" type="url" placeholder="https://…/api/webhook/popnanny">
-        <p class="hint" data-i="hookHint">Gets a POST with the risk when the alarm goes off. Stored only in this browser.</p>
         <button id="reset" class="ghost" data-i="reset">Reset learning</button>
       </div>
     </details>
@@ -221,6 +202,25 @@ footer p{margin:.3em 0}
     <p>Yes. Because it listens to the actual popping, it adapts to your microwave's power and your brand of popcorn. Use the feedback buttons after each bag to fine-tune it.</p>
   </section>
 
+  <section class="panel">
+    <details id="nerd">
+      <summary data-i="nerdT">My setup (optional, for nerds)</summary>
+      <p class="hint" data-i="nerdHint">Not needed to get started. PopNanny learns separately for each microwave and popcorn you set up here.</p>
+      <div class="grid2">
+        <div><label for="sBrand" data-i="sBrand">Popcorn brand</label><input id="sBrand" list="brands" autocomplete="off"><datalist id="brands"></datalist></div>
+        <div><label for="sBag" data-i="sBag">Bag size</label><select id="sBag"><option value="" data-i="unknown">Don’t know</option><option value="mini">Mini</option><option value="std" data-i="bagStd">Standard</option><option value="large" data-i="bagLarge">Large / family</option></select></div>
+        <div><label for="sOven" data-i="sOven">Microwave brand</label><input id="sOven" list="ovens" autocomplete="off"><datalist id="ovens"><option value="Samsung"><option value="LG"><option value="Whirlpool"><option value="Bosch"><option value="Siemens"><option value="Electrolux"><option value="Panasonic"><option value="Sharp"><option value="Miele"><option value="Severin"><option value="OBH Nordica"><option value="Exido"><option value="Melissa"><option value="Clas Ohlson"></datalist></div>
+        <div><label for="sWatt" data-i="sWatt">Power</label><select id="sWatt"><option value="" data-i="unknown">Don’t know</option><option>600</option><option>700</option><option>800</option><option>900</option><option>1000</option><option value="1100+">1100+</option></select></div>
+      </div>
+      <p class="hint"><span data-i="profile">Profile</span>: <b id="profName">–</b></p>
+      <h3 class="nerdh" data-i="history">Your last bags</h3>
+      <table class="hist"><thead><tr><th data-i="hWhen">When</th><th data-i="hMode">Mode</th><th data-i="hPops">Pops</th><th data-i="hTime">Time</th><th data-i="hResult">Result</th></tr></thead><tbody id="histBody"><tr><td colspan="5" data-i="noHist">No bags yet.</td></tr></tbody></table>
+      <label for="hook" data-i="hook" style="margin-top:14px">Home Assistant webhook (optional)</label>
+      <input id="hook" type="url" placeholder="https://…/api/webhook/popnanny">
+      <p class="hint" data-i="hookHint">Gets a POST with the risk when the alarm goes off. Stored only in this browser.</p>
+    </details>
+  </section>
+
   <footer>
     <p data-i="privacy">Sound is processed only on your phone. Nothing is stored or sent, except the webhook if you add one.</p>
     <p><a href="mailto:hello@popnanny.com?subject=Partnership" data-i="partner">Popcorn brand? Partner with PopNanny</a> · <a href="mailto:hello@popnanny.com">hello@popnanny.com</a></p>
@@ -234,6 +234,6 @@ footer p{margin:.3em 0}
   <button id="ack" data-i="ack">Stopped</button>
 </div>
 
-<script src="app.js?v=9" defer></script>
+<script src="app.js?v=10" defer></script>
 </body>
 </html>
