@@ -40,7 +40,9 @@ a{color:var(--ink)}
 .big.pulse{animation:pulse .35s}
 @keyframes pulse{50%{transform:scale(1.12)}}
 .stage svg.bucket.hop{animation:hop .22s ease-out}
+.langsel{font:inherit;font-weight:800;background:var(--paper);border:2px solid var(--ink);border-radius:999px;padding:4px 10px;color:var(--ink)}
 .langbtn{font:inherit;font-weight:800;background:none;border:2px solid var(--ink);border-radius:999px;padding:4px 14px;color:var(--ink);cursor:pointer}
+.linkbtn{display:block;margin:10px auto 0;background:none;border:0;font:inherit;font-weight:700;color:var(--ink);text-decoration:underline;cursor:pointer}
 [data-fb].on{outline:4px solid var(--ink);outline-offset:2px}
 .popnow{display:block;margin:12px auto 0;font:inherit;font-weight:800;font-size:18px;padding:12px 22px;border-radius:999px;border:3px solid var(--ink);background:var(--paper);color:var(--ink);box-shadow:3px 3px 0 var(--ink);cursor:pointer}
 .popnow:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
@@ -74,7 +76,15 @@ button{font:inherit;border:0;cursor:pointer;color:var(--ink)}
 /* Moduser som billetter */
 .modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .modes button{min-width:0;padding:8px 8px 8px 9px!important}
-.modes button b{font-size:.95rem!important;overflow-wrap:anywhere}
+.modes button b{font-size:.95rem!important;hyphens:auto}
+@media (max-width:460px){
+  .modes{grid-template-columns:1fr}
+  .modes button{display:grid!important;grid-template-columns:auto 1fr;column-gap:12px;align-items:center;padding:8px 12px!important}
+  .modes button .em{grid-row:span 2;font-size:1.6rem}
+  .modes button.on{transform:rotate(-.6deg)}
+}
+#feedback .row{flex-wrap:wrap}
+#feedback .row button{min-width:0;hyphens:auto}
 .modes button{position:relative;background:var(--butter);border:3px dashed var(--ink);border-radius:14px;padding:10px 10px 10px 12px;text-align:left;display:flex;flex-direction:column;gap:1px;transition:transform .12s}
 .modes button .em{font-size:1.8rem;line-height:1.1}
 .modes button b{font-size:1rem}
@@ -160,6 +170,7 @@ footer p{margin:.3em 0}
       <button data-fb="ok" data-i="fbOk">Perfect</button>
       <button data-fb="burnt" data-i="fbBurnt">Burnt</button>
     </div>
+    <button class="linkbtn" data-fb="test" data-i="fbTest">Just a test – don’t count it</button>
     <p class="hint" id="fbmsg" data-i="fbHint">Your answer adjusts the threshold a little for next time.</p>
     <button class="primary" id="again" data-i="again" style="margin-top:14px">🍿 New bag</button>
     <div class="sponsor" id="sponsor"><span data-i="sponsorBy">Tonight’s popcorn is brought to you by</span><a id="sponsorlink" rel="sponsored noopener" target="_blank"><img id="sponsorimg" alt=""></a></div>
@@ -225,7 +236,7 @@ footer p{margin:.3em 0}
   </section>
 
   <footer>
-    <p><button class="langbtn" id="langbtn" data-i="langBtn">Norsk</button></p>
+    <p><label class="langlbl">🌐 <span data-i="langLbl">Language</span> <select id="langsel" class="langsel" aria-label="Language"></select></label></p>
     <p data-i="privacy">Sound is processed only on your phone and never recorded. Your settings and a log of your last bags (pop times only) are stored in this browser. Nothing is sent, except the webhook if you add one.</p>
     <p><a href="mailto:hello@popnanny.com?subject=Partnership" data-i="partner">Popcorn brand? Partner with PopNanny</a> · <a href="mailto:hello@popnanny.com">hello@popnanny.com</a></p>
   </footer>
@@ -238,6 +249,7 @@ footer p{margin:.3em 0}
   <button id="ack" data-i="ack">Stopped</button>
 </div>
 
-<script src="app.js?v=13" defer></script>
+<script src="i18n.js?v=14" defer></script>
+<script src="app.js?v=14" defer></script>
 </body>
 </html>

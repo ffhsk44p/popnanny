@@ -1,6 +1,6 @@
 FROM nginx:1.27-alpine
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 COPY fonts /usr/share/nginx/html/fonts
-COPY index.html app.js manifest.webmanifest icon.svg icon-192.png icon-512.png apple-touch-icon.png og-image.png robots.txt sitemap.xml sw.js /usr/share/nginx/html/
+COPY index.html i18n.js app.js manifest.webmanifest icon.svg icon-192.png icon-512.png apple-touch-icon.png og-image.png robots.txt sitemap.xml sw.js /usr/share/nginx/html/
 EXPOSE 80
 HEALTHCHECK --interval=30s --timeout=3s CMD wget -qO- http://127.0.0.1/healthz || exit 1
