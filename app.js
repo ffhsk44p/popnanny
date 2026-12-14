@@ -159,7 +159,7 @@ async function start2(){
   };
   await keepAwake();
   pops = []; ratios = []; fill = 0; drawPile(0, 0); setTally(null); t0 = ctx.currentTime; warned = false; peakRate = 0; tPeak = 0; alarmed = false; running = true; startedAt = null; bg = 0; c0 = 0; alarmAt = null; hist.length = 0; $('popnow').style.display = '';
-  $('feedback').style.display = 'none';
+  $('feedback').style.display = 'none'; document.body.classList.remove('idle');
   $('go').textContent = T.stopBtn; $('go').classList.add('stop');
   paused = false; hasRun = true; $('ctl').style.display = 'flex'; $('pause').textContent = T.pauseBtn;
   timer = setInterval(tick, 100);
@@ -231,8 +231,6 @@ function tick(){
   fill = popped !== null ? popped : Math.min(0.5, pops.length / 60);
   drawRisk(risk);
   $('pops').textContent = pops.length;
-  $('rate').textContent = recent.toFixed(1);
-  $('gap').textContent = lastPop === null ? '–' : gap.toFixed(1);
   $('popped').textContent = popped === null ? '–' : Math.round(popped * 100) + ' %';
   setTally(popped);
   $('qual').textContent = qual ? T['q' + qual[0].toUpperCase() + qual.slice(1)] : '–';
@@ -349,12 +347,7 @@ function anim(){
   if (parts.length || puffs.length) requestAnimationFrame(anim); else { fxOn = false; g2.clearRect(0, 0, fx.clientWidth, fx.clientHeight); }
 }
 
-// --- Sponsor (valgfri sponsor.json: {"name","img","url"}; logoen må ligge på popnanny.com) ---
-fetch('sponsor.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : null).then(sp => {
-  if (!sp || !sp.img) return;
-  $('sponsorimg').src = sp.img; $('sponsorimg').alt = sp.name || ''; if (/^https:\/\//.test(sp.url || '')) $('sponsorlink').href = sp.url;
-  $('sponsor').style.display = 'block';
-}).catch(() => {});
+// --- Sponsor: kobles til adminsiden (/cfg/config.json) når den er i drift ---
 
 // --- Oppsett-skjema og historikk ---
 const MODE_NAME = {safe: T.mSafe, classic: T.mClassic, dare: T.mDare, };

@@ -1,5 +1,5 @@
 import json
-base=json.load(open('/tmp/base.json')); en=base['en']; nb=base['nb']
+base=json.load(open('tools/i18n-base.json')); en=base['en']; nb=base['nb']
 en.update(fbTest='Just a test – don’t count it', fbTestMsg='Got it – this bag isn’t counted.', rTest='Test', langLbl='Language')
 nb.update(fbTest='Bare en test – ikke tell den', fbTestMsg='Skjønner – denne posen telles ikke.', rTest='Test', langLbl='Språk')
 sv=dict(
@@ -74,7 +74,9 @@ sponsorBy='A pipoca de hoje é oferecida por', partner='Marca de pipoca? Seja pa
 aboutH='Como o PopNanny funciona', about1='A pipoca de micro-ondas está pronta quando os estouros diminuem para uns dois segundos entre um e outro. O PopNanny conta os estouros com o microfone do celular, filtra o ruído de fundo e estima quanto do saquinho já estourou pela rapidez com que os estouros diminuem. Você escolhe quanto risco correr: parar cedo e nunca queimar um saquinho, ou esperar mais e ter menos piruá.',
 faqH='Perguntas frequentes', q1='Preciso instalar um app?', a1='Não. O PopNanny roda no navegador de qualquer celular. Você pode adicioná-lo à tela inicial e usar como um app.', q2='O som é gravado ou enviado?', a2='Não. O som é analisado só no seu celular. Nada é gravado, salvo ou enviado.', q3='Onde colocar o celular?', a3='A 30–50 cm da porta do micro-ondas, com a tela ligada. Abra o PopNanny primeiro e depois ligue o micro-ondas.', q4='Ele melhora com o tempo?', a4='Sim. Conte ao PopNanny como ficou cada saquinho. Ele ajusta o alarme ao seu micro-ondas e à sua pipoca, em todos os modos, e lembra disso neste navegador.',
 learnN='Aprendeu com ', learnN1=' saquinho', learnN2=' saquinhos', docTitle='PopNanny – o vigia de pipoca que escuta | Nunca mais pipoca queimada', fbTest='Só um teste – não contar', fbTestMsg='Beleza – este saquinho não conta.', rTest='Teste', langLbl='Idioma')
+for k,(t,dk) in {'en': ('Never burn microwave popcorn again.', 'On a computer? Scan to open PopNanny on your phone.'), 'nb': ('Aldri mer svidd mikropopcorn.', 'På PC? Skann for å åpne PopNanny på mobilen.'), 'sv': ('Aldrig mer bränt micropopcorn.', 'På datorn? Skanna för att öppna PopNanny i mobilen.'), 'da': ('Aldrig mere brændte mikroovnspopcorn.', 'På computeren? Scan for at åbne PopNanny på mobilen.'), 'de': ('Nie wieder angebranntes Mikrowellen-Popcorn.', 'Am Computer? Scanne den Code, um PopNanny auf dem Handy zu öffnen.'), 'fr': ('Fini le pop-corn brûlé au micro-ondes.', 'Sur ordinateur ? Scanne pour ouvrir PopNanny sur ton téléphone.'), 'es': ('Nunca más palomitas de microondas quemadas.', '¿En el ordenador? Escanea para abrir PopNanny en el móvil.'), 'pt': ('Nunca mais pipoca de micro-ondas queimada.', 'No computador? Escaneie para abrir o PopNanny no celular.')}.items(): pass
 L={'en':en,'nb':nb,'sv':sv,'da':da,'de':de,'fr':fr,'es':es,'pt':pt}
+for k,(t,dk) in {'en': ('Never burn microwave popcorn again.', 'On a computer? Scan to open PopNanny on your phone.'), 'nb': ('Aldri mer svidd mikropopcorn.', 'På PC? Skann for å åpne PopNanny på mobilen.'), 'sv': ('Aldrig mer bränt micropopcorn.', 'På datorn? Skanna för att öppna PopNanny i mobilen.'), 'da': ('Aldrig mere brændte mikroovnspopcorn.', 'På computeren? Scan for at åbne PopNanny på mobilen.'), 'de': ('Nie wieder angebranntes Mikrowellen-Popcorn.', 'Am Computer? Scanne den Code, um PopNanny auf dem Handy zu öffnen.'), 'fr': ('Fini le pop-corn brûlé au micro-ondes.', 'Sur ordinateur ? Scanne pour ouvrir PopNanny sur ton téléphone.'), 'es': ('Nunca más palomitas de microondas quemadas.', '¿En el ordenador? Escanea para abrir PopNanny en el móvil.'), 'pt': ('Nunca mais pipoca de micro-ondas queimada.', 'No computador? Escaneie para abrir o PopNanny no celular.')}.items(): L[k]['tagline']=t; L[k]['deskT']=dk
 keys=set(en)
 for k,v in L.items():
     miss=keys-set(v); extra=set(v)-keys
@@ -92,5 +94,5 @@ js="'use strict';\n// Tekster per språk. Nøklene må være like i alle språk 
 js+="const L = "+json.dumps(L,ensure_ascii=False,indent=0)+";\n"
 js+="const LANG_NAMES = "+json.dumps(NAMES,ensure_ascii=False)+";\n"
 js+="const BRANDS = "+json.dumps(BRANDS,ensure_ascii=False)+";\n"
-open('/home/claude/popnanny-repo/i18n.js','w').write(js)
+open('i18n.js','w').write(js)
 print('ok', {k:len(v) for k,v in L.items()})

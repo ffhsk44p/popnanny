@@ -117,7 +117,9 @@ const L = {
 "fbTest": "Just a test – don’t count it",
 "fbTestMsg": "Got it – this bag isn’t counted.",
 "rTest": "Test",
-"langLbl": "Language"
+"langLbl": "Language",
+"tagline": "Never burn microwave popcorn again.",
+"deskT": "On a computer? Scan to open PopNanny on your phone."
 },
 "nb": {
 "sub": "Legg telefonen 30–50 cm fra ovnsdøra. Trykk Start først, så mikrobølgeovnen.",
@@ -235,7 +237,9 @@ const L = {
 "fbTest": "Bare en test – ikke tell den",
 "fbTestMsg": "Skjønner – denne posen telles ikke.",
 "rTest": "Test",
-"langLbl": "Språk"
+"langLbl": "Språk",
+"tagline": "Aldri mer svidd mikropopcorn.",
+"deskT": "På PC? Skann for å åpne PopNanny på mobilen."
 },
 "sv": {
 "sub": "Lägg telefonen 30–50 cm från mikrons lucka. Tryck Start först, starta sedan mikron.",
@@ -353,7 +357,9 @@ const L = {
 "fbTest": "Bara ett test – räkna inte",
 "fbTestMsg": "Uppfattat – den här påsen räknas inte.",
 "rTest": "Test",
-"langLbl": "Språk"
+"langLbl": "Språk",
+"tagline": "Aldrig mer bränt micropopcorn.",
+"deskT": "På datorn? Skanna för att öppna PopNanny i mobilen."
 },
 "da": {
 "sub": "Læg telefonen 30–50 cm fra mikroovnens låge. Tryk Start først, og start så mikroovnen.",
@@ -471,7 +477,9 @@ const L = {
 "fbTest": "Bare en test – tæl den ikke med",
 "fbTestMsg": "Forstået – denne pose tælles ikke med.",
 "rTest": "Test",
-"langLbl": "Sprog"
+"langLbl": "Sprog",
+"tagline": "Aldrig mere brændte mikroovnspopcorn.",
+"deskT": "På computeren? Scan for at åbne PopNanny på mobilen."
 },
 "de": {
 "sub": "Leg dein Handy 30–50 cm vor die Mikrowellentür. Tippe zuerst auf Start, dann schalte die Mikrowelle ein.",
@@ -589,7 +597,9 @@ const L = {
 "fbTest": "Nur ein Test – nicht mitzählen",
 "fbTestMsg": "Alles klar – diese Tüte zählt nicht.",
 "rTest": "Test",
-"langLbl": "Sprache"
+"langLbl": "Sprache",
+"tagline": "Nie wieder angebranntes Mikrowellen-Popcorn.",
+"deskT": "Am Computer? Scanne den Code, um PopNanny auf dem Handy zu öffnen."
 },
 "fr": {
 "sub": "Pose ton téléphone à 30–50 cm de la porte du micro-ondes. Appuie d’abord sur Démarrer, puis lance le micro-ondes.",
@@ -707,7 +717,9 @@ const L = {
 "fbTest": "Juste un test – ne pas compter",
 "fbTestMsg": "Compris – ce sachet ne compte pas.",
 "rTest": "Test",
-"langLbl": "Langue"
+"langLbl": "Langue",
+"tagline": "Fini le pop-corn brûlé au micro-ondes.",
+"deskT": "Sur ordinateur ? Scanne pour ouvrir PopNanny sur ton téléphone."
 },
 "es": {
 "sub": "Pon el móvil a 30–50 cm de la puerta del microondas. Pulsa Empezar primero y luego enciende el microondas.",
@@ -825,7 +837,9 @@ const L = {
 "fbTest": "Solo era una prueba – no contar",
 "fbTestMsg": "Entendido – esta bolsa no cuenta.",
 "rTest": "Prueba",
-"langLbl": "Idioma"
+"langLbl": "Idioma",
+"tagline": "Nunca más palomitas de microondas quemadas.",
+"deskT": "¿En el ordenador? Escanea para abrir PopNanny en el móvil."
 },
 "pt": {
 "sub": "Coloque o celular a 30–50 cm da porta do micro-ondas. Toque em Começar primeiro e depois ligue o micro-ondas.",
@@ -943,7 +957,9 @@ const L = {
 "fbTest": "Só um teste – não contar",
 "fbTestMsg": "Beleza – este saquinho não conta.",
 "rTest": "Teste",
-"langLbl": "Idioma"
+"langLbl": "Idioma",
+"tagline": "Nunca mais pipoca de micro-ondas queimada.",
+"deskT": "No computador? Escaneie para abrir o PopNanny no celular."
 }
 };
 const LANG_NAMES = {"en": "English", "nb": "Norsk", "sv": "Svenska", "da": "Dansk", "de": "Deutsch", "fr": "Français", "es": "Español", "pt": "Português (BR)"};
