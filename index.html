@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>PopNanny – the popcorn timer that listens</title>
+<meta name="description" content="Put your phone next to the microwave. PopNanny listens to the popping and tells you before it burns.">
+<meta name="theme-color" content="#1b1410">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+:root{--bg:#1b1410;--card:#2a201a;--txt:#f6ede4;--dim:#b9a898;--ok:#5cc46a;--warn:#f2b632;--bad:#e5483b;--acc:#f7d774}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:460px;margin:0 auto;padding:18px 18px 40px}
+h1{font-size:1.5rem;margin:.2em 0 .1em;display:flex;align-items:center;gap:.4em}
+.sub{color:var(--dim);margin:0 0 14px;font-size:.95rem}
+.card{background:var(--card);border-radius:18px;padding:16px;margin:12px 0}
+.gauge{position:relative;width:100%;max-width:300px;margin:0 auto;aspect-ratio:1}
+.gauge svg{width:100%;height:100%;transform:rotate(135deg)}
+.gauge .mid{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.big{font-size:3.2rem;font-weight:800;font-variant-numeric:tabular-nums;line-height:1}
+.lbl{color:var(--dim);font-size:.9rem}
+.status{font-weight:700;margin-top:6px;min-height:1.4em}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;margin-top:8px}
+.stats b{display:block;font-size:1.25rem;font-variant-numeric:tabular-nums}
+.stats span{color:var(--dim);font-size:.8rem}
+button{font:inherit;border:0;border-radius:14px;padding:14px 18px;cursor:pointer;font-weight:700}
+.primary{width:100%;background:var(--acc);color:#2a1d10;font-size:1.15rem}
+.primary.stop{background:#5a4a3e;color:var(--txt)}
+.row{display:flex;gap:8px}
+.row button{flex:1;background:#3b2e25;color:var(--txt);padding:12px 8px;font-size:.92rem}
+label{display:block;font-weight:600;margin-bottom:4px}
+input[type=range]{width:100%;accent-color:var(--acc);height:32px}
+.scale{display:flex;justify-content:space-between;color:var(--dim);font-size:.8rem;margin-top:-4px}
+.hint{color:var(--dim);font-size:.85rem;margin:.4em 0 0}
+.meter{height:8px;background:#3b2e25;border-radius:4px;overflow:hidden;margin-top:6px}
+.meter i{display:block;height:100%;width:0;background:var(--dim);transition:width .08s}
+#alarm{position:fixed;inset:0;background:var(--bad);color:#fff;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;z-index:9;animation:blink .8s infinite alternate}
+#alarm h2{font-size:2.6rem;margin:.2em 0}
+#alarm button{background:#fff;color:var(--bad);font-size:1.2rem;margin-top:18px;padding:16px 28px}
+@keyframes blink{from{background:var(--bad)}to{background:#a0231a}}
+#feedback{display:none}
+details summary{cursor:pointer;color:var(--dim)}
+.err{color:var(--bad);font-weight:600}
+footer{color:var(--dim);font-size:.8rem;text-align:center;margin-top:20px}
+</style>
+</head>
+<body>
+<main>
+  <h1><span aria-hidden="true">🍿</span> PopNanny</h1>
+  <p class="sub" data-i="sub"></p>
+
+  <section class="card">
+    <div class="gauge">
+      <svg viewBox="0 0 200 200" aria-hidden="true">
+        <circle cx="100" cy="100" r="84" fill="none" stroke="#3b2e25" stroke-width="16" stroke-dasharray="396 528" stroke-linecap="round"/>
+        <circle id="arc" cx="100" cy="100" r="84" fill="none" stroke="var(--ok)" stroke-width="16" stroke-dasharray="0 528" stroke-linecap="round"/>
+        <line id="mark" x1="100" y1="8" x2="100" y2="30" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+      <div class="mid">
+        <div class="big" id="risk">0</div>
+        <div class="lbl" data-i="riskLbl"></div>
+        <div class="status" id="status"></div>
+      </div>
+    </div>
+    <div class="stats">
+      <div><b id="pops">0</b><span data-i="pops"></span></div>
+      <div><b id="rate">0</b><span data-i="rate"></span></div>
+      <div><b id="gap">–</b><span data-i="gap"></span></div>
+    </div>
+    <div class="meter" ><i id="lvl"></i></div>
+  </section>
+
+  <button class="primary" id="go"></button>
+  <p id="msg" class="hint"></p>
+
+  <section class="card" id="feedback">
+    <label data-i="how"></label>
+    <div class="row">
+      <button data-fb="raw" data-i="fbRaw"></button>
+      <button data-fb="ok" data-i="fbOk"></button>
+      <button data-fb="burnt" data-i="fbBurnt"></button>
+    </div>
+    <p class="hint" id="fbmsg" data-i="fbHint"></p>
+  </section>
+
+  <section class="card">
+    <label for="thr"><span data-i="thrQ"></span> <span id="thrv"></span></label>
+    <input type="range" id="thr" min="20" max="90" step="1" value="55">
+    <div class="scale"><span data-i="scaleLo"></span><span style="text-align:right" data-i="scaleHi"></span></div>
+  </section>
+
+  <section class="card">
+    <details>
+      <summary data-i="settings"></summary>
+      <div style="margin-top:12px">
+        <label for="sens"><span data-i="sens"></span> <span id="sensv"></span></label>
+        <input type="range" id="sens" min="1" max="10" step="1" value="5">
+        <p class="hint" data-i="sensHint"></p>
+        <label for="hook" style="margin-top:12px" data-i="hook"></label>
+        <input id="hook" type="url" placeholder="https://…/api/webhook/popnanny" style="width:100%;padding:10px;border-radius:10px;border:0;background:#3b2e25;color:var(--txt);font:inherit">
+        <p class="hint" data-i="hookHint"></p>
+        <button id="reset" style="margin-top:10px;background:#3b2e25;color:var(--txt)" data-i="reset"></button>
+      </div>
+    </details>
+  </section>
+
+  <footer><span data-i="privacy"></span><br><a href="mailto:hello@popnanny.com" style="color:var(--dim)">hello@popnanny.com</a></footer>
+</main>
+
+<div id="alarm" role="alertdialog" aria-live="assertive">
+  <div style="font-size:4rem">🍿</div>
+  <h2 data-i="stop"></h2>
+  <p id="alarmtxt"></p>
+  <button id="ack" data-i="ack"></button>
+</div>
+
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const store = {
+  get(k, d){ try{ const v = localStorage.getItem('popnanny.'+k); return v===null?d:JSON.parse(v);}catch(e){return d;} },
+  set(k, v){ try{ localStorage.setItem('popnanny.'+k, JSON.stringify(v)); }catch(e){} }
+};
+
+const L = {
+ en: {sub:'Put your phone 30–50 cm from the microwave door, tap Start, then start the microwave.', riskLbl:'% burn risk', pops:'pops', rate:'pops/s', gap:'s quiet', start:'Start listening', stopBtn:'Stop', ready:'Ready', how:'How did it turn out?', fbRaw:'Lots unpopped', fbOk:'Perfect', fbBurnt:'Burnt', fbHint:'Your answer adjusts the threshold a little for next time.', thrQ:'How much risk will you take?', scaleLo:'Careful<br>(more unpopped)', scaleHi:'Max pop<br>(may burn)', settings:'Settings', sens:'Pop sensitivity', sensHint:'Raise it if pops are missed, lower it if kitchen noise counts as pops.', hook:'Home Assistant webhook (optional)', hookHint:'Gets a POST with the risk when the alarm goes off. Stored only in this browser.', reset:'Reset learning', privacy:'Sound is processed only on your phone. Nothing is stored or sent, except the webhook if you add one.', stop:'Stop the microwave!', ack:'Stopped', careful:'careful', normal:'normal', max:'max pop', noMic:'No microphone access. Allow the microphone for this page and try again.', learning:'Learning background noise …', starting:'Popping is starting …', waiting:'Waiting for pops …', popping:'Popping', done:'Done!', alarmTxt:' % burn risk · ', fbKeep:'Great! Threshold kept.', fbAdj:'Threshold adjusted to '},
+ nb: {sub:'Legg telefonen 30–50 cm fra ovnsdøra, trykk Start, og start mikrobølgeovnen.', riskLbl:'% brennrisiko', pops:'popp', rate:'popp/s', gap:'s stille', start:'Start lytting', stopBtn:'Stopp', ready:'Klar', how:'Hvordan ble det?', fbRaw:'Mye upoppet', fbOk:'Perfekt', fbBurnt:'Svidd', fbHint:'Svaret justerer terskelen litt for neste gang.', thrQ:'Hvor mye risiko tar du?', scaleLo:'Forsiktig<br>(mer upoppet)', scaleHi:'Maks popp<br>(kan svi seg)', settings:'Innstillinger', sens:'Følsomhet for popp', sensHint:'Øk hvis den ikke hører poppene, senk hvis den teller kjøkkenlyd.', hook:'Home Assistant-webhook (valgfritt)', hookHint:'Får et POST-kall med risiko når alarmen går. Lagres bare i denne nettleseren.', reset:'Nullstill læring', privacy:'Lyden behandles bare på telefonen din. Ingenting lagres eller sendes, bortsett fra webhook hvis du legger inn en.', stop:'Stopp ovnen!', ack:'Stoppet', careful:'forsiktig', normal:'normal', max:'maks popp', noMic:'Fikk ikke tilgang til mikrofonen. Tillat mikrofon for denne siden og prøv igjen.', learning:'Lærer bakgrunnslyden …', starting:'Poppingen starter …', waiting:'Venter på popp …', popping:'Popper', done:'Ferdig!', alarmTxt:' % brennrisiko · ', fbKeep:'Flott! Terskelen beholdes.', fbAdj:'Terskelen er justert til '}
+};
+const lang = /^(nb|no|nn)/i.test(navigator.language || '') ? 'nb' : 'en';
+const T = L[lang];
+document.documentElement.lang = lang;
+document.querySelectorAll('[data-i]').forEach(e => { e.innerHTML = T[e.dataset.i]; });
+$('go').textContent = T.start; $('status').textContent = T.ready;
+
+// --- Innstillinger ---
+const thr = $('thr'), sens = $('sens'), hook = $('hook');
+thr.value = store.get('thr', 55); sens.value = store.get('sens', 5); hook.value = store.get('hook', '');
+const thrText = v => v < 40 ? T.careful : v < 65 ? T.normal : T.max;
+function showThr(){ $('thrv').textContent = thr.value + ' % (' + thrText(+thr.value) + ')'; drawMark(); }
+thr.oninput = () => { store.set('thr', +thr.value); showThr(); };
+sens.oninput = () => { store.set('sens', +sens.value); $('sensv').textContent = sens.value; sendSens(); };
+hook.onchange = () => store.set('hook', hook.value.trim());
+$('sensv').textContent = sens.value;
+
+// --- Måler ---
+const ARC = 396; // 270 grader av omkretsen
+function drawMark(){
+  const ang = 270 * thr.value / 100 * Math.PI / 180;
+  const cx = 100, cy = 100;
+  $('mark').setAttribute('x1', cx + 74 * Math.cos(ang)); $('mark').setAttribute('y1', cy + 74 * Math.sin(ang));
+  $('mark').setAttribute('x2', cx + 96 * Math.cos(ang)); $('mark').setAttribute('y2', cy + 96 * Math.sin(ang));
+}
+function drawRisk(r){
+  $('arc').setAttribute('stroke-dasharray', (ARC * r / 100).toFixed(1) + ' 528');
+  $('arc').setAttribute('stroke', r < thr.value * 0.6 ? 'var(--ok)' : r < thr.value ? 'var(--warn)' : 'var(--bad)');
+  $('risk').textContent = Math.round(r);
+}
+showThr(); drawRisk(0);
+
+// --- Lyd: AudioWorklet som finner korte lydtopper (popp) ---
+const workletSrc = `
+class PopDetector extends AudioWorkletProcessor {
+  constructor(){ super(); this.floor = 0.002; this.last = -1; this.k = 6; this.n = 0; this.peakAcc = 0;
+    this.port.onmessage = e => { if (e.data.k) this.k = e.data.k; }; }
+  process(inputs){
+    const ch = inputs[0] && inputs[0][0]; if (!ch) return true;
+    let peak = 0, sum = 0;
+    for (let i = 0; i < ch.length; i++){ const a = Math.abs(ch[i]); if (a > peak) peak = a; sum += a; }
+    const mean = sum / ch.length;
+    const t = currentTime;
+    // Støygulv følger gjennomsnittsnivået sakte (ovnsduren)
+    this.floor = this.floor * 0.995 + mean * 0.005;
+    if (peak > this.floor * this.k && peak > 0.02 && t - this.last > 0.06){
+      this.last = t; this.port.postMessage({pop: t, peak});
+    }
+    this.peakAcc = Math.max(this.peakAcc, peak);
+    if (++this.n % 8 === 0){ this.port.postMessage({lvl: this.peakAcc, floor: this.floor}); this.peakAcc = 0; }
+    return true;
+  }
+}
+registerProcessor('pop-detector', PopDetector);`;
+
+let ctx, stream, node, wakeLock, timer, running = false;
+let pops = [], t0 = 0, peakRate = 0, tPeak = 0, alarmed = false, alarmLoop;
+
+const kFromSens = s => 12 - s; // følsomhet 1..10 -> terskelfaktor 11..2
+function sendSens(){ if (node) node.port.postMessage({k: kFromSens(+sens.value)}); }
+
+async function start(){
+  $('msg').textContent = ''; $('msg').className = 'hint';
+  try{
+    stream = await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false, noiseSuppression:false, autoGainControl:false}});
+  }catch(e){
+    $('msg').textContent = T.noMic; $('msg').className = 'err'; return;
+  }
+  ctx = new (window.AudioContext || window.webkitAudioContext)();
+  const url = URL.createObjectURL(new Blob([workletSrc], {type:'application/javascript'}));
+  await ctx.audioWorklet.addModule(url);
+  const src = ctx.createMediaStreamSource(stream);
+  const hp = ctx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 1500; hp.Q.value = 0.7;
+  node = new AudioWorkletNode(ctx, 'pop-detector');
+  src.connect(hp).connect(node);
+  sendSens();
+  node.port.onmessage = e => {
+    if (e.data.pop !== undefined){ if (ctx.currentTime - t0 > 1.5) pops.push(e.data.pop); }
+    if (e.data.lvl !== undefined) $('lvl').style.width = Math.min(100, e.data.lvl * 250) + '%';
+  };
+  try{ wakeLock = await navigator.wakeLock?.request('screen'); }catch(e){}
+  pops = []; t0 = ctx.currentTime; peakRate = 0; tPeak = 0; alarmed = false; running = true;
+  $('feedback').style.display = 'none';
+  $('go').textContent = T.stopBtn; $('go').classList.add('stop');
+  timer = setInterval(tick, 100);
+}
+
+function stop(showFb){
+  running = false; clearInterval(timer); stopAlarm();
+  try{ node?.disconnect(); stream?.getTracks().forEach(t => t.stop()); ctx?.close(); }catch(e){}
+  try{ wakeLock?.release(); }catch(e){}
+  $('go').textContent = T.start; $('go').classList.remove('stop');
+  $('status').textContent = T.ready; $('lvl').style.width = '0';
+  if (showFb && pops.length >= 8) $('feedback').style.display = 'block';
+}
+
+// --- Risikomodell ---
+const clamp = x => Math.max(0, Math.min(1, x));
+function tick(){
+  const now = ctx.currentTime, el = now - t0;
+  const recent = pops.filter(p => now - p < 2).length / 2;          // popp per sekund siste 2 s
+  if (recent > peakRate){ peakRate = recent; tPeak = now; }
+  const started = pops.length >= 8 && peakRate >= 1.5;
+  const lastPop = pops.length ? pops[pops.length - 1] : null;
+  const gap = lastPop === null ? 0 : now - lastPop;
+  let risk = 0;
+  if (started){
+    const silence = clamp((gap - 0.5) / 3.0);                       // 0,5 s -> 0, 3,5 s -> 1
+    const fade = clamp(1 - recent / peakRate);                        // hvor mye raten har falt
+    const after = clamp((now - tPeak) / 40);                          // tid etter toppen
+    risk = 100 * (0.6 * silence + 0.3 * fade + 0.1 * after);
+  }
+  drawRisk(risk);
+  $('pops').textContent = pops.length;
+  $('rate').textContent = recent.toFixed(1);
+  $('gap').textContent = lastPop === null ? '–' : gap.toFixed(1);
+  $('status').textContent = el < 1.5 ? T.learning : !started ? (pops.length ? T.starting : T.waiting) : risk < thr.value ? T.popping : T.done;
+  if (started && !alarmed && risk >= thr.value) alarm(risk);
+  if (el > 600) stop(false); // sikkerhetsstopp etter 10 min
+}
+
+// --- Alarm ---
+function beep(){
+  if (!ctx || ctx.state === 'closed') return;
+  const o = ctx.createOscillator(), g = ctx.createGain();
+  o.type = 'square'; o.frequency.value = 1800;
+  g.gain.setValueAtTime(0.0001, ctx.currentTime);
+  g.gain.exponentialRampToValueAtTime(0.6, ctx.currentTime + 0.01);
+  g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.35);
+  o.connect(g).connect(ctx.destination); o.start(); o.stop(ctx.currentTime + 0.4);
+}
+function alarm(risk){
+  alarmed = true;
+  $('alarmtxt').textContent = Math.round(risk) + T.alarmTxt + pops.length + ' ' + T.pops;
+  $('alarm').style.display = 'flex';
+  beep(); alarmLoop = setInterval(() => { beep(); navigator.vibrate?.(300); }, 600);
+  navigator.vibrate?.([400, 150, 400]);
+  const url = hook.value.trim();
+  if (/^https:\/\//.test(url)) fetch(url, {method:'POST', mode:'no-cors', headers:{'Content-Type':'application/json'}, body: JSON.stringify({risk: Math.round(risk), pops: pops.length})}).catch(()=>{});
+}
+function stopAlarm(){ clearInterval(alarmLoop); $('alarm').style.display = 'none'; }
+$('ack').onclick = () => stop(true);
+$('go').onclick = () => running ? stop(true) : start();
+
+// --- Læring: juster terskelen litt ut fra resultatet ---
+document.querySelectorAll('[data-fb]').forEach(b => b.onclick = () => {
+  const fb = b.dataset.fb, cur = +thr.value;
+  const nv = fb === 'burnt' ? Math.max(20, cur - 5) : fb === 'raw' ? Math.min(90, cur + 5) : cur;
+  thr.value = nv; store.set('thr', nv); showThr();
+  const hist = store.get('hist', []); hist.push({t: Date.now(), fb, thr: cur}); store.set('hist', hist.slice(-50));
+  $('fbmsg').textContent = fb === 'ok' ? T.fbKeep : T.fbAdj + nv + ' %.';
+});
+$('reset').onclick = () => { store.set('hist', []); thr.value = 55; store.set('thr', 55); showThr(); };
+
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
