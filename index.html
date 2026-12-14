@@ -65,6 +65,7 @@ button{font:inherit;border:0;cursor:pointer;color:var(--ink)}
 .stats{display:flex;justify-content:space-between;gap:6px;margin:16px 0 6px;flex-wrap:wrap}
 .stats div{flex:1 1 22%;text-align:center}
 .idle .stats,.idle .meter{display:none}
+.promise{text-align:center;font-size:.88rem;font-weight:800;color:var(--ink);margin:8px 0 0}
 .tagline{font-family:Bagel,Nunito,sans-serif;font-size:1.15rem;line-height:1.2;text-align:center;color:var(--ink);margin:10px 0 4px}
 .desk{display:none}
 @media (hover:hover) and (pointer:fine) and (min-width:900px){.desk{display:flex;flex-direction:column;align-items:center;gap:8px;position:fixed;right:28px;top:28px;width:190px;background:var(--paper);border:3px solid var(--ink);border-radius:16px;padding:14px;box-shadow:4px 4px 0 var(--ink);text-align:center;font-weight:700;font-size:.9rem}.desk img{width:140px;height:140px}}
@@ -154,6 +155,7 @@ footer p{margin:.3em 0}
   <p class="thr-note"><span data-i="alarmAt">Alarm at</span> <b id="thrv"></b></p>
 
   <button class="primary" id="go">Start listening</button>
+  <p class="promise" data-i="micPromise">🔒 The sound stays on your phone – nothing is recorded.</p>
   <button class="popnow" id="popnow" data-i="popNow" style="display:none">🍿 It’s popping now!</button>
   <div class="row" id="ctl" style="display:none;margin-top:12px"><button id="pause" data-i="pauseBtn">⏸ Pause</button><button id="cancel" data-i="cancelBtn">⏹ Cancel</button></div>
   <p id="msg" class="hint center"></p>
@@ -242,7 +244,7 @@ footer p{margin:.3em 0}
   <footer>
     <p><label class="langlbl">🌐 <span data-i="langLbl">Language</span> <select id="langsel" class="langsel" aria-label="Language"></select></label></p>
     <p data-i="privacy">Sound is processed only on your phone and never recorded. Your settings and a log of your last bags (pop times only) are stored in this browser. Nothing is sent, except the webhook if you add one.</p>
-    <p><a href="mailto:hello@popnanny.com?subject=Partnership" data-i="partner">Popcorn brand? Partner with PopNanny</a> · <a href="mailto:hello@popnanny.com">hello@popnanny.com</a></p>
+    <p><a href="about.html" data-i="aboutLink">About PopNanny</a> · <a href="mailto:hello@popnanny.com?subject=Partnership" data-i="partner">Popcorn brand? Partner with PopNanny</a> · <a href="mailto:hello@popnanny.com">hello@popnanny.com</a></p>
   </footer>
 </main>
 
@@ -253,7 +255,7 @@ footer p{margin:.3em 0}
   <button id="ack" data-i="ack">Stopped</button>
 </div>
 
-<script src="i18n.js?v=15" defer></script>
-<script src="app.js?v=15" defer></script>
+<script src="i18n.js?v=16" defer></script>
+<script src="app.js?v=16" defer></script>
 </body>
 </html>

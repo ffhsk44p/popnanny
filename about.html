@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>About PopNanny – who makes it and how your data is handled</title>
+<meta name="description" content="PopNanny is made by Vegard in Norway. The microphone sound stays on your phone and is never recorded. No accounts, no cookies, no ad tracking.">
+<meta name="theme-color" content="#FFD84D">
+<link rel="canonical" href="https://popnanny.com/about.html">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+@font-face{font-family:Bagel;src:url(fonts/bagel.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Nunito;src:url(fonts/nunito.woff2) format("woff2");font-weight:300 900;font-display:swap}
+:root{--butter:#FFD84D;--paper:#FFFDF6;--ink:#1F2A55;--red:#E0352B;--dim:#41475F}
+*{box-sizing:border-box}
+body{margin:0;background:var(--butter);color:var(--ink);font-family:Nunito,system-ui,sans-serif;font-size:1.05rem;line-height:1.55}
+main{max-width:640px;margin:0 auto;padding:20px 18px 40px}
+.logo{font-family:Bagel,Nunito,sans-serif;font-size:2.2rem;line-height:1;margin:8px 0 4px;color:var(--red);text-shadow:3px 3px 0 var(--paper),5px 5px 0 var(--ink);text-decoration:none;display:inline-block}
+h1{font-family:Bagel,Nunito,sans-serif;font-weight:400;font-size:1.7rem;margin:18px 0 6px}
+h2{font-family:Bagel,Nunito,sans-serif;font-weight:400;font-size:1.25rem;margin:26px 0 4px}
+.panel{background:var(--paper);border:3px solid var(--ink);border-radius:18px;padding:4px 18px 16px;box-shadow:5px 5px 0 var(--ink);margin-top:14px}
+a{color:var(--ink);font-weight:800}
+.back{display:inline-block;margin-top:24px}
+footer{margin-top:28px;font-size:.9rem;color:var(--dim)}
+select{font:inherit;font-weight:800;background:var(--paper);border:2px solid var(--ink);border-radius:999px;padding:4px 10px;color:var(--ink)}
+</style>
+</head>
+<body>
+<main>
+  <a class="logo" href="./">PopNanny</a>
+  <h1 data-i="abT">About PopNanny</h1>
+  <p data-i="ab1">PopNanny is made by Vegard in Norway, as an independent side project. It started with one too many burnt bags and the question: couldn’t the phone just listen?</p>
+
+  <section class="panel">
+    <h2 data-i="abPrivH">Your privacy</h2>
+    <p data-i="abPriv">The microphone sound is analysed on your phone and never recorded, stored or sent anywhere. Your settings and a short log of your last bags (only the times of the pops, never sound) are kept in your browser. There are no accounts, no cookies and no ads trackers. If you add a Home Assistant webhook, the alarm is sent only to the address you entered.</p>
+  </section>
+
+  <section class="panel">
+    <h2 data-i="abSafeH">Use it with common sense</h2>
+    <p data-i="abSafe">PopNanny is a helper, not a fire alarm. Stay near the microwave while it pops, follow the instructions on the bag, and stop the microwave if you smell anything burning.</p>
+  </section>
+
+  <section class="panel">
+    <h2 data-i="abContactH">Contact</h2>
+    <p><span data-i="abContact">Questions, ideas or a popcorn brand that wants to work with us? Email</span> <a href="mailto:hello@popnanny.com">hello@popnanny.com</a>.</p>
+    <p><a href="https://github.com/ffhsk44p/popnanny" rel="noopener" data-i="abSource">The source code is open on GitHub.</a></p>
+  </section>
+
+  <a class="back" href="./" data-i="back">← Back to PopNanny</a>
+  <footer><label>🌐 <span data-i="langLbl">Language</span> <select id="langsel" aria-label="Language"></select></label></footer>
+</main>
+<script src="i18n.js?v=16" defer></script>
+<script src="about.js?v=16" defer></script>
+</body>
+</html>
