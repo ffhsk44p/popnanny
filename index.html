@@ -3,9 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>PopNanny – the popcorn timer that listens</title>
+<title>PopNanny – microwave popcorn timer that listens | Never burn popcorn</title>
 <meta name="description" content="Put your phone next to the microwave. PopNanny listens to the popping and tells you before it burns.">
 <meta name="theme-color" content="#1b1410">
+<link rel="canonical" href="https://popnanny.com/">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PopNanny">
+<meta property="og:title" content="PopNanny – the popcorn timer that listens">
+<meta property="og:description" content="Put your phone next to the microwave. PopNanny listens to the popping and tells you before it burns. Free, no app install, no sign-up.">
+<meta property="og:url" content="https://popnanny.com/">
+<meta property="og:image" content="https://popnanny.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"PopNanny","url":"https://popnanny.com/","description":"Microwave popcorn timer that listens to the popping with your phone's microphone and alerts you before the popcorn burns.","applicationCategory":"LifestyleApplication","operatingSystem":"Any (web browser)","browserRequirements":"Requires microphone access","inLanguage":["en","nb"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"image":"https://popnanny.com/og-image.png"}</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <style>
@@ -43,13 +55,14 @@ input[type=range]{width:100%;accent-color:var(--acc);height:32px}
 #feedback{display:none}
 details summary{cursor:pointer;color:var(--dim)}
 .err{color:var(--bad);font-weight:600}
+.about h2{font-size:1.15rem;margin:.6em 0 .3em}.about h3{font-size:1rem;margin:.9em 0 .2em}.about p{color:var(--dim);margin:.2em 0}
 footer{color:var(--dim);font-size:.8rem;text-align:center;margin-top:20px}
 </style>
 </head>
 <body>
 <main>
   <h1><span aria-hidden="true">🍿</span> PopNanny</h1>
-  <p class="sub" data-i="sub"></p>
+  <p class="sub" data-i="sub">Put your phone 30–50 cm from the microwave door, tap Start, then start the microwave.</p>
 
   <section class="card">
     <div class="gauge">
@@ -60,228 +73,75 @@ footer{color:var(--dim);font-size:.8rem;text-align:center;margin-top:20px}
       </svg>
       <div class="mid">
         <div class="big" id="risk">0</div>
-        <div class="lbl" data-i="riskLbl"></div>
-        <div class="status" id="status"></div>
+        <div class="lbl" data-i="riskLbl">% burn risk</div>
+        <div class="status" id="status">Ready</div>
       </div>
     </div>
     <div class="stats">
-      <div><b id="pops">0</b><span data-i="pops"></span></div>
-      <div><b id="rate">0</b><span data-i="rate"></span></div>
-      <div><b id="gap">–</b><span data-i="gap"></span></div>
+      <div><b id="pops">0</b><span data-i="pops">pops</span></div>
+      <div><b id="rate">0</b><span data-i="rate">pops/s</span></div>
+      <div><b id="gap">–</b><span data-i="gap">s quiet</span></div>
     </div>
     <div class="meter" ><i id="lvl"></i></div>
   </section>
 
-  <button class="primary" id="go"></button>
+  <button class="primary" id="go">Start listening</button>
   <p id="msg" class="hint"></p>
 
   <section class="card" id="feedback">
-    <label data-i="how"></label>
+    <label data-i="how">How did it turn out?</label>
     <div class="row">
-      <button data-fb="raw" data-i="fbRaw"></button>
-      <button data-fb="ok" data-i="fbOk"></button>
-      <button data-fb="burnt" data-i="fbBurnt"></button>
+      <button data-fb="raw" data-i="fbRaw">Lots unpopped</button>
+      <button data-fb="ok" data-i="fbOk">Perfect</button>
+      <button data-fb="burnt" data-i="fbBurnt">Burnt</button>
     </div>
-    <p class="hint" id="fbmsg" data-i="fbHint"></p>
+    <p class="hint" id="fbmsg" data-i="fbHint">Your answer adjusts the threshold a little for next time.</p>
   </section>
 
   <section class="card">
-    <label for="thr"><span data-i="thrQ"></span> <span id="thrv"></span></label>
+    <label for="thr"><span data-i="thrQ">How much risk will you take?</span> <span id="thrv"></span></label>
     <input type="range" id="thr" min="20" max="90" step="1" value="55">
-    <div class="scale"><span data-i="scaleLo"></span><span style="text-align:right" data-i="scaleHi"></span></div>
+    <div class="scale"><span data-i="scaleLo">Careful<br>(more unpopped)</span><span style="text-align:right" data-i="scaleHi">Max pop<br>(may burn)</span></div>
   </section>
 
   <section class="card">
     <details>
-      <summary data-i="settings"></summary>
+      <summary data-i="settings">Settings</summary>
       <div style="margin-top:12px">
-        <label for="sens"><span data-i="sens"></span> <span id="sensv"></span></label>
+        <label for="sens"><span data-i="sens">Pop sensitivity</span> <span id="sensv"></span></label>
         <input type="range" id="sens" min="1" max="10" step="1" value="5">
-        <p class="hint" data-i="sensHint"></p>
-        <label for="hook" style="margin-top:12px" data-i="hook"></label>
+        <p class="hint" data-i="sensHint">Raise it if pops are missed, lower it if kitchen noise counts as pops.</p>
+        <label for="hook" style="margin-top:12px" data-i="hook">Home Assistant webhook (optional)</label>
         <input id="hook" type="url" placeholder="https://…/api/webhook/popnanny" style="width:100%;padding:10px;border-radius:10px;border:0;background:#3b2e25;color:var(--txt);font:inherit">
-        <p class="hint" data-i="hookHint"></p>
-        <button id="reset" style="margin-top:10px;background:#3b2e25;color:var(--txt)" data-i="reset"></button>
+        <p class="hint" data-i="hookHint">Gets a POST with the risk when the alarm goes off. Stored only in this browser.</p>
+        <button id="reset" style="margin-top:10px;background:#3b2e25;color:var(--txt)" data-i="reset">Reset learning</button>
       </div>
     </details>
   </section>
 
-  <footer><span data-i="privacy"></span><br><a href="mailto:hello@popnanny.com" style="color:var(--dim)">hello@popnanny.com</a></footer>
+  <section class="card about">
+    <h2>How PopNanny works</h2>
+    <p>Microwave popcorn is done when the popping slows down to about two seconds between pops. PopNanny uses your phone's microphone to count the pops, tracks how fast they come, and shows a burn risk that rises as the popping fades. You choose how much risk to take: stop early and never burn a bag, or wait longer for fewer unpopped kernels.</p>
+    <h2>FAQ</h2>
+    <h3>Do I need to install an app?</h3>
+    <p>No. PopNanny runs in the browser on any phone. You can add it to your home screen to use it like an app.</p>
+    <h3>Is my audio recorded or uploaded?</h3>
+    <p>No. Sound is analysed on your phone only. Nothing is recorded, stored or sent anywhere.</p>
+    <h3>Where should I put my phone?</h3>
+    <p>30–50 cm from the microwave door, with the screen on. Start PopNanny first, then the microwave.</p>
+    <h3>Does it work with any microwave popcorn?</h3>
+    <p>Yes. Because it listens to the actual popping, it adapts to your microwave's power and your brand of popcorn. Use the feedback buttons after each bag to fine-tune it.</p>
+  </section>
+  <footer><span data-i="privacy">Sound is processed only on your phone. Nothing is stored or sent, except the webhook if you add one.</span><br><a href="mailto:hello@popnanny.com" style="color:var(--dim)">hello@popnanny.com</a></footer>
 </main>
 
 <div id="alarm" role="alertdialog" aria-live="assertive">
   <div style="font-size:4rem">🍿</div>
-  <h2 data-i="stop"></h2>
+  <h2 data-i="stop">Stop the microwave!</h2>
   <p id="alarmtxt"></p>
-  <button id="ack" data-i="ack"></button>
+  <button id="ack" data-i="ack">Stopped</button>
 </div>
 
-<script>
-'use strict';
-const $ = id => document.getElementById(id);
-const store = {
-  get(k, d){ try{ const v = localStorage.getItem('popnanny.'+k); return v===null?d:JSON.parse(v);}catch(e){return d;} },
-  set(k, v){ try{ localStorage.setItem('popnanny.'+k, JSON.stringify(v)); }catch(e){} }
-};
-
-const L = {
- en: {sub:'Put your phone 30–50 cm from the microwave door, tap Start, then start the microwave.', riskLbl:'% burn risk', pops:'pops', rate:'pops/s', gap:'s quiet', start:'Start listening', stopBtn:'Stop', ready:'Ready', how:'How did it turn out?', fbRaw:'Lots unpopped', fbOk:'Perfect', fbBurnt:'Burnt', fbHint:'Your answer adjusts the threshold a little for next time.', thrQ:'How much risk will you take?', scaleLo:'Careful<br>(more unpopped)', scaleHi:'Max pop<br>(may burn)', settings:'Settings', sens:'Pop sensitivity', sensHint:'Raise it if pops are missed, lower it if kitchen noise counts as pops.', hook:'Home Assistant webhook (optional)', hookHint:'Gets a POST with the risk when the alarm goes off. Stored only in this browser.', reset:'Reset learning', privacy:'Sound is processed only on your phone. Nothing is stored or sent, except the webhook if you add one.', stop:'Stop the microwave!', ack:'Stopped', careful:'careful', normal:'normal', max:'max pop', noMic:'No microphone access. Allow the microphone for this page and try again.', learning:'Learning background noise …', starting:'Popping is starting …', waiting:'Waiting for pops …', popping:'Popping', done:'Done!', alarmTxt:' % burn risk · ', fbKeep:'Great! Threshold kept.', fbAdj:'Threshold adjusted to '},
- nb: {sub:'Legg telefonen 30–50 cm fra ovnsdøra, trykk Start, og start mikrobølgeovnen.', riskLbl:'% brennrisiko', pops:'popp', rate:'popp/s', gap:'s stille', start:'Start lytting', stopBtn:'Stopp', ready:'Klar', how:'Hvordan ble det?', fbRaw:'Mye upoppet', fbOk:'Perfekt', fbBurnt:'Svidd', fbHint:'Svaret justerer terskelen litt for neste gang.', thrQ:'Hvor mye risiko tar du?', scaleLo:'Forsiktig<br>(mer upoppet)', scaleHi:'Maks popp<br>(kan svi seg)', settings:'Innstillinger', sens:'Følsomhet for popp', sensHint:'Øk hvis den ikke hører poppene, senk hvis den teller kjøkkenlyd.', hook:'Home Assistant-webhook (valgfritt)', hookHint:'Får et POST-kall med risiko når alarmen går. Lagres bare i denne nettleseren.', reset:'Nullstill læring', privacy:'Lyden behandles bare på telefonen din. Ingenting lagres eller sendes, bortsett fra webhook hvis du legger inn en.', stop:'Stopp ovnen!', ack:'Stoppet', careful:'forsiktig', normal:'normal', max:'maks popp', noMic:'Fikk ikke tilgang til mikrofonen. Tillat mikrofon for denne siden og prøv igjen.', learning:'Lærer bakgrunnslyden …', starting:'Poppingen starter …', waiting:'Venter på popp …', popping:'Popper', done:'Ferdig!', alarmTxt:' % brennrisiko · ', fbKeep:'Flott! Terskelen beholdes.', fbAdj:'Terskelen er justert til '}
-};
-const lang = /^(nb|no|nn)/i.test(navigator.language || '') ? 'nb' : 'en';
-const T = L[lang];
-document.documentElement.lang = lang;
-document.querySelectorAll('[data-i]').forEach(e => { e.innerHTML = T[e.dataset.i]; });
-$('go').textContent = T.start; $('status').textContent = T.ready;
-
-// --- Innstillinger ---
-const thr = $('thr'), sens = $('sens'), hook = $('hook');
-thr.value = store.get('thr', 55); sens.value = store.get('sens', 5); hook.value = store.get('hook', '');
-const thrText = v => v < 40 ? T.careful : v < 65 ? T.normal : T.max;
-function showThr(){ $('thrv').textContent = thr.value + ' % (' + thrText(+thr.value) + ')'; drawMark(); }
-thr.oninput = () => { store.set('thr', +thr.value); showThr(); };
-sens.oninput = () => { store.set('sens', +sens.value); $('sensv').textContent = sens.value; sendSens(); };
-hook.onchange = () => store.set('hook', hook.value.trim());
-$('sensv').textContent = sens.value;
-
-// --- Måler ---
-const ARC = 396; // 270 grader av omkretsen
-function drawMark(){
-  const ang = 270 * thr.value / 100 * Math.PI / 180;
-  const cx = 100, cy = 100;
-  $('mark').setAttribute('x1', cx + 74 * Math.cos(ang)); $('mark').setAttribute('y1', cy + 74 * Math.sin(ang));
-  $('mark').setAttribute('x2', cx + 96 * Math.cos(ang)); $('mark').setAttribute('y2', cy + 96 * Math.sin(ang));
-}
-function drawRisk(r){
-  $('arc').setAttribute('stroke-dasharray', (ARC * r / 100).toFixed(1) + ' 528');
-  $('arc').setAttribute('stroke', r < thr.value * 0.6 ? 'var(--ok)' : r < thr.value ? 'var(--warn)' : 'var(--bad)');
-  $('risk').textContent = Math.round(r);
-}
-showThr(); drawRisk(0);
-
-// --- Lyd: AudioWorklet som finner korte lydtopper (popp) ---
-const workletSrc = `
-class PopDetector extends AudioWorkletProcessor {
-  constructor(){ super(); this.floor = 0.002; this.last = -1; this.k = 6; this.n = 0; this.peakAcc = 0;
-    this.port.onmessage = e => { if (e.data.k) this.k = e.data.k; }; }
-  process(inputs){
-    const ch = inputs[0] && inputs[0][0]; if (!ch) return true;
-    let peak = 0, sum = 0;
-    for (let i = 0; i < ch.length; i++){ const a = Math.abs(ch[i]); if (a > peak) peak = a; sum += a; }
-    const mean = sum / ch.length;
-    const t = currentTime;
-    // Støygulv følger gjennomsnittsnivået sakte (ovnsduren)
-    this.floor = this.floor * 0.995 + mean * 0.005;
-    if (peak > this.floor * this.k && peak > 0.02 && t - this.last > 0.06){
-      this.last = t; this.port.postMessage({pop: t, peak});
-    }
-    this.peakAcc = Math.max(this.peakAcc, peak);
-    if (++this.n % 8 === 0){ this.port.postMessage({lvl: this.peakAcc, floor: this.floor}); this.peakAcc = 0; }
-    return true;
-  }
-}
-registerProcessor('pop-detector', PopDetector);`;
-
-let ctx, stream, node, wakeLock, timer, running = false;
-let pops = [], t0 = 0, peakRate = 0, tPeak = 0, alarmed = false, alarmLoop;
-
-const kFromSens = s => 12 - s; // følsomhet 1..10 -> terskelfaktor 11..2
-function sendSens(){ if (node) node.port.postMessage({k: kFromSens(+sens.value)}); }
-
-async function start(){
-  $('msg').textContent = ''; $('msg').className = 'hint';
-  try{
-    stream = await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false, noiseSuppression:false, autoGainControl:false}});
-  }catch(e){
-    $('msg').textContent = T.noMic; $('msg').className = 'err'; return;
-  }
-  ctx = new (window.AudioContext || window.webkitAudioContext)();
-  const url = URL.createObjectURL(new Blob([workletSrc], {type:'application/javascript'}));
-  await ctx.audioWorklet.addModule(url);
-  const src = ctx.createMediaStreamSource(stream);
-  const hp = ctx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 1500; hp.Q.value = 0.7;
-  node = new AudioWorkletNode(ctx, 'pop-detector');
-  src.connect(hp).connect(node);
-  sendSens();
-  node.port.onmessage = e => {
-    if (e.data.pop !== undefined){ if (ctx.currentTime - t0 > 1.5) pops.push(e.data.pop); }
-    if (e.data.lvl !== undefined) $('lvl').style.width = Math.min(100, e.data.lvl * 250) + '%';
-  };
-  try{ wakeLock = await navigator.wakeLock?.request('screen'); }catch(e){}
-  pops = []; t0 = ctx.currentTime; peakRate = 0; tPeak = 0; alarmed = false; running = true;
-  $('feedback').style.display = 'none';
-  $('go').textContent = T.stopBtn; $('go').classList.add('stop');
-  timer = setInterval(tick, 100);
-}
-
-function stop(showFb){
-  running = false; clearInterval(timer); stopAlarm();
-  try{ node?.disconnect(); stream?.getTracks().forEach(t => t.stop()); ctx?.close(); }catch(e){}
-  try{ wakeLock?.release(); }catch(e){}
-  $('go').textContent = T.start; $('go').classList.remove('stop');
-  $('status').textContent = T.ready; $('lvl').style.width = '0';
-  if (showFb && pops.length >= 8) $('feedback').style.display = 'block';
-}
-
-// --- Risikomodell ---
-const clamp = x => Math.max(0, Math.min(1, x));
-function tick(){
-  const now = ctx.currentTime, el = now - t0;
-  const recent = pops.filter(p => now - p < 2).length / 2;          // popp per sekund siste 2 s
-  if (recent > peakRate){ peakRate = recent; tPeak = now; }
-  const started = pops.length >= 8 && peakRate >= 1.5;
-  const lastPop = pops.length ? pops[pops.length - 1] : null;
-  const gap = lastPop === null ? 0 : now - lastPop;
-  let risk = 0;
-  if (started){
-    const silence = clamp((gap - 0.5) / 3.0);                       // 0,5 s -> 0, 3,5 s -> 1
-    const fade = clamp(1 - recent / peakRate);                        // hvor mye raten har falt
-    const after = clamp((now - tPeak) / 40);                          // tid etter toppen
-    risk = 100 * (0.6 * silence + 0.3 * fade + 0.1 * after);
-  }
-  drawRisk(risk);
-  $('pops').textContent = pops.length;
-  $('rate').textContent = recent.toFixed(1);
-  $('gap').textContent = lastPop === null ? '–' : gap.toFixed(1);
-  $('status').textContent = el < 1.5 ? T.learning : !started ? (pops.length ? T.starting : T.waiting) : risk < thr.value ? T.popping : T.done;
-  if (started && !alarmed && risk >= thr.value) alarm(risk);
-  if (el > 600) stop(false); // sikkerhetsstopp etter 10 min
-}
-
-// --- Alarm ---
-function beep(){
-  if (!ctx || ctx.state === 'closed') return;
-  const o = ctx.createOscillator(), g = ctx.createGain();
-  o.type = 'square'; o.frequency.value = 1800;
-  g.gain.setValueAtTime(0.0001, ctx.currentTime);
-  g.gain.exponentialRampToValueAtTime(0.6, ctx.currentTime + 0.01);
-  g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.35);
-  o.connect(g).connect(ctx.destination); o.start(); o.stop(ctx.currentTime + 0.4);
-}
-function alarm(risk){
-  alarmed = true;
-  $('alarmtxt').textContent = Math.round(risk) + T.alarmTxt + pops.length + ' ' + T.pops;
-  $('alarm').style.display = 'flex';
-  beep(); alarmLoop = setInterval(() => { beep(); navigator.vibrate?.(300); }, 600);
-  navigator.vibrate?.([400, 150, 400]);
-  const url = hook.value.trim();
-  if (/^https:\/\//.test(url)) fetch(url, {method:'POST', mode:'no-cors', headers:{'Content-Type':'application/json'}, body: JSON.stringify({risk: Math.round(risk), pops: pops.length})}).catch(()=>{});
-}
-function stopAlarm(){ clearInterval(alarmLoop); $('alarm').style.display = 'none'; }
-$('ack').onclick = () => stop(true);
-$('go').onclick = () => running ? stop(true) : start();
-
-// --- Læring: juster terskelen litt ut fra resultatet ---
-document.querySelectorAll('[data-fb]').forEach(b => b.onclick = () => {
-  const fb = b.dataset.fb, cur = +thr.value;
-  const nv = fb === 'burnt' ? Math.max(20, cur - 5) : fb === 'raw' ? Math.min(90, cur + 5) : cur;
-  thr.value = nv; store.set('thr', nv); showThr();
-  const hist = store.get('hist', []); hist.push({t: Date.now(), fb, thr: cur}); store.set('hist', hist.slice(-50));
-  $('fbmsg').textContent = fb === 'ok' ? T.fbKeep : T.fbAdj + nv + ' %.';
-});
-$('reset').onclick = () => { store.set('hist', []); thr.value = 55; store.set('thr', 55); showThr(); };
-
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
-</script>
+<script src="app.js?v=2" defer></script>
 </body>
 </html>
