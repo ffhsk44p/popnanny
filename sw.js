@@ -1,5 +1,5 @@
-const C = 'popnanny-v2';
-const FILES = ['./', 'index.html', 'app.js?v=2', 'manifest.webmanifest', 'icon.svg', 'icon-192.png'];
+const C = 'popnanny-v3';
+const FILES = ['./', 'index.html', 'app.js?v=3', 'manifest.webmanifest', 'icon.svg', 'icon-192.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(C).then(c => c.addAll(FILES))); self.skipWaiting(); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== C).map(k => caches.delete(k))))); self.clients.claim(); });
 // Nett først, cache som reserve (fungerer offline etter første besøk)

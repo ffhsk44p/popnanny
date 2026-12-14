@@ -6,8 +6,8 @@ const store = {
 };
 
 const L = {
- en: {sub:'Put your phone 30–50 cm from the microwave door, tap Start, then start the microwave.', riskLbl:'% burn risk', pops:'pops', rate:'pops/s', gap:'s quiet', start:'Start listening', stopBtn:'Stop', ready:'Ready', how:'How did it turn out?', fbRaw:'Lots unpopped', fbOk:'Perfect', fbBurnt:'Burnt', fbHint:'Your answer adjusts the threshold a little for next time.', thrQ:'How much risk will you take?', scaleLo:'Careful<br>(more unpopped)', scaleHi:'Max pop<br>(may burn)', settings:'Settings', sens:'Pop sensitivity', sensHint:'Raise it if pops are missed, lower it if kitchen noise counts as pops.', hook:'Home Assistant webhook (optional)', hookHint:'Gets a POST with the risk when the alarm goes off. Stored only in this browser.', reset:'Reset learning', privacy:'Sound is processed only on your phone. Nothing is stored or sent, except the webhook if you add one.', stop:'Stop the microwave!', ack:'Stopped', careful:'careful', normal:'normal', max:'max pop', noMic:'No microphone access. Allow the microphone for this page and try again.', learning:'Learning background noise …', starting:'Popping is starting …', waiting:'Waiting for pops …', popping:'Popping', done:'Done!', alarmTxt:' % burn risk · ', fbKeep:'Great! Threshold kept.', fbAdj:'Threshold adjusted to '},
- nb: {sub:'Legg telefonen 30–50 cm fra ovnsdøra, trykk Start, og start mikrobølgeovnen.', riskLbl:'% brennrisiko', pops:'popp', rate:'popp/s', gap:'s stille', start:'Start lytting', stopBtn:'Stopp', ready:'Klar', how:'Hvordan ble det?', fbRaw:'Mye upoppet', fbOk:'Perfekt', fbBurnt:'Svidd', fbHint:'Svaret justerer terskelen litt for neste gang.', thrQ:'Hvor mye risiko tar du?', scaleLo:'Forsiktig<br>(mer upoppet)', scaleHi:'Maks popp<br>(kan svi seg)', settings:'Innstillinger', sens:'Følsomhet for popp', sensHint:'Øk hvis den ikke hører poppene, senk hvis den teller kjøkkenlyd.', hook:'Home Assistant-webhook (valgfritt)', hookHint:'Får et POST-kall med risiko når alarmen går. Lagres bare i denne nettleseren.', reset:'Nullstill læring', privacy:'Lyden behandles bare på telefonen din. Ingenting lagres eller sendes, bortsett fra webhook hvis du legger inn en.', stop:'Stopp ovnen!', ack:'Stoppet', careful:'forsiktig', normal:'normal', max:'maks popp', noMic:'Fikk ikke tilgang til mikrofonen. Tillat mikrofon for denne siden og prøv igjen.', learning:'Lærer bakgrunnslyden …', starting:'Poppingen starter …', waiting:'Venter på popp …', popping:'Popper', done:'Ferdig!', alarmTxt:' % brennrisiko · ', fbKeep:'Flott! Terskelen beholdes.', fbAdj:'Terskelen er justert til '}
+ en: {sub:'Put your phone 30–50 cm from the microwave door, tap Start, then start the microwave.', riskLbl:'% burn risk', pops:'pops', rate:'pops/s', gap:'s quiet', start:'Start listening', stopBtn:'Stop', ready:'Ready', how:'How did it turn out?', fbRaw:'Lots unpopped', fbOk:'Perfect', fbBurnt:'Burnt', fbHint:'Your answer adjusts the threshold a little for next time.', thrQ:'How much risk will you take?', scaleLo:'Careful<br>(more unpopped)', scaleHi:'Max pop<br>(may burn)', settings:'Settings', sens:'Pop sensitivity', sensHint:'Raise it if pops are missed, lower it if kitchen noise counts as pops.', hook:'Home Assistant webhook (optional)', hookHint:'Gets a POST with the risk when the alarm goes off. Stored only in this browser.', reset:'Reset learning', privacy:'Sound is processed only on your phone. Nothing is stored or sent, except the webhook if you add one.', stop:'Stop the microwave!', ack:'Stopped', careful:'careful', normal:'normal', max:'max pop', noMic:'No microphone access. Allow the microphone for this page and try again.', learning:'Learning background noise …', starting:'Popping is starting …', waiting:'Waiting for pops …', popping:'Popping', done:'Done!', alarmTxt:' % burn risk · ', fbKeep:'Great! Threshold kept.', fbAdj:'Threshold adjusted to ', modeQ:'Pick your popping style', mSafe:'Safe Nanny', mSafeD:'Never burnt, a few unpopped', mClassic:'Movie Night', mClassicD:'Balanced', mDare:'Daredevil', mDareD:'Every last kernel', mSmart:'Smart', mSmartD:'Learns from your feedback', thrQ:'Fine-tune burn-risk threshold', autoSens:'Auto-tune listening', poppedLbl:'popped (est.)', qualLbl:'listening', wakeLbl:'screen', wakeHint:'Keep this screen open while popping – PopNanny keeps it awake for you.', qGood:'good', qOk:'ok', qWeak:'weak', qWeakMsg:'Weak signal – move the phone closer to the microwave door.', wakeOn:'awake', wakeOff:'may sleep', wakeOffMsg:'Your browser can’t keep the screen on – turn off auto-lock while popping.', hintSafe:'Stops early. You may get a few unpopped kernels, but never a burnt bag.', hintClassic:'The sweet spot for most microwaves.', hintDare:'Waits for the very last pops. Living dangerously.', hintSmart:'Starts balanced and adjusts to your microwave from your feedback.'},
+ nb: {sub:'Legg telefonen 30–50 cm fra ovnsdøra, trykk Start, og start mikrobølgeovnen.', riskLbl:'% brennrisiko', pops:'popp', rate:'popp/s', gap:'s stille', start:'Start lytting', stopBtn:'Stopp', ready:'Klar', how:'Hvordan ble det?', fbRaw:'Mye upoppet', fbOk:'Perfekt', fbBurnt:'Svidd', fbHint:'Svaret justerer terskelen litt for neste gang.', thrQ:'Hvor mye risiko tar du?', scaleLo:'Forsiktig<br>(mer upoppet)', scaleHi:'Maks popp<br>(kan svi seg)', settings:'Innstillinger', sens:'Følsomhet for popp', sensHint:'Øk hvis den ikke hører poppene, senk hvis den teller kjøkkenlyd.', hook:'Home Assistant-webhook (valgfritt)', hookHint:'Får et POST-kall med risiko når alarmen går. Lagres bare i denne nettleseren.', reset:'Nullstill læring', privacy:'Lyden behandles bare på telefonen din. Ingenting lagres eller sendes, bortsett fra webhook hvis du legger inn en.', stop:'Stopp ovnen!', ack:'Stoppet', careful:'forsiktig', normal:'normal', max:'maks popp', noMic:'Fikk ikke tilgang til mikrofonen. Tillat mikrofon for denne siden og prøv igjen.', learning:'Lærer bakgrunnslyden …', starting:'Poppingen starter …', waiting:'Venter på popp …', popping:'Popper', done:'Ferdig!', alarmTxt:' % brennrisiko · ', fbKeep:'Flott! Terskelen beholdes.', fbAdj:'Terskelen er justert til ', modeQ:'Velg poppestil', mSafe:'Bestemor', mSafeD:'Aldri svidd, litt upoppet', mClassic:'Kinokveld', mClassicD:'Balansert', mDare:'Våghals', mDareD:'Hvert eneste korn', mSmart:'Smart', mSmartD:'Lærer av svarene dine', thrQ:'Finjuster terskelen for brennrisiko', autoSens:'Automatisk justering av lyttingen', poppedLbl:'poppet (anslag)', qualLbl:'lytting', wakeLbl:'skjerm', wakeHint:'Hold skjermen åpen mens det popper – PopNanny holder den våken for deg.', qGood:'god', qOk:'ok', qWeak:'svak', qWeakMsg:'Svakt signal – flytt telefonen nærmere ovnsdøra.', wakeOn:'våken', wakeOff:'kan sovne', wakeOffMsg:'Nettleseren kan ikke holde skjermen på – slå av automatisk skjermlås mens det popper.', hintSafe:'Stopper tidlig. Kanskje noen upoppede korn, men aldri en svidd pose.', hintClassic:'Det beste kompromisset for de fleste ovner.', hintDare:'Venter på de aller siste poppene. Lever farlig.', hintSmart:'Starter balansert og tilpasser seg ovnen din ut fra svarene dine.'}
 };
 const lang = /^(nb|no|nn)/i.test(navigator.language || '') ? 'nb' : 'en';
 const T = L[lang];
@@ -15,13 +15,27 @@ document.documentElement.lang = lang;
 document.querySelectorAll('[data-i]').forEach(e => { e.innerHTML = T[e.dataset.i]; });
 $('go').textContent = T.start; $('status').textContent = T.ready;
 
-// --- Innstillinger ---
-const thr = $('thr'), sens = $('sens'), hook = $('hook');
-thr.value = store.get('thr', 55); sens.value = store.get('sens', 5); hook.value = store.get('hook', '');
+// --- Innstillinger og moduser ---
+const thr = $('thr'), sens = $('sens'), hook = $('hook'), autosens = $('autosens');
+const MODES = { safe:35, classic:55, dare:75, smart:55 };
+let mode = store.get('mode', 'classic'); if (!MODES[mode]) mode = 'classic';
+const offsets = store.get('offsets', {});              // læring per modus
+const modeThr = m => Math.max(20, Math.min(90, MODES[m] + (offsets[m] || 0)));
+sens.value = store.get('sens', 5); hook.value = store.get('hook', ''); autosens.checked = store.get('autosens', true);
 const thrText = v => v < 40 ? T.careful : v < 65 ? T.normal : T.max;
 function showThr(){ $('thrv').textContent = thr.value + ' % (' + thrText(+thr.value) + ')'; drawMark(); }
-thr.oninput = () => { store.set('thr', +thr.value); showThr(); };
+function setMode(m, keepThr){
+  mode = m; store.set('mode', m);
+  document.querySelectorAll('[data-mode]').forEach(b => b.classList.toggle('on', b.dataset.mode === m));
+  $('modehint').textContent = T['hint' + m[0].toUpperCase() + m.slice(1)] || '';
+  if (!keepThr){ thr.value = modeThr(m); }
+  showThr();
+}
+document.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => { setMode(b.dataset.mode); burst(18); });
+thr.oninput = () => { offsets[mode] = +thr.value - MODES[mode]; store.set('offsets', offsets); showThr(); };
 sens.oninput = () => { store.set('sens', +sens.value); $('sensv').textContent = sens.value; sendSens(); };
+autosens.onchange = () => { store.set('autosens', autosens.checked); sens.disabled = autosens.checked; sendSens(); };
+sens.disabled = autosens.checked;
 hook.onchange = () => store.set('hook', hook.value.trim());
 $('sensv').textContent = sens.value;
 
@@ -38,36 +52,45 @@ function drawRisk(r){
   $('arc').setAttribute('stroke', r < thr.value * 0.6 ? 'var(--ok)' : r < thr.value ? 'var(--warn)' : 'var(--bad)');
   $('risk').textContent = Math.round(r);
 }
-showThr(); drawRisk(0);
+drawRisk(0);
+setMode(mode);
 
 // --- Lyd: AudioWorklet som finner korte lydtopper (popp) ---
 const workletSrc = `
 class PopDetector extends AudioWorkletProcessor {
-  constructor(){ super(); this.floor = 0.002; this.last = -1; this.k = 6; this.n = 0; this.peakAcc = 0;
-    this.port.onmessage = e => { if (e.data.k) this.k = e.data.k; }; }
+  constructor(){ super(); this.floor = 0.002; this.last = -1; this.kMan = 6; this.auto = true; this.amb = 3; this.win = 0; this.winN = 0; this.winPop = false; this.n = 0; this.peakAcc = 0;
+    this.port.onmessage = e => { if (e.data.k) this.kMan = e.data.k; if (e.data.auto !== undefined) this.auto = e.data.auto; }; }
   process(inputs){
     const ch = inputs[0] && inputs[0][0]; if (!ch) return true;
     let peak = 0, sum = 0;
     for (let i = 0; i < ch.length; i++){ const a = Math.abs(ch[i]); if (a > peak) peak = a; sum += a; }
-    const mean = sum / ch.length;
-    const t = currentTime;
-    // Støygulv følger gjennomsnittsnivået sakte (ovnsduren)
-    this.floor = this.floor * 0.995 + mean * 0.005;
-    if (peak > this.floor * this.k && peak > 0.02 && t - this.last > 0.06){
-      this.last = t; this.port.postMessage({pop: t, peak});
-    }
+    const mean = sum / ch.length, t = currentTime;
+    this.floor = this.floor * 0.995 + mean * 0.005;              // støygulv (ovnsduren)
+    const ratio = peak / Math.max(this.floor, 1e-5);
+    // Automatisk: lær hvor høye de vanlige "ikke-popp"-toppene er, og sett terskelen godt over dem
+    const k = this.auto ? Math.min(20, Math.max(3, this.amb * 1.8)) : this.kMan;
+    let pop = false;
+    if (ratio > k && peak > 0.008 && t - this.last > 0.06){ this.last = t; pop = true; this.winPop = true; this.port.postMessage({pop: t, ratio, k}); }
+    this.win = Math.max(this.win, ratio);
+    if (++this.winN >= 32){ if (!this.winPop) this.amb = this.amb * 0.92 + this.win * 0.08; this.win = 0; this.winN = 0; this.winPop = false; }
     this.peakAcc = Math.max(this.peakAcc, peak);
-    if (++this.n % 8 === 0){ this.port.postMessage({lvl: this.peakAcc, floor: this.floor}); this.peakAcc = 0; }
+    if (++this.n % 8 === 0){ this.port.postMessage({lvl: this.peakAcc, k}); this.peakAcc = 0; }
     return true;
   }
 }
 registerProcessor('pop-detector', PopDetector);`;
 
 let ctx, stream, node, wakeLock, timer, running = false;
-let pops = [], t0 = 0, peakRate = 0, tPeak = 0, alarmed = false, alarmLoop;
+let pops = [], ratios = [], kNow = 6, t0 = 0, peakRate = 0, tPeak = 0, alarmed = false, alarmLoop;
 
 const kFromSens = s => 12 - s; // følsomhet 1..10 -> terskelfaktor 11..2
-function sendSens(){ if (node) node.port.postMessage({k: kFromSens(+sens.value)}); }
+function sendSens(){ if (node) node.port.postMessage({k: kFromSens(+sens.value), auto: autosens.checked}); }
+
+async function keepAwake(){
+  try{ wakeLock = await navigator.wakeLock.request('screen'); $('wake').textContent = T.wakeOn; wakeLock.addEventListener?.('release', () => { if (running) $('wake').textContent = T.wakeOff; }); }
+  catch(e){ wakeLock = null; $('wake').textContent = T.wakeOff; $('msg').textContent = T.wakeOffMsg; }
+}
+document.addEventListener('visibilitychange', () => { if (running && document.visibilityState === 'visible') keepAwake(); });
 
 async function start(){
   $('msg').textContent = ''; $('msg').className = 'hint';
@@ -85,11 +108,12 @@ async function start(){
   src.connect(hp).connect(node);
   sendSens();
   node.port.onmessage = e => {
-    if (e.data.pop !== undefined){ if (ctx.currentTime - t0 > 1.5) pops.push(e.data.pop); }
+    if (e.data.pop !== undefined){ if (ctx.currentTime - t0 > 1.5){ pops.push(e.data.pop); ratios.push(e.data.ratio / e.data.k); if (ratios.length > 30) ratios.shift(); burst(1); } }
+    if (e.data.k) kNow = e.data.k;
     if (e.data.lvl !== undefined) $('lvl').style.width = Math.min(100, e.data.lvl * 250) + '%';
   };
-  try{ wakeLock = await navigator.wakeLock?.request('screen'); }catch(e){}
-  pops = []; t0 = ctx.currentTime; peakRate = 0; tPeak = 0; alarmed = false; running = true;
+  await keepAwake();
+  pops = []; ratios = []; t0 = ctx.currentTime; peakRate = 0; tPeak = 0; alarmed = false; running = true;
   $('feedback').style.display = 'none';
   $('go').textContent = T.stopBtn; $('go').classList.add('stop');
   timer = setInterval(tick, 100);
@@ -98,7 +122,7 @@ async function start(){
 function stop(showFb){
   running = false; clearInterval(timer); stopAlarm();
   try{ node?.disconnect(); stream?.getTracks().forEach(t => t.stop()); ctx?.close(); }catch(e){}
-  try{ wakeLock?.release(); }catch(e){}
+  try{ wakeLock?.release(); }catch(e){} $('wake').textContent = '–';
   $('go').textContent = T.start; $('go').classList.remove('stop');
   $('status').textContent = T.ready; $('lvl').style.width = '0';
   if (showFb && pops.length >= 8) $('feedback').style.display = 'block';
@@ -106,6 +130,7 @@ function stop(showFb){
 
 // --- Risikomodell ---
 const clamp = x => Math.max(0, Math.min(1, x));
+const median = a => { if (!a.length) return 0; const b = [...a].sort((x, y) => x - y); return b[b.length >> 1]; };
 function tick(){
   const now = ctx.currentTime, el = now - t0;
   const recent = pops.filter(p => now - p < 2).length / 2;          // popp per sekund siste 2 s
@@ -113,20 +138,36 @@ function tick(){
   const started = pops.length >= 8 && peakRate >= 1.5;
   const lastPop = pops.length ? pops[pops.length - 1] : null;
   const gap = lastPop === null ? 0 : now - lastPop;
+  // Lyttekvalitet: hvor tydelig poppene stikker opp over terskelen
+  const q = median(ratios);                                       // 1 = akkurat på terskelen
+  const qual = !ratios.length ? null : q > 2.2 ? 'good' : q > 1.5 ? 'ok' : 'weak';
+  // Anslått andel poppet: før toppen ~ halvparten, etter toppen ut fra hvor fort raten faller
+  let popped = null;
+  if (started){
+    const slope = (peakRate - recent) / Math.max(0.5, now - tPeak);
+    const remaining = slope > 0.01 ? (recent * recent) / (2 * slope) : pops.length;
+    popped = Math.min(0.99, pops.length / (pops.length + remaining));
+  }
   let risk = 0;
   if (started){
-    const silence = clamp((gap - 0.5) / 3.0);                       // 0,5 s -> 0, 3,5 s -> 1
-    const fade = clamp(1 - recent / peakRate);                        // hvor mye raten har falt
-    const after = clamp((now - tPeak) / 40);                          // tid etter toppen
+    const silence = clamp((gap - 0.5) / 3.0);
+    const fade = clamp(1 - recent / peakRate);
+    const after = clamp((now - tPeak) / 40);
     risk = 100 * (0.6 * silence + 0.3 * fade + 0.1 * after);
+    if (qual === 'weak') risk = Math.min(100, risk + 15);           // usikker lytting -> vær forsiktig
+    else if (qual === 'ok') risk = Math.min(100, risk + 5);
   }
   drawRisk(risk);
   $('pops').textContent = pops.length;
   $('rate').textContent = recent.toFixed(1);
   $('gap').textContent = lastPop === null ? '–' : gap.toFixed(1);
+  $('popped').textContent = popped === null ? '–' : Math.round(popped * 100) + ' %';
+  $('qual').textContent = qual ? T['q' + qual[0].toUpperCase() + qual.slice(1)] : '–';
+  $('qual').style.color = qual === 'weak' ? 'var(--bad)' : qual === 'ok' ? 'var(--warn)' : qual ? 'var(--ok)' : '';
+  if (qual === 'weak' && el > 20) $('msg').textContent = T.qWeakMsg;
   $('status').textContent = el < 1.5 ? T.learning : !started ? (pops.length ? T.starting : T.waiting) : risk < thr.value ? T.popping : T.done;
   if (started && !alarmed && risk >= thr.value) alarm(risk);
-  if (el > 600) stop(false); // sikkerhetsstopp etter 10 min
+  if (el > 600) stop(false);
 }
 
 // --- Alarm ---
@@ -154,12 +195,39 @@ $('go').onclick = () => running ? stop(true) : start();
 
 // --- Læring: juster terskelen litt ut fra resultatet ---
 document.querySelectorAll('[data-fb]').forEach(b => b.onclick = () => {
-  const fb = b.dataset.fb, cur = +thr.value;
-  const nv = fb === 'burnt' ? Math.max(20, cur - 5) : fb === 'raw' ? Math.min(90, cur + 5) : cur;
-  thr.value = nv; store.set('thr', nv); showThr();
-  const hist = store.get('hist', []); hist.push({t: Date.now(), fb, thr: cur}); store.set('hist', hist.slice(-50));
-  $('fbmsg').textContent = fb === 'ok' ? T.fbKeep : T.fbAdj + nv + ' %.';
+  const fb = b.dataset.fb, step = mode === 'smart' ? 5 : 3;
+  const d = fb === 'burnt' ? -step : fb === 'raw' ? step : 0;
+  offsets[mode] = Math.max(-30, Math.min(30, (offsets[mode] || 0) + d)); store.set('offsets', offsets);
+  thr.value = modeThr(mode); showThr();
+  const hist = store.get('hist', []); hist.push({t: Date.now(), fb, mode, thr: +thr.value}); store.set('hist', hist.slice(-50));
+  $('fbmsg').textContent = fb === 'ok' ? T.fbKeep : T.fbAdj + thr.value + ' %.';
+  if (fb === 'ok') burst(30);
 });
-$('reset').onclick = () => { store.set('hist', []); thr.value = 55; store.set('thr', 55); showThr(); };
+$('reset').onclick = () => { store.set('hist', []); for (const k in offsets) delete offsets[k]; store.set('offsets', offsets); setMode(mode); };
+
+// --- Grafikk: popcorn som spretter ut av måleren ved hvert popp ---
+const fx = $('fx'), g2 = fx.getContext('2d'); let parts = [], fxOn = false;
+function sizeFx(){ const r = fx.getBoundingClientRect(), d = devicePixelRatio || 1; fx.width = r.width * d; fx.height = r.height * d; g2.setTransform(d, 0, 0, d, 0, 0); }
+addEventListener('resize', sizeFx); sizeFx();
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function kernel(x, y, r, rot){
+  g2.save(); g2.translate(x, y); g2.rotate(rot); g2.fillStyle = '#fff4d6';
+  for (const [dx, dy, rr] of [[0,0,1],[0.7,-0.4,0.75],[-0.65,-0.45,0.7],[0.1,-0.9,0.65],[-0.4,0.5,0.6],[0.5,0.55,0.55]]){ g2.beginPath(); g2.arc(dx*r, dy*r, rr*r, 0, 7); g2.fill(); }
+  g2.fillStyle = '#f2c14e'; g2.beginPath(); g2.arc(0.15*r, 0.25*r, 0.35*r, 0, 7); g2.fill(); g2.restore();
+}
+function burst(n){
+  if (reduce) return;
+  const w = fx.clientWidth, h = fx.clientHeight;
+  for (let i = 0; i < n; i++) parts.push({x: w/2 + (Math.random()-0.5)*w*0.25, y: h*0.55, vx: (Math.random()-0.5)*5, vy: -5 - Math.random()*5, r: 6 + Math.random()*6, rot: Math.random()*6, vr: (Math.random()-0.5)*0.3, life: 1});
+  if (!fxOn){ fxOn = true; requestAnimationFrame(anim); }
+  const big = $('risk'); big.classList.remove('pulse'); void big.offsetWidth; big.classList.add('pulse');
+}
+function anim(){
+  g2.clearRect(0, 0, fx.clientWidth, fx.clientHeight);
+  parts = parts.filter(p => p.life > 0 && p.y < fx.clientHeight + 30);
+  for (const p of parts){ p.vy += 0.35; p.x += p.vx; p.y += p.vy; p.rot += p.vr; p.life -= 0.012; g2.globalAlpha = Math.max(0, Math.min(1, p.life * 1.5)); kernel(p.x, p.y, p.r, p.rot); }
+  g2.globalAlpha = 1;
+  if (parts.length) requestAnimationFrame(anim); else { fxOn = false; g2.clearRect(0, 0, fx.clientWidth, fx.clientHeight); }
+}
 
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
