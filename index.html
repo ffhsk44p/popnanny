@@ -40,6 +40,8 @@ a{color:var(--ink)}
 .big.pulse{animation:pulse .35s}
 @keyframes pulse{50%{transform:scale(1.12)}}
 .stage svg.bucket.hop{animation:hop .22s ease-out}
+.popnow{display:block;margin:12px auto 0;font:inherit;font-weight:800;font-size:18px;padding:12px 22px;border-radius:999px;border:3px solid var(--ink);background:var(--paper);color:var(--ink);box-shadow:3px 3px 0 var(--ink);cursor:pointer}
+.popnow:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
 @keyframes hop{35%{transform:translateY(-6px) scale(1.03,.96)}70%{transform:translateY(1px) scale(.98,1.02)}}
 .tally{position:absolute;right:-4%;top:6%;z-index:3;background:var(--paper);border:3px solid var(--ink);border-radius:50%;width:88px;height:88px;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:3px 3px 0 var(--ink);transform:rotate(8deg);text-align:center;line-height:1}
 .tally b{font-family:'Bagel Fat One',system-ui,sans-serif;font-weight:400;font-size:26px;color:var(--ink)}
@@ -132,6 +134,7 @@ footer p{margin:.3em 0}
   <p class="thr-note"><span data-i="alarmAt">Alarm at</span> <b id="thrv"></b></p>
 
   <button class="primary" id="go">Start listening</button>
+  <button class="popnow" id="popnow" data-i="popNow" style="display:none">🍿 It’s popping now!</button>
   <div class="row" id="ctl" style="display:none;margin-top:12px"><button id="pause" data-i="pauseBtn">⏸ Pause</button><button id="cancel" data-i="cancelBtn">⏹ Cancel</button></div>
   <p id="msg" class="hint center"></p>
 
@@ -231,6 +234,6 @@ footer p{margin:.3em 0}
   <button id="ack" data-i="ack">Stopped</button>
 </div>
 
-<script src="app.js?v=7" defer></script>
+<script src="app.js?v=8" defer></script>
 </body>
 </html>
