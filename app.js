@@ -178,12 +178,13 @@ async function start2(){
 function logRun(){
   if (!ctx || pops.length < 8) return;
   const runs = store.get('runs', []);
-  runs.push({t: Date.now(), mode, thr: +thr.value, pops: pops.length, secs: Math.round((pops[pops.length - 1] || t0) - t0), prof: profKey(), fb: null,
+  runs.push({end: Math.round((ctx.currentTime - t0) * 10) / 10, lyd: Math.round(median(ratios) * 100) / 100, t: Date.now(), mode, thr: +thr.value, pops: pops.length, secs: Math.round((pops[pops.length - 1] || t0) - t0), prof: profKey(), fb: null,
     st: startedAt === null ? null : Math.round((startedAt - t0) * 10) / 10, al: alarmAt === null ? null : Math.round((alarmAt - t0) * 10) / 10,
     tl: pops.map(p => Math.round((p - t0) * 10)).join(',')});   // tidslinje i tideler av sekunder – bare tidspunkter, aldri lyd
   store.set('runs', runs.slice(-30)); drawHist();
 }
 function stop(showFb){
+  $('share').hidden = true; $('shMsg').textContent = '';
   if (running){ logRun(); if (!alarmed) track('lytting_avbrutt', {fase: startedAt === null ? 'før popping' : 'under popping', lyd: heard()}); }
   running = false; clearInterval(timer); stopAlarm();
   try{ node?.disconnect(); stream?.getTracks().forEach(t => t.stop()); ctx?.close(); }catch(e){}
@@ -301,8 +302,60 @@ document.querySelectorAll('[data-fb]').forEach(b => b.onclick = () => {
   const runs = store.get('runs', []); if (runs.length) { runs[runs.length - 1].fb = fb; store.set('runs', runs); drawHist(); }
   $('fbmsg').textContent = (fb === 'test' ? T.fbTestMsg : !lastAlarmed ? T.fbNoLearn : fb === 'ok' ? T.fbKeep : T.fbAdj + thr.value + ' %.') + ' ' + T.learnN + offsets._n + (offsets._n === 1 ? T.learnN1 : T.learnN2) + '.';
   if (fb === 'ok') burst(30);
+  showShare(fb);
 });
 $('reset').onclick = () => { store.set('hist', []); for (const k in offsets) delete offsets[k]; saveOffsets(); store.set('runs', []); drawHist(); setMode(mode); };
+
+// --- «Send resultatet»: frivillig, én gang per pose. Det som vises i boksen er nøyaktig feltene som sendes. Aldri lyd. ---
+const STATS = 'https://stats.popnanny.com/api/send', SITE = 'e1426851-c8f2-448f-9bd7-b52b4920187d';
+let shareRun = null; const sentRuns = new Set();
+let phoneGuess = /iPhone/.test(navigator.userAgent) ? 'iPhone' : /iPad/.test(navigator.userAgent) ? 'iPad' : '';
+navigator.userAgentData?.getHighEntropyValues?.(['model']).then(v => { if (v.model) phoneGuess = v.model; }).catch(() => {});
+function shareData(){
+  const r = shareRun, d = {
+    app: 19, result: {ok:'perfect', burnt:'burnt', raw:'unpopped'}[r.fb], stopped_by: r.al !== null ? 'alarm' : 'user',
+    mode: r.mode, threshold: r.thr, pops: r.pops, popping_started_s: r.st, alarm_s: r.al, stopped_s: r.end, sound_quality: r.lyd,
+    phone: $('shPhone').value.trim(), popcorn: $('shBrand').value.trim(), microwave: $('shOven').value.trim(), watt: $('shWatt').value, bag: setup.bag, language: lang
+  };
+  for (const k in d) if (d[k] === '' || d[k] === null || d[k] === undefined) delete d[k];
+  // Popptider i tideler av sekunder: første fra start, så avstanden til forrige. Deles opp fordi Umami tar høyst 500 tegn per felt.
+  let prev = 0, part = '', n = 1;
+  for (const x of r.tl.split(',').map(Number)){
+    const s = String(x - prev); prev = x;
+    if (part.length + s.length + 1 > 480){ d['pop_times_' + n++] = part; part = ''; if (n > 8) break; }
+    part += (part ? ' ' : '') + s;
+  }
+  if (part) d['pop_times_' + n] = part;
+  return d;
+}
+const shareText = () => Object.entries(shareData()).map(([k, v]) => k + ': ' + v).join('\n');
+function drawShare(){ $('shData').textContent = shareText(); $('shMail').href = 'mailto:hello@popnanny.com?subject=PopNanny%20result&body=' + encodeURIComponent(shareText()); }
+function showShare(fb){
+  const r = store.get('runs', []).slice(-1)[0];
+  if (fb === 'test' || !r || r.end === undefined || sentRuns.has(r.t)){ $('share').hidden = true; return; }
+  if (!shareRun || shareRun.t !== r.t){
+    $('shPhone').value = store.get('phone', '') || phoneGuess; $('shBrand').value = setup.brand || ''; $('shOven').value = setup.oven || ''; $('shWatt').value = setup.watt || '';
+    $('shMail').hidden = true; $('shMsg').textContent = '';
+  }
+  shareRun = r; drawShare(); $('share').hidden = false;
+}
+for (const id of ['shPhone', 'shBrand', 'shOven', 'shWatt']) $(id).addEventListener('input', drawShare);
+$('shBtn').onclick = async () => {
+  const run = shareRun, btn = $('shBtn'), data = shareData(); if (!run || btn.disabled) return;
+  btn.disabled = true; $('shMail').hidden = true; $('shMsg').textContent = T.shSending;
+  let ok = false;
+  const ac = new AbortController(), to = setTimeout(() => ac.abort(), 10000);
+  try{
+    const res = await fetch(STATS, {method:'POST', credentials:'omit', signal: ac.signal, headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({type:'event', payload:{website: SITE, hostname: location.hostname, url:'/', name:'resultat_sendt', data}})});
+    ok = res.ok && !!(await res.json()).sessionId;                  // Umami svarer 200 uten sessionId når den forkaster kallet
+  }catch(e){}
+  clearTimeout(to); btn.disabled = false;
+  if (ok){ sentRuns.add(run.t); store.set('phone', data.phone || ''); }
+  if (shareRun !== run && shareRun?.t !== run.t || running) return;   // ny pose i mellomtiden
+  if (ok) $('share').hidden = true; else $('shMail').hidden = false;
+  $('shMsg').textContent = ok ? T.shOk : T.shErr;
+};
 
 // --- Grafikk: popcorn som spretter ut av måleren ved hvert popp ---
 const fx = $('fx'), g2 = fx.getContext('2d'); let parts = [], fxOn = false;
