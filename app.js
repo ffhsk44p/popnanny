@@ -5,11 +5,19 @@ const store = {
   set(k, v){ try{ localStorage.setItem('popnanny.'+k, JSON.stringify(v)); }catch(e){} }
 };
 
+// Anonym statistikk (Umami): få hendelser per pose og bare faste verdier, så tallene kan leses ved både lav og høy trafikk. Aldri lyd, popptider eller fritekst.
+// popnanny.com/#ikke-tell slår av tellingen i denne nettleseren, #tell slår den på igjen.
+try{ if (location.hash === '#ikke-tell') localStorage.setItem('umami.disabled', '1'); else if (location.hash === '#tell') localStorage.removeItem('umami.disabled'); }catch(e){}
+const riskLevel = () => +thr.value < 40 ? 'lav' : +thr.value < 65 ? 'middels' : 'høy';
+const heard = () => { const q = median(ratios); return !ratios.length ? 'ingen' : q > 2.2 ? 'god' : q > 1.5 ? 'ok' : 'svak'; };   // hvor tydelig poppene høres
+function track(name, extra){ try{ window.umami?.track(name, {språk: lang, modus: mode, risiko: riskLevel(), ...extra})?.catch?.(() => {}); }catch(e){} }
+
 // Språk: lagret valg vinner, ellers første støttede språk i telefonens liste. nn/no → norsk bokmål, pt → brasiliansk portugisisk.
 const pickLang = () => { for (const l of (navigator.languages || [navigator.language || 'en'])){ const c = l.toLowerCase().slice(0, 2); const m = {no:'nb', nn:'nb'}[c] || c; if (L[m]) return m; } return 'en'; };
 const lang = (L[store.get('lang', '')] && store.get('lang', '')) || pickLang();
 const T = L[lang];
 document.documentElement.lang = lang;
+try{ window.umami?.identify({språk: lang})?.catch?.(() => {}); }catch(e){}   // språket appen vises på, også for dem som aldri starter
 if (T.docTitle) document.title = T.docTitle;
 document.querySelectorAll('[data-i]').forEach(e => { e.innerHTML = T[e.dataset.i]; });
 $('go').textContent = T.start; $('status').textContent = T.ready;
@@ -141,7 +149,8 @@ async function start2(){
   try{
     stream = await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false, noiseSuppression:false, autoGainControl:false}});
   }catch(e){
-    $('msg').textContent = T.noMic; $('msg').className = 'err'; return;
+    $('msg').textContent = T.noMic; $('msg').className = 'err';
+    track('mikrofon_avslått', {årsak: e.name === 'NotAllowedError' ? 'avslått' : e.name === 'NotFoundError' ? 'ingen mikrofon' : 'annet'}); return;
   }
   ctx = new (window.AudioContext || window.webkitAudioContext)();
   const url = URL.createObjectURL(new Blob([workletSrc], {type:'application/javascript'}));
@@ -163,6 +172,7 @@ async function start2(){
   $('go').textContent = T.stopBtn; $('go').classList.add('stop');
   paused = false; hasRun = true; $('ctl').style.display = 'flex'; $('pause').textContent = T.pauseBtn;
   timer = setInterval(tick, 100);
+  track('lytting_startet');
 }
 
 function logRun(){
@@ -174,7 +184,7 @@ function logRun(){
   store.set('runs', runs.slice(-30)); drawHist();
 }
 function stop(showFb){
-  if (running) logRun();
+  if (running){ logRun(); if (!alarmed) track('lytting_avbrutt', {fase: startedAt === null ? 'før popping' : 'under popping', lyd: heard()}); }
   running = false; clearInterval(timer); stopAlarm();
   try{ node?.disconnect(); stream?.getTracks().forEach(t => t.stop()); ctx?.close(); }catch(e){}
   try{ wakeLock?.release(); }catch(e){} $('wake').textContent = '–';
@@ -239,7 +249,7 @@ function tick(){
   $('status').textContent = el < 1.5 ? T.learning : startedAt === null ? (pops.length ? T.starting : T.waiting) : risk < thr.value ? T.popping : T.done;
   if (mayAlarm && !alarmed && risk >= thr.value) alarm(risk);
   // Sikkerhetsnett: hører vi ingen popping etter 4 min, eller har lyden stoppet (skjerm av / app i bakgrunnen), si fra tydelig
-  if (!alarmed && !warned && startedAt === null && el > 240){ warned = true; alarm(0, T.noPopWarn); }
+  if (!alarmed && !warned && startedAt === null && el > 240){ warned = true; track('ingen_popping_hørt', {lyd: heard()}); alarm(0, T.noPopWarn); }
   if (el > 600) stop(false);
 }
 
@@ -254,7 +264,7 @@ function beep(){
   o.connect(g).connect(ctx.destination); o.start(); o.stop(ctx.currentTime + 0.4);
 }
 function alarm(risk, text){
-  if (!text){ alarmAt = ctx.currentTime; alarmed = true; }
+  if (!text){ alarmAt = ctx.currentTime; alarmed = true; track('varsel_gitt', {lyd: heard()}); }
   $('alarmtxt').textContent = text || (Math.round(risk) + T.alarmTxt + pops.length + ' ' + T.pops);
   $('alarm').style.display = 'flex';
   beep(); alarmLoop = setInterval(() => { beep(); navigator.vibrate?.(300); }, 600);
@@ -279,6 +289,7 @@ $('pause').onclick = () => {
 // --- Læring: juster terskelen litt ut fra resultatet ---
 document.querySelectorAll('[data-fb]').forEach(b => b.onclick = () => {
   const fb = b.dataset.fb;
+  if (!lastFb && fb !== 'test') track('resultat_meldt', {svar: {ok:'perfekt', burnt:'svidd', raw:'for tidlig'}[fb] || 'annet', stoppet_av: lastAlarmed ? 'varsel' : 'bruker'});
   // Bare én tilbakemelding per pose teller; nytt trykk erstatter forrige. Lær bare når det var alarmen som bestemte stoppet.
   if (lastFb){ offsets._learn = (offsets._learn || 0) - lastFb.d; if (lastFb.counted) offsets._n = Math.max(0, (offsets._n || 1) - 1); }
   const n = offsets._n || 0, step = n < 3 ? 5 : n < 10 ? 3 : 2;   // lærer raskt i starten, roligere etter hvert
