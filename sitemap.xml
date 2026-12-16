@@ -1,5 +1,179 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://popnanny.com/</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://popnanny.com/about.html</loc><lastmod>2026-12-14</lastmod></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url><loc>https://popnanny.com/</loc><lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://popnanny.com/"/>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://popnanny.com/no/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://popnanny.com/sv/"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://popnanny.com/da/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://popnanny.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://popnanny.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://popnanny.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://popnanny.com/pt/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://popnanny.com/"/>
+  </url>
+  <url><loc>https://popnanny.com/no/</loc><lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://popnanny.com/"/>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://popnanny.com/no/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://popnanny.com/sv/"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://popnanny.com/da/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://popnanny.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://popnanny.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://popnanny.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://popnanny.com/pt/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://popnanny.com/"/>
+  </url>
+  <url><loc>https://popnanny.com/sv/</loc><lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://popnanny.com/"/>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://popnanny.com/no/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://popnanny.com/sv/"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://popnanny.com/da/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://popnanny.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://popnanny.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://popnanny.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://popnanny.com/pt/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://popnanny.com/"/>
+  </url>
+  <url><loc>https://popnanny.com/da/</loc><lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://popnanny.com/"/>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://popnanny.com/no/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://popnanny.com/sv/"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://popnanny.com/da/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://popnanny.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://popnanny.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://popnanny.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://popnanny.com/pt/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://popnanny.com/"/>
+  </url>
+  <url><loc>https://popnanny.com/de/</loc><lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://popnanny.com/"/>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://popnanny.com/no/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://popnanny.com/sv/"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://popnanny.com/da/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://popnanny.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://popnanny.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://popnanny.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://popnanny.com/pt/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://popnanny.com/"/>
+  </url>
+  <url><loc>https://popnanny.com/fr/</loc><lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://popnanny.com/"/>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://popnanny.com/no/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://popnanny.com/sv/"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://popnanny.com/da/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://popnanny.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://popnanny.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://popnanny.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://popnanny.com/pt/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://popnanny.com/"/>
+  </url>
+  <url><loc>https://popnanny.com/es/</loc><lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://popnanny.com/"/>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://popnanny.com/no/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://popnanny.com/sv/"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://popnanny.com/da/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://popnanny.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://popnanny.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://popnanny.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://popnanny.com/pt/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://popnanny.com/"/>
+  </url>
+  <url><loc>https://popnanny.com/pt/</loc><lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://popnanny.com/"/>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://popnanny.com/no/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://popnanny.com/sv/"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://popnanny.com/da/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://popnanny.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://popnanny.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://popnanny.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://popnanny.com/pt/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://popnanny.com/"/>
+  </url>
+  <url><loc>https://popnanny.com/about.html</loc><lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://popnanny.com/about.html"/>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://popnanny.com/no/about.html"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://popnanny.com/sv/about.html"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://popnanny.com/da/about.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://popnanny.com/de/about.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://popnanny.com/fr/about.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://popnanny.com/es/about.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://popnanny.com/pt/about.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://popnanny.com/about.html"/>
+  </url>
+  <url><loc>https://popnanny.com/no/about.html</loc><lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://popnanny.com/about.html"/>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://popnanny.com/no/about.html"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://popnanny.com/sv/about.html"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://popnanny.com/da/about.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://popnanny.com/de/about.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://popnanny.com/fr/about.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://popnanny.com/es/about.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://popnanny.com/pt/about.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://popnanny.com/about.html"/>
+  </url>
+  <url><loc>https://popnanny.com/sv/about.html</loc><lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://popnanny.com/about.html"/>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://popnanny.com/no/about.html"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://popnanny.com/sv/about.html"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://popnanny.com/da/about.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://popnanny.com/de/about.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://popnanny.com/fr/about.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://popnanny.com/es/about.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://popnanny.com/pt/about.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://popnanny.com/about.html"/>
+  </url>
+  <url><loc>https://popnanny.com/da/about.html</loc><lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://popnanny.com/about.html"/>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://popnanny.com/no/about.html"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://popnanny.com/sv/about.html"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://popnanny.com/da/about.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://popnanny.com/de/about.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://popnanny.com/fr/about.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://popnanny.com/es/about.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://popnanny.com/pt/about.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://popnanny.com/about.html"/>
+  </url>
+  <url><loc>https://popnanny.com/de/about.html</loc><lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://popnanny.com/about.html"/>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://popnanny.com/no/about.html"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://popnanny.com/sv/about.html"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://popnanny.com/da/about.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://popnanny.com/de/about.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://popnanny.com/fr/about.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://popnanny.com/es/about.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://popnanny.com/pt/about.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://popnanny.com/about.html"/>
+  </url>
+  <url><loc>https://popnanny.com/fr/about.html</loc><lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://popnanny.com/about.html"/>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://popnanny.com/no/about.html"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://popnanny.com/sv/about.html"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://popnanny.com/da/about.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://popnanny.com/de/about.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://popnanny.com/fr/about.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://popnanny.com/es/about.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://popnanny.com/pt/about.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://popnanny.com/about.html"/>
+  </url>
+  <url><loc>https://popnanny.com/es/about.html</loc><lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://popnanny.com/about.html"/>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://popnanny.com/no/about.html"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://popnanny.com/sv/about.html"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://popnanny.com/da/about.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://popnanny.com/de/about.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://popnanny.com/fr/about.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://popnanny.com/es/about.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://popnanny.com/pt/about.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://popnanny.com/about.html"/>
+  </url>
+  <url><loc>https://popnanny.com/pt/about.html</loc><lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://popnanny.com/about.html"/>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://popnanny.com/no/about.html"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://popnanny.com/sv/about.html"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://popnanny.com/da/about.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://popnanny.com/de/about.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://popnanny.com/fr/about.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://popnanny.com/es/about.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://popnanny.com/pt/about.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://popnanny.com/about.html"/>
+  </url>
 </urlset>

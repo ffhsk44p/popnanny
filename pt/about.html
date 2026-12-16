@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt" data-lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sobre o PopNanny – quem faz e como seus dados são tratados</title>
+<meta name="description" content="O PopNanny é feito por Vegard, na Noruega. O som do microfone fica no seu celular e nunca é gravado. Sem conta, sem cookies e sem rastreamento de anúncios.">
+<meta name="theme-color" content="#FFD84D">
+<!--seo-->
+<link rel="canonical" href="https://popnanny.com/pt/about.html">
+<link rel="alternate" hreflang="en" href="https://popnanny.com/about.html">
+<link rel="alternate" hreflang="nb" href="https://popnanny.com/no/about.html">
+<link rel="alternate" hreflang="sv" href="https://popnanny.com/sv/about.html">
+<link rel="alternate" hreflang="da" href="https://popnanny.com/da/about.html">
+<link rel="alternate" hreflang="de" href="https://popnanny.com/de/about.html">
+<link rel="alternate" hreflang="fr" href="https://popnanny.com/fr/about.html">
+<link rel="alternate" hreflang="es" href="https://popnanny.com/es/about.html">
+<link rel="alternate" hreflang="pt" href="https://popnanny.com/pt/about.html">
+<link rel="alternate" hreflang="x-default" href="https://popnanny.com/about.html">
+<!--/seo-->
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+@font-face{font-family:Bagel;src:url(/fonts/bagel.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Nunito;src:url(/fonts/nunito.woff2) format("woff2");font-weight:300 900;font-display:swap}
+:root{--butter:#FFD84D;--paper:#FFFDF6;--ink:#1F2A55;--red:#E0352B;--dim:#41475F}
+*{box-sizing:border-box}
+body{margin:0;background:var(--butter);color:var(--ink);font-family:Nunito,system-ui,sans-serif;font-size:1.05rem;line-height:1.55}
+main{max-width:640px;margin:0 auto;padding:20px 18px 40px}
+.logo{font-family:Bagel,Nunito,sans-serif;font-size:2.2rem;line-height:1;margin:8px 0 4px;color:var(--red);text-shadow:3px 3px 0 var(--paper),5px 5px 0 var(--ink);text-decoration:none;display:inline-block}
+h1{font-family:Bagel,Nunito,sans-serif;font-weight:400;font-size:1.7rem;margin:18px 0 6px}
+h2{font-family:Bagel,Nunito,sans-serif;font-weight:400;font-size:1.25rem;margin:26px 0 4px}
+.panel{background:var(--paper);border:3px solid var(--ink);border-radius:18px;padding:4px 18px 16px;box-shadow:5px 5px 0 var(--ink);margin-top:14px}
+a{color:var(--ink);font-weight:800}
+.back{display:inline-block;margin-top:24px}
+footer{margin-top:28px;font-size:.9rem;color:var(--dim)}
+.langs{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:10px}
+select{font:inherit;font-weight:800;background:var(--paper);border:2px solid var(--ink);border-radius:999px;padding:4px 10px;color:var(--ink)}
+</style>
+</head>
+<body>
+<main>
+  <a class="logo" href="./">PopNanny</a>
+  <h1 data-i="abT">Sobre o PopNanny</h1>
+  <p data-i="ab1">O PopNanny é feito pelo Vegard, na Noruega, como projeto independente. Começou com um saquinho queimado a mais e uma pergunta: o celular não poderia simplesmente escutar?</p>
+
+  <section class="panel">
+    <h2 data-i="abPrivH">Sua privacidade</h2>
+    <p data-i="abPriv">O som do microfone é analisado no seu celular e nunca é gravado, salvo ou enviado. Suas configurações e um registro curto dos últimos saquinhos (só os horários dos estouros, nunca som) ficam no seu navegador. Não há contas, nem cookies, nem rastreamento de anúncios. Se você adicionar um webhook do Home Assistant, o alarme é enviado só para o endereço que você informou. Contamos visitas de forma anônima com o Umami no nosso próprio servidor na Europa, sem cookies e sem salvar nada que identifique você. Também contamos quando a escuta começa, é interrompida ou dá o alarme, quando nenhum estouro é ouvido, quando o microfone não está disponível e como você diz que o saquinho ficou, junto com a qualidade do som, o idioma, o modo e o nível de risco – nunca o som nem os horários dos estouros. Se você tocar em “Enviar resultado” depois de um saquinho, também recebemos exatamente o que a caixa mostra antes: como o saquinho ficou, os horários dos estouros, suas configurações e o modelo do celular, a pipoca e o micro-ondas, se preenchidos. Fica salvo no mesmo servidor e nunca inclui som.</p>
+  </section>
+
+  <section class="panel">
+    <h2 data-i="abSafeH">Use com bom senso</h2>
+    <p data-i="abSafe">O PopNanny é uma ajuda, não um alarme de incêndio. Fique perto do micro-ondas enquanto estoura, siga as instruções do saquinho e desligue o micro-ondas se sentir cheiro de queimado.</p>
+  </section>
+
+  <section class="panel">
+    <h2 data-i="abContactH">Contato</h2>
+    <p><span data-i="abContact">Dúvidas, ideias ou uma marca de pipoca que quer ser parceira? Escreva para</span> <a href="mailto:hello@popnanny.com">hello@popnanny.com</a>.</p>
+    <p><a href="https://github.com/ffhsk44p/popnanny" rel="noopener" data-i="abSource">O código-fonte é aberto no GitHub.</a></p>
+  </section>
+
+  <a class="back" href="./" data-i="back">← Voltar ao PopNanny</a>
+  <footer><label>🌐 <span data-i="langLbl">Idioma</span> <select id="langsel" aria-label="Language"></select></label>
+    <!--langs--><nav class="langs" aria-label="Idioma"><a href="/about.html" hreflang="en" lang="en" data-l="en">English</a> <a href="/no/about.html" hreflang="nb" lang="nb" data-l="nb">Norsk</a> <a href="/sv/about.html" hreflang="sv" lang="sv" data-l="sv">Svenska</a> <a href="/da/about.html" hreflang="da" lang="da" data-l="da">Dansk</a> <a href="/de/about.html" hreflang="de" lang="de" data-l="de">Deutsch</a> <a href="/fr/about.html" hreflang="fr" lang="fr" data-l="fr">Français</a> <a href="/es/about.html" hreflang="es" lang="es" data-l="es">Español</a></nav><!--/langs-->
+  </footer>
+</main>
+<script defer src="https://stats.popnanny.com/script.js" data-website-id="e1426851-c8f2-448f-9bd7-b52b4920187d" data-domains="popnanny.com,www.popnanny.com" data-do-not-track="true"></script>
+<script src="/i18n.js?v=23" defer></script>
+<script src="/about.js?v=23" defer></script>
+</body>
+</html>

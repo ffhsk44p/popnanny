@@ -14,7 +14,9 @@ function track(name, extra){ try{ window.umami?.track(name, {språk: lang, modus
 
 // Språk: lagret valg vinner, ellers første støttede språk i telefonens liste. nn/no → norsk bokmål, pt → brasiliansk portugisisk.
 const pickLang = () => { for (const l of (navigator.languages || [navigator.language || 'en'])){ const c = l.toLowerCase().slice(0, 2); const m = {no:'nb', nn:'nb'}[c] || c; if (L[m]) return m; } return 'en'; };
-const lang = (L[store.get('lang', '')] && store.get('lang', '')) || pickLang();
+// Språksidene (/no/, /de/ …) har fast språk i <html data-lang>. Forsiden følger lagret valg eller telefonens språk.
+const fixedLang = document.documentElement.dataset.lang;
+const lang = (L[fixedLang] && fixedLang) || (L[store.get('lang', '')] && store.get('lang', '')) || pickLang();
 const T = L[lang];
 document.documentElement.lang = lang;
 try{ window.umami?.identify({språk: lang})?.catch?.(() => {}); }catch(e){}   // språket appen vises på, også for dem som aldri starter
@@ -23,7 +25,8 @@ document.querySelectorAll('[data-i]').forEach(e => { e.innerHTML = T[e.dataset.i
 $('go').textContent = T.start; $('status').textContent = T.ready;
 const langSel = $('langsel');
 for (const [k, n] of Object.entries(LANG_NAMES)){ const o = document.createElement('option'); o.value = k; o.textContent = n; langSel.appendChild(o); }
-langSel.value = lang; langSel.onchange = () => { store.set('lang', langSel.value); location.reload(); };
+langSel.value = lang; langSel.onchange = () => { store.set('lang', langSel.value); const p = LANG_PATHS[langSel.value]; if (location.pathname === p) location.reload(); else location.href = p; };
+document.querySelectorAll('.langs a').forEach(a => a.addEventListener('click', () => store.set('lang', a.dataset.l)));
 
 // --- Innstillinger og moduser ---
 const thr = $('thr'), sens = $('sens'), hook = $('hook'), autosens = $('autosens');
@@ -388,7 +391,7 @@ $('shBtn').onclick = async () => {
 // --- «Fra andre kjøkken»: samletall fra delte poser (tools/community). Uten tall vises bare «her kommer det», aldri oppdiktede tall. ---
 const mmss = s => Math.floor(s / 60) + ':' + String(Math.round(s % 60)).padStart(2, '0');
 async function drawCommunity(){
-  let c; try{ const r = await fetch('community/stats.json'); if (!r.ok) return; c = await r.json(); }catch(e){ return; }
+  let c; try{ const r = await fetch('/community/stats.json'); if (!r.ok) return; c = await r.json(); }catch(e){ return; }
   if (!Number.isInteger(c?.total) || !Array.isArray(c.groups)) return;
   const list = $('cmList'), ready = c.groups.some(g => g.lo && g.hi); list.textContent = '';
   $('cmText').textContent = ready ? T.cmNow : T.cmSoon;
@@ -489,4 +492,4 @@ const usedBrands = [...new Set([...Object.keys(allOffsets).map(k => k.split('|')
 $('brands').innerHTML = ''; usedBrands.forEach(b => { const o = document.createElement('option'); o.value = b; $('brands').appendChild(o); });
 $('profName').textContent = profLabel(); drawHist();
 
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(()=>{});

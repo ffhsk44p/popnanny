@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="sv" data-lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Om PopNanny – vem som gör den och hur dina data hanteras</title>
+<meta name="description" content="PopNanny görs av Vegard i Norge. Ljudet från mikrofonen stannar i mobilen och spelas aldrig in. Inget konto, inga kakor och ingen reklamspårning.">
+<meta name="theme-color" content="#FFD84D">
+<!--seo-->
+<link rel="canonical" href="https://popnanny.com/sv/about.html">
+<link rel="alternate" hreflang="en" href="https://popnanny.com/about.html">
+<link rel="alternate" hreflang="nb" href="https://popnanny.com/no/about.html">
+<link rel="alternate" hreflang="sv" href="https://popnanny.com/sv/about.html">
+<link rel="alternate" hreflang="da" href="https://popnanny.com/da/about.html">
+<link rel="alternate" hreflang="de" href="https://popnanny.com/de/about.html">
+<link rel="alternate" hreflang="fr" href="https://popnanny.com/fr/about.html">
+<link rel="alternate" hreflang="es" href="https://popnanny.com/es/about.html">
+<link rel="alternate" hreflang="pt" href="https://popnanny.com/pt/about.html">
+<link rel="alternate" hreflang="x-default" href="https://popnanny.com/about.html">
+<!--/seo-->
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+@font-face{font-family:Bagel;src:url(/fonts/bagel.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Nunito;src:url(/fonts/nunito.woff2) format("woff2");font-weight:300 900;font-display:swap}
+:root{--butter:#FFD84D;--paper:#FFFDF6;--ink:#1F2A55;--red:#E0352B;--dim:#41475F}
+*{box-sizing:border-box}
+body{margin:0;background:var(--butter);color:var(--ink);font-family:Nunito,system-ui,sans-serif;font-size:1.05rem;line-height:1.55}
+main{max-width:640px;margin:0 auto;padding:20px 18px 40px}
+.logo{font-family:Bagel,Nunito,sans-serif;font-size:2.2rem;line-height:1;margin:8px 0 4px;color:var(--red);text-shadow:3px 3px 0 var(--paper),5px 5px 0 var(--ink);text-decoration:none;display:inline-block}
+h1{font-family:Bagel,Nunito,sans-serif;font-weight:400;font-size:1.7rem;margin:18px 0 6px}
+h2{font-family:Bagel,Nunito,sans-serif;font-weight:400;font-size:1.25rem;margin:26px 0 4px}
+.panel{background:var(--paper);border:3px solid var(--ink);border-radius:18px;padding:4px 18px 16px;box-shadow:5px 5px 0 var(--ink);margin-top:14px}
+a{color:var(--ink);font-weight:800}
+.back{display:inline-block;margin-top:24px}
+footer{margin-top:28px;font-size:.9rem;color:var(--dim)}
+.langs{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:10px}
+select{font:inherit;font-weight:800;background:var(--paper);border:2px solid var(--ink);border-radius:999px;padding:4px 10px;color:var(--ink)}
+</style>
+</head>
+<body>
+<main>
+  <a class="logo" href="./">PopNanny</a>
+  <h1 data-i="abT">Om PopNanny</h1>
+  <p data-i="ab1">PopNanny är gjord av Vegard i Norge, som ett självständigt sidoprojekt. Det började med en bränd påse för mycket och frågan: kunde inte telefonen bara lyssna?</p>
+
+  <section class="panel">
+    <h2 data-i="abPrivH">Din integritet</h2>
+    <p data-i="abPriv">Ljudet från mikrofonen analyseras i telefonen och spelas aldrig in, sparas eller skickas någonstans. Inställningar och en kort logg över dina senaste påsar (bara tidpunkterna för popparna, aldrig ljud) sparas i din webbläsare. Det finns inga konton, inga kakor och ingen annonsspårning. Om du lägger till en Home Assistant-webhook skickas larmet bara till adressen du angett. Vi räknar anonyma besök med Umami på vår egen server i Europa, utan cookies och utan att spara något som identifierar dig. Vi räknar också när lyssningen startar, avbryts eller larmar när inget poppande hörs, när mikrofonen inte är tillgänglig och hur du säger att påsen blev, tillsammans med ljudkvalitet, språk, läge och risknivå – aldrig ljud eller tidpunkter för poppar. Om du väljer att trycka på ”Skicka resultatet” efter en påse får vi också exakt det som rutan först visar dig: hur påsen blev, tidpunkterna för popparna, dina inställningar samt telefonmodell, popcorn och mikro om det är ifyllt. Det sparas på samma server och innehåller aldrig ljud.</p>
+  </section>
+
+  <section class="panel">
+    <h2 data-i="abSafeH">Använd sunt förnuft</h2>
+    <p data-i="abSafe">PopNanny är ett hjälpmedel, inte ett brandlarm. Stanna nära mikron medan det poppar, följ anvisningen på påsen och stäng av mikron om du känner brandlukt.</p>
+  </section>
+
+  <section class="panel">
+    <h2 data-i="abContactH">Kontakt</h2>
+    <p><span data-i="abContact">Frågor, idéer eller ett popcornmärke som vill samarbeta? Mejla</span> <a href="mailto:hello@popnanny.com">hello@popnanny.com</a>.</p>
+    <p><a href="https://github.com/ffhsk44p/popnanny" rel="noopener" data-i="abSource">Källkoden är öppen på GitHub.</a></p>
+  </section>
+
+  <a class="back" href="./" data-i="back">← Tillbaka till PopNanny</a>
+  <footer><label>🌐 <span data-i="langLbl">Språk</span> <select id="langsel" aria-label="Language"></select></label>
+    <!--langs--><nav class="langs" aria-label="Språk"><a href="/about.html" hreflang="en" lang="en" data-l="en">English</a> <a href="/no/about.html" hreflang="nb" lang="nb" data-l="nb">Norsk</a> <a href="/da/about.html" hreflang="da" lang="da" data-l="da">Dansk</a> <a href="/de/about.html" hreflang="de" lang="de" data-l="de">Deutsch</a> <a href="/fr/about.html" hreflang="fr" lang="fr" data-l="fr">Français</a> <a href="/es/about.html" hreflang="es" lang="es" data-l="es">Español</a> <a href="/pt/about.html" hreflang="pt" lang="pt" data-l="pt">Português (BR)</a></nav><!--/langs-->
+  </footer>
+</main>
+<script defer src="https://stats.popnanny.com/script.js" data-website-id="e1426851-c8f2-448f-9bd7-b52b4920187d" data-domains="popnanny.com,www.popnanny.com" data-do-not-track="true"></script>
+<script src="/i18n.js?v=23" defer></script>
+<script src="/about.js?v=23" defer></script>
+</body>
+</html>

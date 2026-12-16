@@ -1,0 +1,42 @@
+{
+ "en": {
+  "docTitle": "Microwave popcorn timer that listens | PopNanny",
+  "docDesc": "Put your phone next to the microwave. PopNanny listens to the popping and warns you before the popcorn burns. Free, with no app to install and no sign-up.",
+  "abDesc": "PopNanny is made by Vegard in Norway. The microphone sound stays on your phone and is never recorded. No accounts, no cookies, no ad tracking."
+ },
+ "nb": {
+  "docTitle": "Slutt på svidd mikropopcorn – appen som lytter | PopNanny",
+  "docDesc": "Legg mobilen ved mikrobølgeovnen. PopNanny hører når poppingen roer seg, og varsler før popcornet blir svidd. Gratis, rett i nettleseren og uten konto.",
+  "abDesc": "PopNanny lages av Vegard i Norge. Lyden fra mikrofonen blir på mobilen og tas aldri opp. Ingen konto, ingen informasjonskapsler og ingen reklamesporing."
+ },
+ "sv": {
+  "docTitle": "Slipp brända micropopcorn – appen som lyssnar | PopNanny",
+  "docDesc": "Lägg mobilen vid mikron. PopNanny hör när poppandet avtar och varnar innan popcornen bränns. Gratis, direkt i webbläsaren och utan konto.",
+  "abDesc": "PopNanny görs av Vegard i Norge. Ljudet från mikrofonen stannar i mobilen och spelas aldrig in. Inget konto, inga kakor och ingen reklamspårning."
+ },
+ "da": {
+  "docTitle": "Slut med brændte popcorn i mikrobølgeovnen | PopNanny",
+  "docDesc": "Læg mobilen ved mikrobølgeovnen. PopNanny hører, når poppingen aftager, og advarer, før popcornene brænder på. Gratis, direkte i browseren og uden konto.",
+  "abDesc": "PopNanny laves af Vegard i Norge. Lyden fra mikrofonen bliver på mobilen og optages aldrig. Ingen konto, ingen cookies og ingen reklamesporing."
+ },
+ "de": {
+  "docTitle": "Popcorn in der Mikrowelle ohne Anbrennen | PopNanny",
+  "docDesc": "Leg dein Handy neben die Mikrowelle. PopNanny hört, wann das Poppen nachlässt, und warnt dich, bevor das Popcorn anbrennt. Kostenlos, im Browser, ohne Konto.",
+  "abDesc": "PopNanny wird von Vegard in Norwegen gemacht. Der Ton bleibt auf deinem Handy und wird nie aufgenommen. Kein Konto, keine Cookies, kein Werbe-Tracking."
+ },
+ "fr": {
+  "docTitle": "Pop-corn au micro-ondes sans le brûler | PopNanny",
+  "docDesc": "Pose ton téléphone près du micro-ondes. PopNanny écoute le pop-corn éclater et te prévient avant qu’il brûle. Gratuit, dans le navigateur, sans compte.",
+  "abDesc": "PopNanny est créé par Vegard, en Norvège. Le son du micro reste sur ton téléphone et n’est jamais enregistré. Sans compte, sans cookies, sans pistage publicitaire."
+ },
+ "es": {
+  "docTitle": "Palomitas de microondas sin que se quemen | PopNanny",
+  "docDesc": "Pon el móvil junto al microondas. PopNanny escucha cómo estallan las palomitas y te avisa antes de que se quemen. Gratis, en el navegador y sin registro.",
+  "abDesc": "PopNanny lo hace Vegard en Noruega. El sonido del micrófono se queda en tu móvil y nunca se graba. Sin cuenta, sin cookies y sin rastreo publicitario."
+ },
+ "pt": {
+  "docTitle": "Pipoca de micro-ondas sem queimar | PopNanny",
+  "docDesc": "Deixe o celular perto do micro-ondas. O PopNanny escuta os estouros e avisa antes de a pipoca queimar. Grátis, direto no navegador e sem cadastro.",
+  "abDesc": "O PopNanny é feito por Vegard, na Noruega. O som do microfone fica no seu celular e nunca é gravado. Sem conta, sem cookies e sem rastreamento de anúncios."
+ }
+}

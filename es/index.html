@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="es" data-lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Palomitas de microondas sin que se quemen | PopNanny</title>
+<meta name="description" content="Pon el móvil junto al microondas. PopNanny escucha cómo estallan las palomitas y te avisa antes de que se quemen. Gratis, en el navegador y sin registro.">
+<meta name="theme-color" content="#FFD84D">
+<!--seo-->
+<link rel="canonical" href="https://popnanny.com/es/">
+<link rel="alternate" hreflang="en" href="https://popnanny.com/">
+<link rel="alternate" hreflang="nb" href="https://popnanny.com/no/">
+<link rel="alternate" hreflang="sv" href="https://popnanny.com/sv/">
+<link rel="alternate" hreflang="da" href="https://popnanny.com/da/">
+<link rel="alternate" hreflang="de" href="https://popnanny.com/de/">
+<link rel="alternate" hreflang="fr" href="https://popnanny.com/fr/">
+<link rel="alternate" hreflang="es" href="https://popnanny.com/es/">
+<link rel="alternate" hreflang="pt" href="https://popnanny.com/pt/">
+<link rel="alternate" hreflang="x-default" href="https://popnanny.com/">
+<!--/seo-->
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PopNanny">
+<meta property="og:title" content="Palomitas de microondas sin que se quemen | PopNanny">
+<meta property="og:description" content="Pon el móvil junto al microondas. PopNanny escucha cómo estallan las palomitas y te avisa antes de que se quemen. Gratis, en el navegador y sin registro.">
+<meta property="og:url" content="https://popnanny.com/es/">
+<meta property="og:locale" content="es_ES">
+<meta property="og:image" content="https://popnanny.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"PopNanny","url":"https://popnanny.com/es/","description":"Pon el móvil junto al microondas. PopNanny escucha cómo estallan las palomitas y te avisa antes de que se quemen. Gratis, en el navegador y sin registro.","applicationCategory":"LifestyleApplication","operatingSystem":"Any (web browser)","browserRequirements":"Requires microphone access","inLanguage":"es","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"image":"https://popnanny.com/og-image.png"}</script>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:Bagel;src:url(/fonts/bagel.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Nunito;src:url(/fonts/nunito.woff2) format("woff2");font-weight:300 900;font-display:swap}
+:root{--butter:#FFD84D;--paper:#FFFDF6;--ink:#1F2A55;--red:#E0352B;--toast:#9A4A12;--ok:#1E8A55;--warn:#C77700;--bad:#E0352B;--dim:#41475F;--line:#1F2A55}
+*{box-sizing:border-box}
+html{overflow-x:hidden;overflow-x:clip}
+html,body{margin:0;background:var(--butter);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif}
+main{max-width:440px;margin:0 auto;padding:14px 18px 40px}
+a{color:var(--ink)}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.logo{font-family:Bagel,Nunito,sans-serif;font-size:2.6rem;line-height:1;margin:8px 0 2px;text-align:center;color:var(--red);letter-spacing:.5px;text-shadow:3px 3px 0 var(--paper),5px 5px 0 var(--ink)}
+.sub{text-align:center;margin:10px auto 6px;max-width:30ch;font-weight:600}
+/* Bøtta */
+.stage{position:relative;margin:4px auto 0;width:min(320px,86vw)}
+.stage svg.bucket{display:block;width:100%;height:auto;overflow:visible}
+.stage canvas{position:absolute;left:-25%;top:-35%;width:150%;height:150%;pointer-events:none;z-index:2}
+.label{position:absolute;left:50%;top:79%;transform:translate(-50%,-50%);background:var(--paper);border:3px solid var(--ink);border-radius:16px;padding:4px 12px 2px;text-align:center;min-width:50%;box-shadow:4px 4px 0 var(--ink)}
+.big{font-family:Bagel,Nunito,sans-serif;font-size:2.3rem;line-height:1;font-variant-numeric:tabular-nums}
+.big.pulse{animation:pulse .35s}
+@keyframes pulse{50%{transform:scale(1.12)}}
+.stage svg.bucket.hop{animation:hop .22s ease-out}
+.langsel{font:inherit;font-weight:800;background:var(--paper);border:2px solid var(--ink);border-radius:999px;padding:4px 10px;color:var(--ink)}
+.langs{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px;font-size:.9rem}
+.langbtn{font:inherit;font-weight:800;background:none;border:2px solid var(--ink);border-radius:999px;padding:4px 14px;color:var(--ink);cursor:pointer}
+.linkbtn{display:block;margin:10px auto 0;background:none;border:0;font:inherit;font-weight:700;color:var(--ink);text-decoration:underline;cursor:pointer}
+[data-fb].on{outline:4px solid var(--ink);outline-offset:2px}
+.popnow{display:block;margin:12px auto 0;font:inherit;font-weight:800;font-size:18px;padding:12px 22px;border-radius:999px;border:3px solid var(--ink);background:var(--paper);color:var(--ink);box-shadow:3px 3px 0 var(--ink);cursor:pointer}
+.popnow:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+@keyframes hop{35%{transform:translateY(-6px) scale(1.03,.96)}70%{transform:translateY(1px) scale(.98,1.02)}}
+.tally{position:absolute;right:-4%;top:6%;z-index:3;background:var(--paper);border:3px solid var(--ink);border-radius:50%;width:88px;height:88px;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:3px 3px 0 var(--ink);transform:rotate(8deg);text-align:center;line-height:1}
+.tally b{font-family:'Bagel Fat One',system-ui,sans-serif;font-weight:400;font-size:26px;color:var(--ink)}
+.tally span{font-size:11px;font-weight:800;color:var(--ink);margin-top:3px;max-width:70px}
+.tally small{font-size:11px;font-weight:700;color:var(--ink);opacity:.7;margin-top:2px}
+.tally.bump{animation:bump .25s}
+@keyframes bump{50%{transform:rotate(8deg) scale(1.15)}}
+.lbl{font-size:.85rem;font-weight:700}
+.status{text-align:center;font-weight:800;font-size:1.15rem;min-height:1.6em;margin:10px 0 6px}
+.thr-note{text-align:center;font-size:.85rem;margin:-4px 0 8px}
+button{font:inherit;border:0;cursor:pointer;color:var(--ink)}
+.primary{display:block;width:100%;background:var(--red);color:#fff;font-family:Bagel,Nunito,sans-serif;font-size:1.45rem;padding:16px;border-radius:18px;border:3px solid var(--ink);box-shadow:0 6px 0 var(--ink);transition:transform .08s,box-shadow .08s}
+.primary:active{transform:translateY(4px);box-shadow:0 2px 0 var(--ink)}
+.primary.stop{background:var(--paper);color:var(--ink)}
+.row{display:flex;gap:10px}
+.row button{flex:1;background:var(--paper);border:3px solid var(--ink);border-radius:14px;padding:10px 6px;font-weight:800}
+.stats{display:flex;justify-content:space-between;gap:6px;margin:16px 0 6px;flex-wrap:wrap}
+.stats div{flex:1 1 22%;text-align:center}
+.idle .stats,.idle .meter{display:none}
+.promise{text-align:center;font-size:.88rem;font-weight:800;color:var(--ink);margin:8px 0 0}
+.stay{margin:14px 0 0;padding:9px 12px;background:var(--paper);border:3px solid var(--red);border-radius:14px;font-weight:800;font-size:.95rem;line-height:1.35;text-align:center}
+.status.ready{background:var(--red);color:#fff;border-radius:14px;padding:8px 12px}
+.openbag{max-width:30ch;font-weight:700;margin:.2em 0 0}
+/* Begeret skifter utseende etter modus */
+body{--stripe:#E0352B}
+body[data-mode=safe]{--stripe:#2B7FB8}
+body[data-mode=dare]{--stripe:#F07A13}
+.acc{display:none}
+body[data-mode=safe] .acc.safe,body[data-mode=classic] .acc.classic,body[data-mode=dare] .acc.dare{display:block}
+.tagline{font-family:Bagel,Nunito,sans-serif;font-size:1.15rem;line-height:1.2;text-align:center;color:var(--ink);margin:10px 0 4px}
+.desk{display:none}
+@media (hover:hover) and (pointer:fine) and (min-width:900px){.desk{display:flex;flex-direction:column;align-items:center;gap:8px;position:fixed;right:28px;top:28px;width:190px;background:var(--paper);border:3px solid var(--ink);border-radius:16px;padding:14px;box-shadow:4px 4px 0 var(--ink);text-align:center;font-weight:700;font-size:.9rem}.desk img{width:140px;height:140px}}
+.stats b{display:block;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.stats span{font-size:.78rem;font-weight:700;color:var(--dim)}
+.meter{height:8px;background:rgba(31,42,85,.15);border-radius:4px;overflow:hidden;margin:6px 0}
+.meter i{display:block;height:100%;width:0;background:var(--ink);transition:width .08s}
+.hint{font-size:.85rem;color:var(--dim);margin:.4em 0 0}
+.center{text-align:center}
+.err{color:var(--red);font-weight:800}
+.panel{background:var(--paper);border:3px solid var(--ink);border-radius:22px;padding:16px;margin:18px 0;box-shadow:5px 5px 0 var(--ink)}
+.panel h2{font-family:Bagel,Nunito,sans-serif;font-weight:400;font-size:1.35rem;margin:0 0 10px}
+/* Moduser som billetter */
+.modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.modes button{min-width:0;padding:8px 8px 8px 9px!important}
+.modes button b{font-size:.95rem!important;hyphens:auto}
+@media all{
+  .modes{grid-template-columns:1fr}
+  .modes button{display:grid!important;grid-template-columns:auto 1fr;column-gap:12px;align-items:center;padding:8px 12px!important}
+  .modes button .em{grid-row:span 2;font-size:1.6rem}
+  .modes button.on{transform:rotate(-.6deg)}
+}
+#feedback .row{flex-wrap:wrap}
+#feedback .row button{min-width:0;hyphens:auto}
+.modes button{position:relative;background:var(--butter);border:3px dashed var(--ink);border-radius:14px;padding:10px 10px 10px 12px;text-align:left;display:flex;flex-direction:column;gap:1px;transition:transform .12s}
+.modes button .em{font-size:1.8rem;line-height:1.1}
+.modes button b{font-size:1rem}
+.modes button small{font-size:.8rem;color:var(--dim);font-weight:600}
+.modes button.on{background:var(--red);color:#fff;border-style:solid;transform:rotate(-1.5deg)}
+.modes button.on small{color:#ffe7e4}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.grid2 input,.grid2 select{width:100%;padding:9px;border-radius:10px;border:2px solid var(--ink);background:#fff;color:var(--ink);font:inherit;font-size:.95rem}
+.nerdh{font-size:1rem;margin:14px 0 6px}
+.hist{width:100%;border-collapse:collapse;font-size:.85rem;font-variant-numeric:tabular-nums}
+.hist th,.hist td{text-align:left;padding:4px 3px;border-bottom:1px solid rgba(31,42,85,.2)}
+label{display:block;font-weight:800;margin-bottom:4px}
+input[type=range]{width:100%;accent-color:var(--red);height:32px}
+.scale{display:flex;justify-content:space-between;color:var(--dim);font-size:.8rem;margin-top:-4px}
+.chk{display:flex;gap:8px;align-items:center}
+details summary{cursor:pointer;font-weight:800}
+#hook{width:100%;padding:10px;border-radius:10px;border:2px solid var(--ink);background:#fff;color:var(--ink);font:inherit}
+.ghost{margin-top:10px;background:transparent;border:2px solid var(--ink);border-radius:12px;padding:8px 12px;font-weight:800}
+#feedback{display:none}
+#cmText{margin:0}
+.cm{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+.cm[hidden]{display:none}
+.cm li{display:grid;grid-template-columns:5.2em 1fr auto;gap:10px;align-items:center;font-weight:800;font-variant-numeric:tabular-nums}
+.cm .bar{height:12px;background:#fff;border:2px solid var(--ink);border-radius:8px;overflow:hidden}
+.cm .bar i{display:block;height:100%;background:var(--butter)}
+.cm .time{grid-column:2/4;font-family:Bagel,Nunito,sans-serif;font-weight:400;font-size:1.25rem}
+.cmtot{margin:12px 0 0;font-weight:800}
+.share{margin-top:16px;padding-top:14px;border-top:3px dashed var(--ink)}
+.share h3{font-family:Bagel,Nunito,sans-serif;font-weight:400;font-size:1.15rem;margin:0}
+.share .grid2>div{min-width:0;display:flex;flex-direction:column;justify-content:flex-end}
+.share details{margin-top:12px;font-size:.9rem}
+.share pre{font:.78rem/1.45 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;max-height:220px;overflow:auto;background:#fff;border:2px solid var(--ink);border-radius:10px;padding:8px;margin:8px 0 0}
+.sharebtn{display:block;width:100%;margin-top:12px;background:var(--butter);border:3px solid var(--ink);border-radius:14px;padding:11px;font-weight:800;box-shadow:0 4px 0 var(--ink)}
+.sharebtn:disabled{opacity:.6;cursor:default}
+.share [hidden],#shLink[hidden]{display:none}
+.shsum{margin:10px 0 0;padding:9px 12px;background:#fff;border:2px solid var(--ink);border-radius:10px;font-weight:800;overflow-wrap:anywhere}
+.sponsor{display:none;margin-top:14px;text-align:center;font-size:.85rem;font-weight:700;color:var(--dim)}
+.sponsor img{display:block;max-width:180px;max-height:60px;margin:6px auto 0}
+.about{margin:26px 4px 0}
+.about h2{font-family:Bagel,Nunito,sans-serif;font-weight:400;font-size:1.4rem;margin:.4em 0 .2em}
+.about h3{font-size:1.02rem;margin:1em 0 .1em}
+.about p{margin:.2em 0}
+footer{font-size:.85rem;text-align:center;margin-top:28px}
+footer p{margin:.3em 0}
+#alarm{position:fixed;inset:0;background:var(--red);color:#fff;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;z-index:9;animation:blink .7s infinite alternate}
+#alarm h2{font-family:Bagel,Nunito,sans-serif;font-weight:400;font-size:3rem;margin:.2em 0;line-height:1.05}
+#alarm button{background:#fff;color:var(--red);font-family:Bagel,Nunito,sans-serif;font-size:1.4rem;margin-top:18px;padding:16px 34px;border-radius:18px;border:3px solid var(--ink);box-shadow:0 6px 0 var(--ink)}
+@keyframes blink{from{background:var(--red)}to{background:#B0221A}}
+@media (prefers-reduced-motion:reduce){#alarm{animation:none}.big.pulse,.tally.bump,.stage svg.bucket.hop{animation:none}}
+</style>
+</head>
+<body class="idle">
+<main>
+  <aside class="desk" aria-label="QR"><img src="/qr.svg" alt="QR code: popnanny.com" width="140" height="140"><span data-i="deskT">¿En el ordenador? Escanea para abrir PopNanny en el móvil.</span></aside>
+  <h1 class="logo">PopNanny</h1>
+  <p class="tagline" data-i="tagline">Nunca más palomitas de microondas quemadas.</p>
+  <p class="sub" data-i="sub">Pon el móvil a 30–50 cm de la puerta del microondas. Pulsa Empezar primero y luego enciende el microondas.</p>
+
+  <div class="stage">
+    <canvas id="fx" aria-hidden="true"></canvas>
+    <svg class="bucket" viewBox="0 0 300 300" aria-hidden="true">
+        <defs>
+          <clipPath id="cup"><path d="M58 120 H242 L222 292 H78 Z"/></clipPath>
+          <pattern id="stripes" width="46" height="300" patternUnits="userSpaceOnUse"><rect width="23" height="300" style="fill:var(--stripe)"/><rect x="23" width="23" height="300" fill="#FFFDF6"/></pattern>
+        </defs>
+        <g id="pile"></g>
+        <path d="M58 120 H242 L222 292 H78 Z" fill="url(#stripes)" stroke="#1F2A55" stroke-width="5" stroke-linejoin="round"/>
+        <rect x="50" y="110" width="200" height="20" rx="8" fill="#FFFDF6" stroke="#1F2A55" stroke-width="5"/>
+        <g id="face">
+          <circle cx="122" cy="160" r="13" fill="#FFFDF6" stroke="#1F2A55" stroke-width="4"/>
+          <circle cx="178" cy="160" r="13" fill="#FFFDF6" stroke="#1F2A55" stroke-width="4"/>
+          <circle id="pl" cx="122" cy="162" r="5" fill="#1F2A55"/>
+          <circle id="pr" cx="178" cy="162" r="5" fill="#1F2A55"/>
+          <g fill="none" stroke="#1F2A55" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+            <g class="acc safe"><circle cx="122" cy="160" r="20"/><circle cx="178" cy="160" r="20"/><path d="M142 158q8-6 16 0M102 157l-18-5M198 157l18-5"/><path d="M136 190q14 10 28 0"/></g>
+            <g class="acc classic"><path d="M132 186q18 16 36 0"/></g>
+            <g class="acc dare"><path d="M100 136l34 12M200 136l-34 12" stroke-width="7"/><path d="M130 188q20 12 40-6"/></g>
+          </g>
+        </g>
+      </svg>
+    <div class="tally" id="tally" aria-live="off"><b id="tP">0</b><span id="tL" data-i="tallyPops">pops</span><small id="tN"></small></div>
+    <div class="label"><div class="big" id="risk">0</div><div class="lbl" data-i="riskLbl">% riesgo de quemado</div></div>
+  </div>
+  <div class="status" id="status" aria-live="polite">Listo</div>
+  <p class="thr-note"><span data-i="alarmAt">Alarma al</span> <b id="thrv"></b></p>
+
+  <button class="primary" id="go">Empezar a escuchar</button>
+  <p class="stay" data-i="stay">⚠️ Quédate justo al lado del microondas, con la mano lista para pararlo rápido. Unos segundos bastan para quemar la bolsa.</p>
+  <p class="promise" data-i="micPromise">🔒 El sonido se queda en tu móvil – no se graba nada.</p>
+  <button class="popnow" id="popnow" data-i="popNow" style="display:none">🍿 ¡Ya están explotando!</button>
+  <div class="row" id="ctl" style="display:none;margin-top:12px"><button id="pause" data-i="pauseBtn">⏸ Pausa</button><button id="cancel" data-i="cancelBtn">⏹ Cancelar</button></div>
+  <p id="msg" class="hint center"></p>
+
+  <div class="stats">
+    <div><b id="popped">–</b><span data-i="poppedLbl">explotadas (aprox.)</span></div>
+    <div><b id="pops">0</b><span data-i="pops">pops</span></div>
+    <div><b id="qual">–</b><span data-i="qualLbl">escucha</span></div>
+    <div><b id="wake">–</b><span data-i="wakeLbl">pantalla</span></div>
+  </div>
+  <div class="meter"><i id="lvl"></i></div>
+  <p class="hint center" id="wakehint" data-i="wakeHint">Deja la pantalla abierta mientras se hacen – PopNanny la mantiene encendida por ti.</p>
+
+  <section class="panel" id="feedback">
+    <h2 data-i="how">¿Qué tal salieron?</h2>
+    <div class="row">
+      <button data-fb="raw" data-i="fbRaw">Muchas sin explotar</button>
+      <button data-fb="ok" data-i="fbOk">Perfectas</button>
+      <button data-fb="burnt" data-i="fbBurnt">Quemadas</button>
+    </div>
+    <button class="linkbtn" data-fb="test" data-i="fbTest">Solo era una prueba – no contar</button>
+    <p class="hint" id="fbmsg" data-i="fbHint">Tu respuesta ajusta un poco el umbral para la próxima vez.</p>
+    <div id="share" class="share" hidden>
+      <h3 data-i="shH">¿Lo compartes con otros palomiteros?</h3>
+      <p class="hint" data-i="shP">El resultado llega a PopNanny y ayuda a que la alarma acierte también en otras cocinas. Sin nombre y sin sonido.</p>
+      <p class="shsum" id="shSum"></p>
+      <details id="shMore"><summary data-i="shAdd">Añadir microondas y palomitas (opcional)</summary>
+      <div class="grid2">
+        <div><label for="shPhone" data-i="shPhone">Modelo de móvil</label><input id="shPhone" maxlength="40" autocomplete="off"></div>
+        <div><label for="shBrand" data-i="sBrand">Marca de palomitas</label><input id="shBrand" list="brands" maxlength="40" autocomplete="off"></div>
+        <div><label for="shOven" data-i="sOven">Microondas (marca)</label><input id="shOven" list="ovens" maxlength="40" autocomplete="off"></div>
+        <div><label for="shWatt" data-i="sWatt">Potencia</label><select id="shWatt"><option value="" data-i="unknown">No lo sé</option><option>600</option><option>700</option><option>800</option><option>900</option><option>1000</option><option value="1100+">1100+</option></select></div>
+      </div>
+      </details>
+      <details><summary data-i="shShow">Ver exactamente qué se envía</summary><pre id="shData" tabindex="0"></pre><p class="hint" data-i="shNote">También se registran el tipo de navegador y el país, como en una visita normal. No vemos quién eres, así que un resultado enviado no se puede localizar ni borrar después. Los demás solo ven totales y tiempos típicos, nunca bolsas concretas.</p></details>
+      <button id="shBtn" class="sharebtn" data-i="shBtn">Enviar resultado</button>
+      <button id="shNo" class="linkbtn" data-i="shNo">Ahora no</button>
+      <a id="shMail" class="linkbtn" data-i="shMail" hidden>Enviar por correo electrónico</a>
+    </div>
+    <button id="shLink" class="linkbtn" data-i="shLink" hidden>Compartir esta bolsa</button>
+    <p class="hint center" id="shMsg" role="status"></p>
+    <button class="primary" id="again" data-i="again" style="margin-top:14px">🍿 Otra bolsa</button>
+    <div class="sponsor" id="sponsor"><span data-i="sponsorBy">Las palomitas de esta noche te las trae</span><a id="sponsorlink" rel="sponsored noopener" target="_blank"><img id="sponsorimg" alt=""></a></div>
+  </section>
+
+  <section class="panel">
+    <h2 data-i="modeQ">Elige tu estilo</h2>
+    <div class="modes" id="modes">
+      <button data-mode="safe"><span class="em">🛡️</span><b data-i="mSafe">La Niñera</b><small data-i="mSafeD">Nunca quemadas, alguna sin explotar</small></button>
+      <button data-mode="classic"><span class="em">🍿</span><b data-i="mClassic">Noche de peli</b><small data-i="mClassicD">Equilibrado</small></button>
+      <button data-mode="dare"><span class="em">🔥</span><b data-i="mDare">Temerario</b><small data-i="mDareD">Hasta el último grano</small></button>
+    </div>
+    <p class="hint" id="modehint"></p>
+  </section>
+
+  <section class="panel">
+    <details>
+      <summary data-i="settings">Ajustes</summary>
+      <div style="margin-top:12px">
+        <label for="thr"><span data-i="thrQ">Ajustar el umbral de riesgo de quemado</span></label>
+        <input type="range" id="thr" min="20" max="90" step="1" value="55">
+        <div class="scale"><span data-i="scaleLo">Prudente<br>(más sin explotar)</span><span style="text-align:right" data-i="scaleHi">Máximo pop<br>(pueden quemarse)</span></div>
+        <label class="chk" style="margin-top:14px"><input type="checkbox" id="autosens" checked> <span data-i="autoSens">Ajustar la escucha automáticamente</span></label>
+        <label for="sens"><span data-i="sens">Sensibilidad a los pops</span> <span id="sensv"></span></label>
+        <input type="range" id="sens" min="1" max="10" step="1" value="5">
+        <p class="hint" data-i="sensHint">Súbela si no oye los pops; bájala si los ruidos de la cocina cuentan como pops.</p>
+        <button id="reset" class="ghost" data-i="reset">Reiniciar aprendizaje</button>
+      </div>
+    </details>
+  </section>
+
+  <section class="panel" id="community">
+    <h2 data-i="cmH">Desde otras cocinas</h2>
+    <p id="cmText" data-i="cmSoon">Muy pronto aquí: cuánto tardan de verdad las palomitas según la potencia, con bolsas compartidas por gente como tú.</p>
+    <ul class="cm" id="cmList" hidden></ul>
+    <p class="cmtot" id="cmTot" hidden></p>
+    <p class="hint" data-i="cmNote">Mostramos el tiempo de una potencia cuando se han compartido 20 bolsas perfectas. Es solo orientativo, así que quédate siempre junto al microondas.</p>
+  </section>
+
+  <section class="about">
+    <h2 data-i="aboutH">Cómo funciona PopNanny</h2>
+    <p data-i="about1">Las palomitas de microondas están listas cuando los pops se espacian a unos dos segundos entre uno y otro. PopNanny cuenta los pops con el micrófono de tu móvil, filtra el ruido de fondo y calcula cuánto de la bolsa ha explotado según lo rápido que se van apagando los pops. Tú eliges cuánto riesgo asumir: parar pronto y no quemar nunca una bolsa, o esperar más y que queden menos granos sin explotar.</p>
+    <h2 data-i="faqH">Preguntas frecuentes</h2>
+    <h3 data-i="q1">¿Tengo que instalar una app?</h3>
+    <p data-i="a1">No. PopNanny funciona en el navegador de cualquier móvil. Puedes añadirla a la pantalla de inicio y usarla como una app.</p>
+    <h3 data-i="q2">¿Se graba o se envía el sonido?</h3>
+    <p data-i="a2">No. El sonido se analiza solo en tu móvil. No se graba, guarda ni envía nada.</p>
+    <h3 data-i="q3">¿Dónde pongo el móvil?</h3>
+    <p data-i="a3">A 30–50 cm de la puerta del microondas, con la pantalla encendida. Abre primero PopNanny y después enciende el microondas.</p>
+    <h3 data-i="q4">¿Mejora con el tiempo?</h3>
+    <p data-i="a4">Sí. Dile a PopNanny cómo salió cada bolsa. Ajusta la alarma a tu microondas y a tus palomitas, en todos los modos, y lo recuerda en este navegador.</p>
+    <h3 data-i="q5">¿Por qué suena la alarma si todavía explotan?</h3>
+    <p data-i="a5">Es a propósito. Necesitas unos segundos para parar el microondas y la bolsa sigue cocinándose un poco. PopNanny primero te avisa de que te prepares y luego suena un poco antes. Aprende lo rápido que sueles pararlo y lo tiene en cuenta.</p>
+  </section>
+
+  <section class="panel">
+    <details id="nerd">
+      <summary data-i="nerdT">Mi configuración (opcional, para frikis)</summary>
+      <p class="hint" data-i="nerdHint">No hace falta para empezar. PopNanny aprende por separado para cada microondas y cada marca de palomitas que pongas aquí.</p>
+      <div class="grid2">
+        <div><label for="sBrand" data-i="sBrand">Marca de palomitas</label><input id="sBrand" list="brands" autocomplete="off"><datalist id="brands"></datalist></div>
+        <div><label for="sBag" data-i="sBag">Tamaño de la bolsa</label><select id="sBag"><option value="" data-i="unknown">No lo sé</option><option value="mini">Mini</option><option value="std" data-i="bagStd">Normal</option><option value="large" data-i="bagLarge">Grande / familiar</option></select></div>
+        <div><label for="sOven" data-i="sOven">Microondas (marca)</label><input id="sOven" list="ovens" autocomplete="off"><datalist id="ovens"><option value="Samsung"><option value="LG"><option value="Whirlpool"><option value="Bosch"><option value="Siemens"><option value="Electrolux"><option value="Panasonic"><option value="Sharp"><option value="Miele"><option value="Severin"><option value="OBH Nordica"><option value="Exido"><option value="Melissa"><option value="Clas Ohlson"></datalist></div>
+        <div><label for="sWatt" data-i="sWatt">Potencia</label><select id="sWatt"><option value="" data-i="unknown">No lo sé</option><option>600</option><option>700</option><option>800</option><option>900</option><option>1000</option><option value="1100+">1100+</option></select></div>
+      </div>
+      <p class="hint"><span data-i="profile">Perfil</span>: <b id="profName">–</b></p>
+      <h3 class="nerdh" data-i="history">Tus últimas bolsas</h3>
+      <table class="hist"><thead><tr><th data-i="hWhen">Cuándo</th><th data-i="hMode">Modo</th><th data-i="hPops">Pops</th><th data-i="hTime">Tiempo</th><th data-i="hResult">Resultado</th></tr></thead><tbody id="histBody"><tr><td colspan="5" data-i="noHist">Aún no hay bolsas.</td></tr></tbody></table>
+      <label for="hook" data-i="hook" style="margin-top:14px">Webhook de Home Assistant (opcional)</label>
+      <input id="hook" type="url" placeholder="https://…/api/webhook/popnanny">
+      <p class="hint" data-i="hookHint">Recibe un POST con el riesgo cuando suena la alarma. Solo se guarda en este navegador.</p>
+    </details>
+  </section>
+
+  <footer>
+    <p><label class="langlbl">🌐 <span data-i="langLbl">Idioma</span> <select id="langsel" class="langsel" aria-label="Language"></select></label></p>
+    <!--langs--><nav class="langs" aria-label="Idioma"><a href="/" hreflang="en" lang="en" data-l="en">English</a> <a href="/no/" hreflang="nb" lang="nb" data-l="nb">Norsk</a> <a href="/sv/" hreflang="sv" lang="sv" data-l="sv">Svenska</a> <a href="/da/" hreflang="da" lang="da" data-l="da">Dansk</a> <a href="/de/" hreflang="de" lang="de" data-l="de">Deutsch</a> <a href="/fr/" hreflang="fr" lang="fr" data-l="fr">Français</a> <a href="/pt/" hreflang="pt" lang="pt" data-l="pt">Português (BR)</a></nav><!--/langs-->
+    <p data-i="privacy">El sonido se procesa solo en tu móvil y nunca se graba. Tus ajustes y un registro de tus últimas bolsas (solo los momentos de los pops) se guardan en este navegador. Aparte de un recuento anónimo del uso, no se envía nada, a menos que pulses «Enviar resultado» o añadas un webhook.</p>
+    <p><a href="about.html" data-i="aboutLink">Sobre PopNanny</a> · <a href="mailto:hello@popnanny.com?subject=Partnership" data-i="partner">¿Marca de palomitas? Colabora con PopNanny</a> · <a href="mailto:hello@popnanny.com">hello@popnanny.com</a></p>
+  </footer>
+</main>
+
+<div id="alarm" role="alertdialog" aria-live="assertive">
+  <div style="font-size:4.5rem">🍿</div>
+  <h2 data-i="stop">¡Apaga el microondas!</h2>
+  <p id="alarmtxt"></p>
+  <p class="openbag" id="openbag" data-i="openBag">Luego abre la bolsa con cuidado (¡vapor caliente!). Cerrada sigue cocinándose.</p>
+  <button id="ack" data-i="ack">Apagado</button>
+</div>
+
+<script defer src="https://stats.popnanny.com/script.js" data-website-id="e1426851-c8f2-448f-9bd7-b52b4920187d" data-domains="popnanny.com,www.popnanny.com" data-do-not-track="true"></script>
+<script src="/i18n.js?v=23" defer></script>
+<script src="/app.js?v=23" defer></script>
+</body>
+</html>

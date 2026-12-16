@@ -113,7 +113,7 @@ const L = {
 "learnN": "Learned from ",
 "learnN1": " bag",
 "learnN2": " bags",
-"docTitle": "PopNanny – microwave popcorn timer that listens | Never burn popcorn",
+"docTitle": "Microwave popcorn timer that listens | PopNanny",
 "fbTest": "Just a test – don’t count it",
 "fbTestMsg": "Got it – this bag isn’t counted.",
 "rTest": "Test",
@@ -157,7 +157,9 @@ const L = {
 "getReady": "Get ready – hand on the stop button!",
 "openBag": "Then open the bag carefully (hot steam!). It keeps cooking while it’s closed.",
 "q5": "Why does the alarm come while it’s still popping?",
-"a5": "On purpose. You need a few seconds to stop the microwave, and the bag keeps cooking a little. PopNanny first tells you to get ready, then sounds the alarm early. It learns how quickly you usually stop, and adjusts for that."
+"a5": "On purpose. You need a few seconds to stop the microwave, and the bag keeps cooking a little. PopNanny first tells you to get ready, then sounds the alarm early. It learns how quickly you usually stop, and adjusts for that.",
+"docDesc": "Put your phone next to the microwave. PopNanny listens to the popping and warns you before the popcorn burns. Free, with no app to install and no sign-up.",
+"abDesc": "PopNanny is made by Vegard in Norway. The microphone sound stays on your phone and is never recorded. No accounts, no cookies, no ad tracking."
 },
 "nb": {
 "sub": "Legg telefonen 30–50 cm fra ovnsdøra. Trykk Start først, så mikrobølgeovnen.",
@@ -254,7 +256,7 @@ const L = {
 "tallyPops": "popp",
 "tallyPct": "poppet",
 "tallyN": " popp",
-"docTitle": "PopNanny – popcornvakten som lytter | Aldri mer svidd popcorn",
+"docTitle": "Slutt på svidd mikropopcorn – appen som lytter | PopNanny",
 "fbNoLearn": "Takk! Du stoppet selv, så alarmen justeres ikke.",
 "noPopWarn": "Hører ingen popping etter 4 minutter – sjekk ovnen!",
 "bgWarn": "Hold PopNanny åpen på skjermen – mange mobiler slutter å lytte i bakgrunnen.",
@@ -315,7 +317,9 @@ const L = {
 "getReady": "Gjør deg klar – hånda på stoppknappen!",
 "openBag": "Åpne så posen forsiktig (varm damp!). Den steker videre så lenge den er lukket.",
 "q5": "Hvorfor kommer alarmen mens det fortsatt popper?",
-"a5": "Det er meningen. Du trenger noen sekunder på å stoppe ovnen, og posen steker litt videre. PopNanny ber deg først gjøre deg klar, og så kommer alarmen litt tidlig. Den lærer hvor raskt du pleier å stoppe, og tar hensyn til det."
+"a5": "Det er meningen. Du trenger noen sekunder på å stoppe ovnen, og posen steker litt videre. PopNanny ber deg først gjøre deg klar, og så kommer alarmen litt tidlig. Den lærer hvor raskt du pleier å stoppe, og tar hensyn til det.",
+"docDesc": "Legg mobilen ved mikrobølgeovnen. PopNanny hører når poppingen roer seg, og varsler før popcornet blir svidd. Gratis, rett i nettleseren og uten konto.",
+"abDesc": "PopNanny lages av Vegard i Norge. Lyden fra mikrofonen blir på mobilen og tas aldri opp. Ingen konto, ingen informasjonskapsler og ingen reklamesporing."
 },
 "sv": {
 "sub": "Lägg telefonen 30–50 cm från mikrons lucka. Tryck Start först, starta sedan mikron.",
@@ -429,7 +433,7 @@ const L = {
 "learnN": "Lärt sig av ",
 "learnN1": " påse",
 "learnN2": " påsar",
-"docTitle": "PopNanny – popcornvakten som lyssnar | Aldrig mer bränt popcorn",
+"docTitle": "Slipp brända micropopcorn – appen som lyssnar | PopNanny",
 "fbTest": "Bara ett test – räkna inte",
 "fbTestMsg": "Uppfattat – den här påsen räknas inte.",
 "rTest": "Test",
@@ -473,7 +477,9 @@ const L = {
 "getReady": "Gör dig redo – handen på stoppknappen!",
 "openBag": "Öppna sedan påsen försiktigt (het ånga!). Den fortsätter att tillagas så länge den är stängd.",
 "q5": "Varför kommer larmet medan det fortfarande poppar?",
-"a5": "Det är meningen. Du behöver några sekunder för att stoppa mikron, och påsen fortsätter att tillagas lite. PopNanny ber dig först att göra dig redo, och sedan kommer larmet lite tidigt. Den lär sig hur snabbt du brukar stoppa och tar hänsyn till det."
+"a5": "Det är meningen. Du behöver några sekunder för att stoppa mikron, och påsen fortsätter att tillagas lite. PopNanny ber dig först att göra dig redo, och sedan kommer larmet lite tidigt. Den lär sig hur snabbt du brukar stoppa och tar hänsyn till det.",
+"docDesc": "Lägg mobilen vid mikron. PopNanny hör när poppandet avtar och varnar innan popcornen bränns. Gratis, direkt i webbläsaren och utan konto.",
+"abDesc": "PopNanny görs av Vegard i Norge. Ljudet från mikrofonen stannar i mobilen och spelas aldrig in. Inget konto, inga kakor och ingen reklamspårning."
 },
 "da": {
 "sub": "Læg telefonen 30–50 cm fra mikroovnens låge. Tryk Start først, og start så mikroovnen.",
@@ -587,7 +593,7 @@ const L = {
 "learnN": "Lært af ",
 "learnN1": " pose",
 "learnN2": " poser",
-"docTitle": "PopNanny – popcornvagten der lytter | Aldrig mere brændte popcorn",
+"docTitle": "Slut med brændte popcorn i mikrobølgeovnen | PopNanny",
 "fbTest": "Bare en test – tæl den ikke med",
 "fbTestMsg": "Forstået – denne pose tælles ikke med.",
 "rTest": "Test",
@@ -631,7 +637,9 @@ const L = {
 "getReady": "Gør dig klar – hånden på stopknappen!",
 "openBag": "Åbn så posen forsigtigt (varm damp!). Den steger videre, så længe den er lukket.",
 "q5": "Hvorfor kommer alarmen, mens det stadig popper?",
-"a5": "Det er meningen. Du skal bruge nogle sekunder på at stoppe mikroovnen, og posen steger lidt videre. PopNanny beder dig først gøre dig klar, og så kommer alarmen lidt tidligt. Den lærer, hvor hurtigt du plejer at stoppe, og tager højde for det."
+"a5": "Det er meningen. Du skal bruge nogle sekunder på at stoppe mikroovnen, og posen steger lidt videre. PopNanny beder dig først gøre dig klar, og så kommer alarmen lidt tidligt. Den lærer, hvor hurtigt du plejer at stoppe, og tager højde for det.",
+"docDesc": "Læg mobilen ved mikrobølgeovnen. PopNanny hører, når poppingen aftager, og advarer, før popcornene brænder på. Gratis, direkte i browseren og uden konto.",
+"abDesc": "PopNanny laves af Vegard i Norge. Lyden fra mikrofonen bliver på mobilen og optages aldrig. Ingen konto, ingen cookies og ingen reklamesporing."
 },
 "de": {
 "sub": "Leg dein Handy 30–50 cm vor die Mikrowellentür. Tippe zuerst auf Start, dann schalte die Mikrowelle ein.",
@@ -745,7 +753,7 @@ const L = {
 "learnN": "Gelernt aus ",
 "learnN1": " Tüte",
 "learnN2": " Tüten",
-"docTitle": "PopNanny – der Popcorn-Wächter, der zuhört | Nie wieder angebranntes Popcorn",
+"docTitle": "Popcorn in der Mikrowelle ohne Anbrennen | PopNanny",
 "fbTest": "Nur ein Test – nicht mitzählen",
 "fbTestMsg": "Alles klar – diese Tüte zählt nicht.",
 "rTest": "Test",
@@ -789,7 +797,9 @@ const L = {
 "getReady": "Mach dich bereit – Hand an die Stopptaste!",
 "openBag": "Öffne dann vorsichtig die Tüte (heißer Dampf!). Geschlossen gart sie weiter.",
 "q5": "Warum kommt der Alarm, obwohl es noch poppt?",
-"a5": "Das ist Absicht. Du brauchst ein paar Sekunden, um die Mikrowelle zu stoppen, und die Tüte gart noch etwas nach. PopNanny sagt dir zuerst, dass du dich bereit machen sollst, und schlägt dann etwas früher Alarm. Es lernt, wie schnell du normalerweise stoppst, und berücksichtigt das."
+"a5": "Das ist Absicht. Du brauchst ein paar Sekunden, um die Mikrowelle zu stoppen, und die Tüte gart noch etwas nach. PopNanny sagt dir zuerst, dass du dich bereit machen sollst, und schlägt dann etwas früher Alarm. Es lernt, wie schnell du normalerweise stoppst, und berücksichtigt das.",
+"docDesc": "Leg dein Handy neben die Mikrowelle. PopNanny hört, wann das Poppen nachlässt, und warnt dich, bevor das Popcorn anbrennt. Kostenlos, im Browser, ohne Konto.",
+"abDesc": "PopNanny wird von Vegard in Norwegen gemacht. Der Ton bleibt auf deinem Handy und wird nie aufgenommen. Kein Konto, keine Cookies, kein Werbe-Tracking."
 },
 "fr": {
 "sub": "Pose ton téléphone à 30–50 cm de la porte du micro-ondes. Appuie d’abord sur Démarrer, puis lance le micro-ondes.",
@@ -903,7 +913,7 @@ const L = {
 "learnN": "Appris de ",
 "learnN1": " sachet",
 "learnN2": " sachets",
-"docTitle": "PopNanny – le gardien du pop-corn qui écoute | Fini le pop-corn brûlé",
+"docTitle": "Pop-corn au micro-ondes sans le brûler | PopNanny",
 "fbTest": "Juste un test – ne pas compter",
 "fbTestMsg": "Compris – ce sachet ne compte pas.",
 "rTest": "Test",
@@ -947,7 +957,9 @@ const L = {
 "getReady": "Prépare-toi – la main sur le bouton stop !",
 "openBag": "Ouvre ensuite le sachet avec précaution (vapeur chaude !). Fermé, il continue de cuire.",
 "q5": "Pourquoi l’alarme sonne-t-elle alors que ça éclate encore ?",
-"a5": "C’est voulu. Il te faut quelques secondes pour arrêter le micro-ondes, et le sachet continue de cuire un peu. PopNanny te dit d’abord de te préparer, puis sonne un peu en avance. Il apprend à quelle vitesse tu arrêtes d’habitude et en tient compte."
+"a5": "C’est voulu. Il te faut quelques secondes pour arrêter le micro-ondes, et le sachet continue de cuire un peu. PopNanny te dit d’abord de te préparer, puis sonne un peu en avance. Il apprend à quelle vitesse tu arrêtes d’habitude et en tient compte.",
+"docDesc": "Pose ton téléphone près du micro-ondes. PopNanny écoute le pop-corn éclater et te prévient avant qu’il brûle. Gratuit, dans le navigateur, sans compte.",
+"abDesc": "PopNanny est créé par Vegard, en Norvège. Le son du micro reste sur ton téléphone et n’est jamais enregistré. Sans compte, sans cookies, sans pistage publicitaire."
 },
 "es": {
 "sub": "Pon el móvil a 30–50 cm de la puerta del microondas. Pulsa Empezar primero y luego enciende el microondas.",
@@ -1061,7 +1073,7 @@ const L = {
 "learnN": "Aprendido de ",
 "learnN1": " bolsa",
 "learnN2": " bolsas",
-"docTitle": "PopNanny – el vigilante de palomitas que escucha | Nunca más palomitas quemadas",
+"docTitle": "Palomitas de microondas sin que se quemen | PopNanny",
 "fbTest": "Solo era una prueba – no contar",
 "fbTestMsg": "Entendido – esta bolsa no cuenta.",
 "rTest": "Prueba",
@@ -1105,7 +1117,9 @@ const L = {
 "getReady": "Prepárate: ¡la mano en el botón de parar!",
 "openBag": "Luego abre la bolsa con cuidado (¡vapor caliente!). Cerrada sigue cocinándose.",
 "q5": "¿Por qué suena la alarma si todavía explotan?",
-"a5": "Es a propósito. Necesitas unos segundos para parar el microondas y la bolsa sigue cocinándose un poco. PopNanny primero te avisa de que te prepares y luego suena un poco antes. Aprende lo rápido que sueles pararlo y lo tiene en cuenta."
+"a5": "Es a propósito. Necesitas unos segundos para parar el microondas y la bolsa sigue cocinándose un poco. PopNanny primero te avisa de que te prepares y luego suena un poco antes. Aprende lo rápido que sueles pararlo y lo tiene en cuenta.",
+"docDesc": "Pon el móvil junto al microondas. PopNanny escucha cómo estallan las palomitas y te avisa antes de que se quemen. Gratis, en el navegador y sin registro.",
+"abDesc": "PopNanny lo hace Vegard en Noruega. El sonido del micrófono se queda en tu móvil y nunca se graba. Sin cuenta, sin cookies y sin rastreo publicitario."
 },
 "pt": {
 "sub": "Coloque o celular a 30–50 cm da porta do micro-ondas. Toque em Começar primeiro e depois ligue o micro-ondas.",
@@ -1219,7 +1233,7 @@ const L = {
 "learnN": "Aprendeu com ",
 "learnN1": " saquinho",
 "learnN2": " saquinhos",
-"docTitle": "PopNanny – o vigia de pipoca que escuta | Nunca mais pipoca queimada",
+"docTitle": "Pipoca de micro-ondas sem queimar | PopNanny",
 "fbTest": "Só um teste – não contar",
 "fbTestMsg": "Beleza – este saquinho não conta.",
 "rTest": "Teste",
@@ -1263,8 +1277,11 @@ const L = {
 "getReady": "Prepare-se: mão no botão de parar!",
 "openBag": "Depois abra o saquinho com cuidado (vapor quente!). Fechado, ele continua cozinhando.",
 "q5": "Por que o alarme toca se ainda está estourando?",
-"a5": "É de propósito. Você precisa de alguns segundos para desligar o micro-ondas, e o saquinho continua cozinhando um pouco. O PopNanny primeiro avisa para você se preparar e depois toca um pouco antes. Ele aprende em quanto tempo você costuma desligar e leva isso em conta."
+"a5": "É de propósito. Você precisa de alguns segundos para desligar o micro-ondas, e o saquinho continua cozinhando um pouco. O PopNanny primeiro avisa para você se preparar e depois toca um pouco antes. Ele aprende em quanto tempo você costuma desligar e leva isso em conta.",
+"docDesc": "Deixe o celular perto do micro-ondas. O PopNanny escuta os estouros e avisa antes de a pipoca queimar. Grátis, direto no navegador e sem cadastro.",
+"abDesc": "O PopNanny é feito por Vegard, na Noruega. O som do microfone fica no seu celular e nunca é gravado. Sem conta, sem cookies e sem rastreamento de anúncios."
 }
 };
 const LANG_NAMES = {"en": "English", "nb": "Norsk", "sv": "Svenska", "da": "Dansk", "de": "Deutsch", "fr": "Français", "es": "Español", "pt": "Português (BR)"};
+const LANG_PATHS = {"en": "/", "nb": "/no/", "sv": "/sv/", "da": "/da/", "de": "/de/", "fr": "/fr/", "es": "/es/", "pt": "/pt/"};
 const BRANDS = {"en": ["Orville Redenbacher's", "Pop Secret", "Act II", "Jolly Time", "Butterkist", "Popz"], "nb": ["Maarud Micropop", "Rema 1000", "Coop", "Estrella", "Popz"], "sv": ["OLW Micropop", "ICA", "Coop", "Estrella", "Popz", "Yum Kah"], "da": ["OLW", "Coop", "Popz"], "de": ["Seeberger", "Chio", "Heimatgut", "REWE Beste Wahl", "Kelly"], "fr": ["Vico", "Menguy’s", "Auchan"], "es": ["Popitas", "Act II"], "pt": ["Yoki"]};

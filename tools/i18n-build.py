@@ -81,6 +81,8 @@ X={'en': {'micPromise': '🔒 The sound stays on your phone – nothing is recor
 for k,v in X.items(): L[k].update(v)
 # v19: «Send resultatet» og gjeldende personverntekster (overstyrer de eldre over)
 for k,v in json.load(open('tools/i18n-resultat.json')).items(): L[k].update(v)
+# Titler og beskrivelser for søk og deling (v23)
+for k,v in json.load(open('tools/i18n-sok.json')).items(): L[k].update(v)
 keys=set(en)
 for k,v in L.items():
     miss=keys-set(v); extra=set(v)-keys
@@ -97,6 +99,9 @@ BRANDS={'en':["Orville Redenbacher's",'Pop Secret','Act II','Jolly Time','Butter
 js="'use strict';\n// Tekster per språk. Nøklene må være like i alle språk (sjekk: python3 i18n-sjekk). Modusnavn er tilpasset lokalt, ikke direkte oversatt.\n"
 js+="const L = "+json.dumps(L,ensure_ascii=False,indent=0)+";\n"
 js+="const LANG_NAMES = "+json.dumps(NAMES,ensure_ascii=False)+";\n"
+# Egen adresse per språk, så søkemotorer finner alle. Sidene lages av tools/lang-build.py
+PATHS={'en':'/','nb':'/no/','sv':'/sv/','da':'/da/','de':'/de/','fr':'/fr/','es':'/es/','pt':'/pt/'}
+js+="const LANG_PATHS = "+json.dumps(PATHS)+";\n"
 js+="const BRANDS = "+json.dumps(BRANDS,ensure_ascii=False)+";\n"
 open('i18n.js','w').write(js)
 print('ok', {k:len(v) for k,v in L.items()})
