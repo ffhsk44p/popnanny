@@ -116,7 +116,8 @@ details summary{cursor:pointer;font-weight:800}
 .share pre{font:.78rem/1.45 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;max-height:220px;overflow:auto;background:#fff;border:2px solid var(--ink);border-radius:10px;padding:8px;margin:8px 0 0}
 .sharebtn{display:block;width:100%;margin-top:12px;background:var(--butter);border:3px solid var(--ink);border-radius:14px;padding:11px;font-weight:800;box-shadow:0 4px 0 var(--ink)}
 .sharebtn:disabled{opacity:.6;cursor:default}
-.share [hidden]{display:none}
+.share [hidden],#shLink[hidden]{display:none}
+.shsum{margin:10px 0 0;padding:9px 12px;background:#fff;border:2px solid var(--ink);border-radius:10px;font-weight:800;overflow-wrap:anywhere}
 .sponsor{display:none;margin-top:14px;text-align:center;font-size:.85rem;font-weight:700;color:var(--dim)}
 .sponsor img{display:block;max-width:180px;max-height:60px;margin:6px auto 0}
 .about{margin:26px 4px 0}
@@ -187,18 +188,23 @@ footer p{margin:.3em 0}
     <button class="linkbtn" data-fb="test" data-i="fbTest">Just a test – don’t count it</button>
     <p class="hint" id="fbmsg" data-i="fbHint">Your answer adjusts the threshold a little for next time.</p>
     <div id="share" class="share" hidden>
-      <h3 data-i="shH">Help PopNanny get better</h3>
-      <p class="hint" data-i="shP">Want to send this result to us? It helps tune the alarm for more microwaves. All fields are optional, and sound is never sent.</p>
+      <h3 data-i="shH">Share it with other poppers?</h3>
+      <p class="hint" data-i="shP">The result goes to PopNanny and helps the alarm get it right in other kitchens too. No name, no sound.</p>
+      <p class="shsum" id="shSum"></p>
+      <details id="shMore"><summary data-i="shAdd">Add your microwave and popcorn (optional)</summary>
       <div class="grid2">
         <div><label for="shPhone" data-i="shPhone">Phone model</label><input id="shPhone" maxlength="40" autocomplete="off"></div>
         <div><label for="shBrand" data-i="sBrand">Popcorn brand</label><input id="shBrand" list="brands" maxlength="40" autocomplete="off"></div>
         <div><label for="shOven" data-i="sOven">Microwave brand</label><input id="shOven" list="ovens" maxlength="40" autocomplete="off"></div>
         <div><label for="shWatt" data-i="sWatt">Power</label><select id="shWatt"><option value="" data-i="unknown">Don’t know</option><option>600</option><option>700</option><option>800</option><option>900</option><option>1000</option><option value="1100+">1100+</option></select></div>
       </div>
+      </details>
       <details><summary data-i="shShow">See exactly what is sent</summary><pre id="shData" tabindex="0"></pre><p class="hint" data-i="shNote">Browser type and country are also registered, as for an ordinary visit. We can’t see who you are, so a sent result can’t be found and deleted later.</p></details>
       <button id="shBtn" class="sharebtn" data-i="shBtn">Send result</button>
+      <button id="shNo" class="linkbtn" data-i="shNo">Not now</button>
       <a id="shMail" class="linkbtn" data-i="shMail" hidden>Send by email instead</a>
     </div>
+    <button id="shLink" class="linkbtn" data-i="shLink" hidden>Share this bag</button>
     <p class="hint center" id="shMsg" role="status"></p>
     <button class="primary" id="again" data-i="again" style="margin-top:14px">🍿 New bag</button>
     <div class="sponsor" id="sponsor"><span data-i="sponsorBy">Tonight’s popcorn is brought to you by</span><a id="sponsorlink" rel="sponsored noopener" target="_blank"><img id="sponsorimg" alt=""></a></div>
@@ -278,7 +284,7 @@ footer p{margin:.3em 0}
 </div>
 
 <script defer src="https://stats.popnanny.com/script.js" data-website-id="e1426851-c8f2-448f-9bd7-b52b4920187d" data-domains="popnanny.com,www.popnanny.com" data-do-not-track="true"></script>
-<script src="i18n.js?v=19" defer></script>
-<script src="app.js?v=19" defer></script>
+<script src="i18n.js?v=20" defer></script>
+<script src="app.js?v=20" defer></script>
 </body>
 </html>

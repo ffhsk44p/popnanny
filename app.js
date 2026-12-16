@@ -300,7 +300,7 @@ document.querySelectorAll('[data-fb]').forEach(b => b.onclick = () => {
   lastFb = {d, counted: learn}; document.querySelectorAll('[data-fb]').forEach(x => x.classList.toggle('on', x === b));
   thr.value = modeThr(mode); showThr();
   const runs = store.get('runs', []); if (runs.length) { runs[runs.length - 1].fb = fb; store.set('runs', runs); drawHist(); }
-  $('fbmsg').textContent = (fb === 'test' ? T.fbTestMsg : !lastAlarmed ? T.fbNoLearn : fb === 'ok' ? T.fbKeep : T.fbAdj + thr.value + ' %.') + ' ' + T.learnN + offsets._n + (offsets._n === 1 ? T.learnN1 : T.learnN2) + '.';
+  $('fbmsg').textContent = (fb === 'test' ? T.fbTestMsg : !lastAlarmed ? T.fbNoLearn : fb === 'ok' ? T.fbKeep : T.fbAdj + thr.value + ' %.') + ' ' + T.learnN + (offsets._n || 0) + (offsets._n === 1 ? T.learnN1 : T.learnN2) + '.';
   if (fb === 'ok') burst(30);
   showShare(fb);
 });
@@ -313,7 +313,7 @@ let phoneGuess = /iPhone/.test(navigator.userAgent) ? 'iPhone' : /iPad/.test(nav
 navigator.userAgentData?.getHighEntropyValues?.(['model']).then(v => { if (v.model) phoneGuess = v.model; }).catch(() => {});
 function shareData(){
   const r = shareRun, d = {
-    app: 19, result: {ok:'perfect', burnt:'burnt', raw:'unpopped'}[r.fb], stopped_by: r.al !== null ? 'alarm' : 'user',
+    app: 20, result: {ok:'perfect', burnt:'burnt', raw:'unpopped'}[r.fb], stopped_by: r.al !== null ? 'alarm' : 'user',
     mode: r.mode, threshold: r.thr, pops: r.pops, popping_started_s: r.st, alarm_s: r.al, stopped_s: r.end, sound_quality: r.lyd,
     phone: $('shPhone').value.trim(), popcorn: $('shBrand').value.trim(), microwave: $('shOven').value.trim(), watt: $('shWatt').value, bag: setup.bag, language: lang
   };
@@ -329,16 +329,26 @@ function shareData(){
   return d;
 }
 const shareText = () => Object.entries(shareData()).map(([k, v]) => k + ': ' + v).join('\n');
-function drawShare(){ $('shData').textContent = shareText(); $('shMail').href = 'mailto:hello@popnanny.com?subject=PopNanny%20result&body=' + encodeURIComponent(shareText()); }
+// Kort oppsummering som alltid er synlig, også når feltene er lukket: resultat, stopptid og det brukeren har oppgitt
+function shareSum(){
+  const r = shareRun, s = Math.round(r.end), w = $('shWatt').value;
+  return [{ok: T.rOk, burnt: T.rBurnt, raw: T.rRaw}[r.fb], Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'), $('shOven').value.trim(), w && w + ' W', $('shBrand').value.trim(), $('shPhone').value.trim()].filter(Boolean).join(' · ');
+}
+function drawShare(){ $('shSum').textContent = shareSum(); $('shData').textContent = shareText(); $('shMail').href = 'mailto:hello@popnanny.com?subject=PopNanny%20result&body=' + encodeURIComponent(shareText()); }
 function showShare(fb){
   const r = store.get('runs', []).slice(-1)[0];
-  if (fb === 'test' || !r || r.end === undefined || sentRuns.has(r.t)){ $('share').hidden = true; return; }
+  if (fb === 'test' || !r || r.end === undefined || sentRuns.has(r.t)){ $('share').hidden = $('shLink').hidden = true; return; }
   if (!shareRun || shareRun.t !== r.t){
     $('shPhone').value = store.get('phone', '') || phoneGuess; $('shBrand').value = setup.brand || ''; $('shOven').value = setup.oven || ''; $('shWatt').value = setup.watt || '';
-    $('shMail').hidden = true; $('shMsg').textContent = '';
+    $('shMail').hidden = true; $('shMsg').textContent = ''; $('shMore').open = false; shareOpen = store.get('shareNo', 0) < 2;
   }
-  shareRun = r; drawShare(); $('share').hidden = false;
+  shareRun = r; drawShare(); drawOpen();
 }
+// Ikke mas: «Ikke nå» to ganger på rad, så blir boksen bare en liten lenke til neste gang noen deler
+let shareOpen = true;
+function drawOpen(){ $('share').hidden = !shareOpen; $('shLink').hidden = shareOpen; }
+$('shNo').onclick = () => { store.set('shareNo', store.get('shareNo', 0) + 1); shareOpen = false; $('shMsg').textContent = ''; drawOpen(); $('shLink').focus({preventScroll: true}); };
+$('shLink').onclick = () => { shareOpen = true; drawOpen(); $('shBtn').focus({preventScroll: true}); };
 for (const id of ['shPhone', 'shBrand', 'shOven', 'shWatt']) $(id).addEventListener('input', drawShare);
 $('shBtn').onclick = async () => {
   const run = shareRun, btn = $('shBtn'), data = shareData(); if (!run || btn.disabled) return;
@@ -351,10 +361,10 @@ $('shBtn').onclick = async () => {
     ok = res.ok && !!(await res.json()).sessionId;                  // Umami svarer 200 uten sessionId når den forkaster kallet
   }catch(e){}
   clearTimeout(to); btn.disabled = false;
-  if (ok){ sentRuns.add(run.t); store.set('phone', data.phone || ''); }
+  if (ok){ sentRuns.add(run.t); store.set('phone', data.phone || ''); store.set('shareNo', 0); store.set('shared', store.get('shared', 0) + 1); }
   if (shareRun !== run && shareRun?.t !== run.t || running) return;   // ny pose i mellomtiden
   if (ok) $('share').hidden = true; else $('shMail').hidden = false;
-  $('shMsg').textContent = ok ? T.shOk : T.shErr;
+  $('shMsg').textContent = ok ? T.shOk + ' ' + T.shCount + store.get('shared', 1) + '.' : T.shErr;
 };
 
 // --- Grafikk: popcorn som spretter ut av måleren ved hvert popp ---
