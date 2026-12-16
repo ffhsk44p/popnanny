@@ -1,0 +1,10 @@
+{
+ "en": {"deafH": "Listen for yourself!", "deafWarn": "I can’t hear the pops well enough. Stop the microwave when there are about two seconds between pops."},
+ "nb": {"deafH": "Lytt selv!", "deafWarn": "Jeg hører ikke poppene godt nok. Stopp ovnen når det går omtrent to sekunder mellom hvert popp."},
+ "sv": {"deafH": "Lyssna själv!", "deafWarn": "Jag hör inte popparna tillräckligt bra. Stäng av mikron när det går ungefär två sekunder mellan varje pop."},
+ "da": {"deafH": "Lyt selv!", "deafWarn": "Jeg kan ikke høre poppene godt nok. Sluk mikroovnen, når der går omkring to sekunder mellem hvert pop."},
+ "de": {"deafH": "Hör selbst hin!", "deafWarn": "Ich höre die Pops nicht gut genug. Schalte die Mikrowelle aus, wenn etwa zwei Sekunden zwischen den Pops liegen."},
+ "fr": {"deafH": "Écoute toi-même !", "deafWarn": "Je n’entends pas assez bien les pops. Arrête le micro-ondes quand il y a environ deux secondes entre chaque pop."},
+ "es": {"deafH": "¡Escucha tú!", "deafWarn": "No oigo bien los pops. Apaga el microondas cuando pasen unos dos segundos entre cada pop."},
+ "pt": {"deafH": "Ouça você mesmo!", "deafWarn": "Não estou ouvindo os estouros bem o suficiente. Desligue o micro-ondas quando houver cerca de dois segundos entre um estouro e outro."}
+}

@@ -11,3 +11,17 @@ og hvor mange som hadde mye upoppet (< 85 %).
 - `node sim/reaksjon.js [antall poser]` viser hva brukerens reaksjonstid (3–12 s) betyr, med og uten forsprang.
 
 Dette er en modell, ikke ekte poser. Neste steg er å kalibrere mot logger fra ekte poser.
+
+## Lytteren (fra v24)
+
+`node sim/lyd.js [app.js]` kjører appens egen lytter på syntetisk lyd: popp fra skarpe til svært dempede, og prat, klirring og ovnsdur uten popp.
+Den viser hvor mange popp som høres, og hvor mange falske som telles på ett minutt.
+
+| | v23 | v24 |
+|---|---|---|
+| Skarpe og vanlige popp | 54–76 % | 84–86 % |
+| Dempede popp | 18–25 % | 70–80 % |
+| Svært dempede popp | 4–5 % | 62–67 % |
+| Falske popp av prat, per minutt | 33 | 7 |
+
+Bakgrunn: en ekte pose 16.12.2026 ga nesten ingen popp. v23 avviste popp som varte over 20 ms, og hvert avvist popp hevet terskelen.

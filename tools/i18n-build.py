@@ -83,6 +83,8 @@ for k,v in X.items(): L[k].update(v)
 for k,v in json.load(open('tools/i18n-resultat.json')).items(): L[k].update(v)
 # Titler og beskrivelser for søk og deling (v23)
 for k,v in json.load(open('tools/i18n-sok.json')).items(): L[k].update(v)
+# Varsel når appen ikke hører poppene (v24)
+for k,v in json.load(open('tools/i18n-demping.json')).items(): L[k].update(v)
 keys=set(en)
 for k,v in L.items():
     miss=keys-set(v); extra=set(v)-keys

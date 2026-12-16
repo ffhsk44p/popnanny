@@ -93,31 +93,36 @@ setMode(mode);
 // --- Lyd: AudioWorklet som finner korte lydtopper (popp) ---
 const workletSrc = `
 class PopDetector extends AudioWorkletProcessor {
-  constructor(){ super(); this.floor = 0.002; this.last = -1; this.kMan = 6; this.auto = true; this.amb = 3; this.win = 0; this.winN = 0; this.winPop = false; this.n = 0; this.peakAcc = 0; this.prev = 0; this.cand = null;
-    this.port.onmessage = e => { if (e.data.k) this.kMan = e.data.k; if (e.data.auto !== undefined) this.auto = e.data.auto; }; }
+  constructor(){ super(); this.floor = 0.002; this.last = -1; this.kMan = 6; this.auto = true; this.gain = 1.7; this.amb = 4; this.tops = []; this.win = 0; this.winN = 0; this.n = 0; this.peakAcc = 0; this.r = [0, 0, 0, 0, 0]; this.cand = null; this.hold = 0; this.hushed = 0;
+    this.port.onmessage = e => { if (e.data.k) this.kMan = e.data.k; if (e.data.auto !== undefined) this.auto = e.data.auto; if (e.data.eager) this.gain = 1.4; }; }
   process(inputs){
     const ch = inputs[0] && inputs[0][0]; if (!ch) return true;
     let peak = 0, sum = 0;
     for (let i = 0; i < ch.length; i++){ const a = Math.abs(ch[i]); if (a > peak) peak = a; sum += a; }
     const mean = sum / ch.length, t = currentTime;
-    this.floor = this.floor * 0.995 + mean * 0.005;              // støygulv (ovnsduren)
-    const ratio = peak / Math.max(this.floor, 1e-5);
-    // Automatisk: lær hvor høye de vanlige "ikke-popp"-toppene er, og sett terskelen godt over dem
-    const k = this.auto ? Math.min(20, Math.max(3, this.amb * 1.8)) : this.kMan;
-    // Et ekte popp er et kort klikk: stille rett før, høyt, og ferdig etter noen få ms.
-    // Prat, klirring og dørsmell varer lenger -> avvises (og teller som vanlig bakgrunn).
+    this.floor += (Math.min(mean, this.floor * 3) - this.floor) * 0.005;   // støygulv (ovnsduren); ett popp får ikke løfte det mye
+    const ratio = peak / Math.max(this.floor, 1e-5), r = this.r;
+    // Automatisk terskel: de roligste tidsvinduene de siste 5 s er bakgrunnen. Da gjør ikke poppingen selv appen tunghørt.
+    const k = this.auto ? Math.min(14, Math.max(3.5, this.amb * this.gain)) : this.kMan;
+    const quiet = Math.min(r[1], r[2], r[3], r[4]) < k * 0.6;              // stille for mindre enn 11 ms siden = brå start
+    r.unshift(ratio); r.pop();
+    const now3 = Math.max(r[0], r[1], r[2]);                              // høyeste siste 8 ms, så bølgedaler ikke teller som stille
+    // Et popp starter brått og dør ut fort, også når posen eller døra demper det. Prat og klirring holder seg oppe lenger.
     if (this.cand){
-      if (ratio > this.cand.k * 0.5) this.cand.loud += ch.length / sampleRate;
-      if (t - this.cand.t > 0.04){
-        if (this.cand.loud <= 0.02){ this.last = this.cand.t; this.winPop = true; this.port.postMessage({pop: this.cand.t, ratio: this.cand.ratio, k: this.cand.k}); }
-        this.cand = null;
-      }
-    } else if (ratio > k && peak > 0.008 && this.prev < k * 0.7 && t - this.last > 0.06){
-      this.cand = {t, ratio, k, loud: 0};
+      const c = this.cand;
+      if (ratio > c.ratio){ c.ratio = ratio; c.tp = t; }
+      if (now3 < Math.max(c.ratio * 0.4, c.k * 0.6)){ this.last = c.t; this.port.postMessage({pop: c.t, ratio: c.ratio, k: c.k}); this.cand = null; }
+      else if (t - c.tp > 0.045 || t - c.t > 0.07 || c.tp - c.t > 0.02){ this.hold = c.ratio; this.hushed = t; this.cand = null; }
+    } else if (this.hold && now3 > k * 0.6 && ratio < this.hold * 2) this.hushed = t;
+    else if (this.hold && t - this.hushed > 0.06) this.hold = 0;
+    else if ((!this.hold || ratio >= this.hold * 2) && ratio > k && peak > 0.004 && quiet && t - this.last > 0.05){
+      this.cand = {t, tp: t, ratio, k};
     }
-    this.prev = ratio;
     this.win = Math.max(this.win, ratio);
-    if (++this.winN >= 32){ if (!this.winPop) this.amb = this.amb * 0.92 + this.win * 0.08; this.win = 0; this.winN = 0; this.winPop = false; }
+    if (++this.winN >= 32){
+      this.tops.push(this.win); if (this.tops.length > 60) this.tops.shift(); this.win = 0; this.winN = 0;
+      const s = [...this.tops].sort((a, b) => a - b); this.amb = s[Math.floor(s.length * 0.3)];
+    }
     this.peakAcc = Math.max(this.peakAcc, peak);
     if (++this.n % 8 === 0){ this.port.postMessage({lvl: this.peakAcc, k}); this.peakAcc = 0; }
     return true;
@@ -215,7 +220,9 @@ function readyBeep(){                      // myk og mørk tone under høypassfi
 // --- Risikomodell ---
 const clamp = x => Math.max(0, Math.min(1, x));
 function startPopping(now, manual){ startedAt = now; manualStart = !!manual; peakRate = 0; tPeak = now; hist.length = 0; c0 = pops.filter(p => p < now - 8).length; $('popnow').style.display = 'none'; }
-$('popnow').onclick = () => { if (running && startedAt === null){ startPopping(ctx.currentTime, true); burst(10); } };
+$('popnow').onclick = () => { if (running && startedAt === null){ startPopping(ctx.currentTime, true); node.port.postMessage({eager: true}); burst(10); } };
+// Så mange popp må være hørt før vi sier noe om hvor mye som er poppet. Uten dette ble stillhet tolket som «99 % poppet».
+const ENOUGH = 15;
 const median = a => { if (!a.length) return 0; const b = [...a].sort((x, y) => x - y); return b[b.length >> 1]; };
 function tick(){
   if (paused) return;
@@ -248,6 +255,7 @@ function tick(){
       // v11: regn fram i tid. Det som gjenstår, krymper som e^(-t/tau), så risikoen om s sekunder kan anslås nå.
       const rest = clean * tau, riskIn = s => 100 * clamp((1 - rest * Math.exp(-s / tau) / (C + rest) - 0.80) / 0.20);
       risk = riskIn(lead); riskSoon = riskIn(lead + 10);
+      if (popsSince < ENOUGH){ popped = null; risk = riskSoon = 0; }
     }
   }
   const lastPop = pops.length ? pops[pops.length - 1] : null;
@@ -256,7 +264,7 @@ function tick(){
   const qual = !ratios.length ? null : q > 2.2 ? 'good' : q > 1.5 ? 'ok' : 'weak';
   // Tidssperre: en ekte pose popper i minst et minutt, så ingen alarm før poppingen har pågått en stund
   const minPop = manualStart ? 20 : 30;
-  const mayAlarm = startedAt !== null && popsSince >= 15 && now - startedAt >= minPop;
+  const mayAlarm = startedAt !== null && popsSince >= ENOUGH && now - startedAt >= minPop;
   if (mayAlarm && !alarmed && readyAt === null && (riskSoon >= thr.value || risk >= thr.value * 0.5)){ readyAt = now; if (risk < thr.value) readyBeep(); }
   if (!mayAlarm) risk = Math.min(risk, thr.value - 1);              // vis ikke «ferdig» før sperren er over
   fill = popped !== null ? popped : Math.min(0.5, pops.length / 60);
@@ -267,6 +275,10 @@ function tick(){
   $('qual').textContent = qual ? T['q' + qual[0].toUpperCase() + qual.slice(1)] : '–';
   $('qual').style.color = qual === 'weak' ? 'var(--bad)' : qual === 'ok' ? 'var(--warn)' : qual ? 'var(--ok)' : '';
   if (qual === 'weak' && el > 20) $('msg').textContent = T.qWeakMsg;
+  // Brukeren sier at det popper, men vi hører det ikke: si fra straks, og la brukeren ta over før det er for sent
+  const deaf = manualStart && started && popsSince < ENOUGH && now - startedAt;
+  if (deaf > 8) $('msg').textContent = T.qWeakMsg;
+  if (deaf > 40 && !warned && !alarmed){ warned = true; track('ingen_popping_hørt', {lyd: heard()}); alarm(0, T.deafWarn, T.deafH); }
   $('status').textContent = el < 1.5 ? T.learning : startedAt === null ? (pops.length ? T.starting : T.waiting) : risk >= thr.value ? T.done : readyAt !== null ? T.getReady : T.popping;
   $('status').classList.toggle('ready', readyAt !== null);
   if (mayAlarm && !alarmed && risk >= thr.value) alarm(risk);
@@ -285,7 +297,9 @@ function beep(){
   g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.35);
   o.connect(g).connect(ctx.destination); o.start(); o.stop(ctx.currentTime + 0.4);
 }
-function alarm(risk, text){
+function alarm(risk, text, head){
+  clearInterval(alarmLoop);
+  $('alarm').querySelector('h2').textContent = head || T.stop; $('ack').textContent = head ? 'OK' : T.ack;
   if (!text){ alarmAt = ctx.currentTime; alarmed = true; track('varsel_gitt', {lyd: heard()}); }
   $('alarmtxt').textContent = text || (Math.round(risk) + T.alarmTxt + pops.length + ' ' + T.pops);
   $('openbag').hidden = !!text; $('alarm').style.display = 'flex';
@@ -334,7 +348,7 @@ let phoneGuess = /iPhone/.test(navigator.userAgent) ? 'iPhone' : /iPad/.test(nav
 navigator.userAgentData?.getHighEntropyValues?.(['model']).then(v => { if (v.model) phoneGuess = v.model; }).catch(() => {});
 function shareData(){
   const r = shareRun, d = {
-    app: 22, result: {ok:'perfect', burnt:'burnt', raw:'unpopped'}[r.fb], stopped_by: r.al !== null ? 'alarm' : 'user',
+    app: 24, result: {ok:'perfect', burnt:'burnt', raw:'unpopped'}[r.fb], stopped_by: r.al !== null ? 'alarm' : 'user',
     mode: r.mode, threshold: r.thr, pops: r.pops, popping_started_s: r.st, alarm_s: r.al, alarm_lead_s: r.lead, stopped_s: r.end, sound_quality: r.lyd,
     phone: $('shPhone').value.trim(), popcorn: $('shBrand').value.trim(), microwave: $('shOven').value.trim(), watt: $('shWatt').value, bag: setup.bag, language: lang
   };
