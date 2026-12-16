@@ -43,7 +43,7 @@ sens.value = store.get('sens', 5); hook.value = store.get('hook', ''); autosens.
 const thrText = v => v < 40 ? T.careful : v < 65 ? T.normal : T.max;
 function showThr(){ $('thrv').textContent = thr.value + ' % (' + thrText(+thr.value) + ')'; }
 function setMode(m, keepThr){
-  mode = m; store.set('mode', m);
+  mode = m; store.set('mode', m); document.body.dataset.mode = m;
   document.querySelectorAll('[data-mode]').forEach(b => b.classList.toggle('on', b.dataset.mode === m));
   $('modehint').textContent = T['hint' + m[0].toUpperCase() + m.slice(1)] || '';
   if (!keepThr){ thr.value = modeThr(m); }
@@ -125,7 +125,7 @@ registerProcessor('pop-detector', PopDetector);`;
 let ctx, stream, node, wakeLock, timer, running = false;
 let paused = false, pausedAt = 0, hasRun = false;
 let lastFb = null, lastAlarmed = false, starting = false, warned = false;
-let pops = [], ratios = [], kNow = 6, t0 = 0, peakRate = 0, tPeak = 0, alarmed = false, alarmLoop, startedAt = null, manualStart = false, bg = 0, c0 = 0, alarmAt = null; const hist = [];
+let pops = [], ratios = [], kNow = 6, t0 = 0, peakRate = 0, tPeak = 0, alarmed = false, alarmLoop, startedAt = null, readyAt = null, lead = 0, manualStart = false, bg = 0, c0 = 0, alarmAt = null; const hist = [];
 
 const kFromSens = s => 12 - s; // følsomhet 1..10 -> terskelfaktor 11..2
 function sendSens(){ if (node) node.port.postMessage({k: kFromSens(+sens.value), auto: autosens.checked}); }
@@ -167,7 +167,7 @@ async function start2(){
     if (e.data.lvl !== undefined) $('lvl').style.width = Math.min(100, e.data.lvl * 250) + '%';
   };
   await keepAwake();
-  pops = []; ratios = []; fill = 0; drawPile(0, 0); setTally(null); t0 = ctx.currentTime; warned = false; peakRate = 0; tPeak = 0; alarmed = false; running = true; startedAt = null; bg = 0; c0 = 0; alarmAt = null; hist.length = 0; $('popnow').style.display = '';
+  pops = []; ratios = []; fill = 0; drawPile(0, 0); setTally(null); t0 = ctx.currentTime; warned = false; peakRate = 0; tPeak = 0; alarmed = false; running = true; startedAt = null; readyAt = null; lead = leadFor(+thr.value); bg = 0; c0 = 0; alarmAt = null; hist.length = 0; $('popnow').style.display = '';
   $('feedback').style.display = 'none'; document.body.classList.remove('idle');
   $('go').textContent = T.stopBtn; $('go').classList.add('stop');
   paused = false; hasRun = true; $('ctl').style.display = 'flex'; $('pause').textContent = T.pauseBtn;
@@ -178,21 +178,35 @@ async function start2(){
 function logRun(){
   if (!ctx || pops.length < 8) return;
   const runs = store.get('runs', []);
-  runs.push({end: Math.round((ctx.currentTime - t0) * 10) / 10, lyd: Math.round(median(ratios) * 100) / 100, t: Date.now(), mode, thr: +thr.value, pops: pops.length, secs: Math.round((pops[pops.length - 1] || t0) - t0), prof: profKey(), fb: null,
+  runs.push({end: Math.round((ctx.currentTime - t0) * 10) / 10, lyd: Math.round(median(ratios) * 100) / 100, t: Date.now(), mode, thr: +thr.value, pops: pops.length, secs: Math.round((pops[pops.length - 1] || t0) - t0), prof: profKey(), fb: null, lead: Math.round(lead * 10) / 10,
     st: startedAt === null ? null : Math.round((startedAt - t0) * 10) / 10, al: alarmAt === null ? null : Math.round((alarmAt - t0) * 10) / 10,
     tl: pops.map(p => Math.round((p - t0) * 10)).join(',')});   // tidslinje i tideler av sekunder – bare tidspunkter, aldri lyd
   store.set('runs', runs.slice(-30)); drawHist();
 }
 function stop(showFb){
   $('share').hidden = true; $('shMsg').textContent = '';
+  if (running && showFb && alarmed) learnReact(ctx.currentTime - alarmAt);
   if (running){ logRun(); if (!alarmed) track('lytting_avbrutt', {fase: startedAt === null ? 'før popping' : 'under popping', lyd: heard()}); }
   running = false; clearInterval(timer); stopAlarm();
   try{ node?.disconnect(); stream?.getTracks().forEach(t => t.stop()); ctx?.close(); }catch(e){}
   try{ wakeLock?.release(); }catch(e){} $('wake').textContent = '–';
   $('go').textContent = hasRun ? T.newBag : T.start; $('go').classList.remove('stop'); $('ctl').style.display = 'none'; $('popnow').style.display = 'none'; paused = false;
-  $('status').textContent = T.ready; $('lvl').style.width = '0';
+  $('status').classList.remove('ready'); $('status').textContent = T.ready; $('lvl').style.width = '0';
   lastFb = null; lastAlarmed = alarmed; $('fbmsg').textContent = ''; document.querySelectorAll('[data-fb]').forEach(x => x.classList.remove('on'));
   if (showFb && pops.length >= 8) $('feedback').style.display = 'block';
+}
+
+// --- Forsprang: alarmen går tidligere hos dem som bruker lang tid på å stoppe ovnen ---
+// Reaksjonstid = fra alarm til «Stoppet», median av de fem siste. 5 s til vi vet bedre. Modellen tåler 3 s fra før, og Safe har ekstra margin.
+const reactTime = () => { const a = store.get('react', []); return a.length ? median(a) : 5; };
+const leadFor = v => Math.max(0, Math.min(v < 40 ? 2 : 10, reactTime() - 3));
+function learnReact(s){ if (s >= 1 && s <= 30) store.set('react', [...store.get('react', []), Math.round(s * 10) / 10].slice(-5)); }
+function readyBeep(){                      // myk og mørk tone under høypassfilteret (1500 Hz), og ingen vibrasjon, så den ikke høres som popp
+  for (const at of [0, 0.22]){
+    const o = ctx.createOscillator(), g = ctx.createGain(), t = ctx.currentTime + at; o.type = 'sine'; o.frequency.value = 520;
+    g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(0.5, t + 0.03); g.gain.linearRampToValueAtTime(0.0001, t + 0.16);
+    o.connect(g).connect(ctx.destination); o.start(t); o.stop(t + 0.18);
+  }
 }
 
 // --- Risikomodell ---
@@ -205,7 +219,7 @@ function tick(){
   const now = ctx.currentTime, el = now - t0;
   const cnt = w => { let n = 0; for (let i = pops.length - 1; i >= 0 && now - pops[i] < w; i--) n++; return n; };
   const recent = cnt(2) / 2;                                        // vises i statistikken
-  // Modell v10 (simulert mot 300 poser × 6 lytteforhold × 3 moduser, se README):
+  // Modell v11 = v10 + forsprang (simulert mot 300 poser × 6 lytteforhold × 3 moduser, se README):
   // 1) Bakgrunn = roligste 4 s-vindu mens vi venter. 2) Start når det popper jevnt over bakgrunnen.
   // 3) Andel poppet = telt / (telt + rate · tau), der tau er hvor fort poppingen dabber av (glattet over 8 s).
   if (startedAt === null && el > 1.5){
@@ -213,7 +227,7 @@ function tick(){
     if (cnt(8) - bg * 8 >= 12 && cnt(4) / 4 - bg >= 1.5) startPopping(now);
   }
   const started = startedAt !== null;
-  let popped = null, risk = 0, popsSince = 0;
+  let popped = null, risk = 0, riskSoon = 0, popsSince = 0;
   if (started){
     const since = now - startedAt;
     const clean = Math.max(0, cnt(8) / 8 - bg);
@@ -228,7 +242,9 @@ function tick(){
       let tau = 15;
       if (now - tPeak >= 8 && clean < peakRate / 1.5 && clean > 0.05) tau = Math.max(6, Math.min(25, (now - tPeak) / Math.log(peakRate / clean)));
       popped = Math.min(0.99, C / (C + clean * tau));
-      risk = 100 * clamp((popped - 0.80) / 0.20);
+      // v11: regn fram i tid. Det som gjenstår, krymper som e^(-t/tau), så risikoen om s sekunder kan anslås nå.
+      const rest = clean * tau, riskIn = s => 100 * clamp((1 - rest * Math.exp(-s / tau) / (C + rest) - 0.80) / 0.20);
+      risk = riskIn(lead); riskSoon = riskIn(lead + 10);
     }
   }
   const lastPop = pops.length ? pops[pops.length - 1] : null;
@@ -238,6 +254,7 @@ function tick(){
   // Tidssperre: en ekte pose popper i minst et minutt, så ingen alarm før poppingen har pågått en stund
   const minPop = manualStart ? 20 : 30;
   const mayAlarm = startedAt !== null && popsSince >= 15 && now - startedAt >= minPop;
+  if (mayAlarm && !alarmed && readyAt === null && (riskSoon >= thr.value || risk >= thr.value * 0.5)){ readyAt = now; if (risk < thr.value) readyBeep(); }
   if (!mayAlarm) risk = Math.min(risk, thr.value - 1);              // vis ikke «ferdig» før sperren er over
   fill = popped !== null ? popped : Math.min(0.5, pops.length / 60);
   drawRisk(risk);
@@ -247,7 +264,8 @@ function tick(){
   $('qual').textContent = qual ? T['q' + qual[0].toUpperCase() + qual.slice(1)] : '–';
   $('qual').style.color = qual === 'weak' ? 'var(--bad)' : qual === 'ok' ? 'var(--warn)' : qual ? 'var(--ok)' : '';
   if (qual === 'weak' && el > 20) $('msg').textContent = T.qWeakMsg;
-  $('status').textContent = el < 1.5 ? T.learning : startedAt === null ? (pops.length ? T.starting : T.waiting) : risk < thr.value ? T.popping : T.done;
+  $('status').textContent = el < 1.5 ? T.learning : startedAt === null ? (pops.length ? T.starting : T.waiting) : risk >= thr.value ? T.done : readyAt !== null ? T.getReady : T.popping;
+  $('status').classList.toggle('ready', readyAt !== null);
   if (mayAlarm && !alarmed && risk >= thr.value) alarm(risk);
   // Sikkerhetsnett: hører vi ingen popping etter 4 min, eller har lyden stoppet (skjerm av / app i bakgrunnen), si fra tydelig
   if (!alarmed && !warned && startedAt === null && el > 240){ warned = true; track('ingen_popping_hørt', {lyd: heard()}); alarm(0, T.noPopWarn); }
@@ -267,7 +285,7 @@ function beep(){
 function alarm(risk, text){
   if (!text){ alarmAt = ctx.currentTime; alarmed = true; track('varsel_gitt', {lyd: heard()}); }
   $('alarmtxt').textContent = text || (Math.round(risk) + T.alarmTxt + pops.length + ' ' + T.pops);
-  $('alarm').style.display = 'flex';
+  $('openbag').hidden = !!text; $('alarm').style.display = 'flex';
   beep(); alarmLoop = setInterval(() => { beep(); navigator.vibrate?.(300); }, 600);
   navigator.vibrate?.([400, 150, 400]);
   const url = hook.value.trim();
@@ -282,7 +300,7 @@ $('pause').onclick = () => {
   if (!running) return;
   if (!paused){ paused = true; pausedAt = ctx.currentTime; $('pause').textContent = T.resumeBtn; $('status').textContent = T.paused; }
   else {                                   // flytt hele tidslinjen fram, så pausen ikke regnes som stillhet
-    const d = ctx.currentTime - pausedAt;
+    const d = ctx.currentTime - pausedAt; if (readyAt !== null) readyAt += d;
     pops = pops.map(p => p + d); t0 += d; tPeak += d; if (startedAt !== null) startedAt += d; paused = false; $('pause').textContent = T.pauseBtn;
   }
 };
@@ -313,8 +331,8 @@ let phoneGuess = /iPhone/.test(navigator.userAgent) ? 'iPhone' : /iPad/.test(nav
 navigator.userAgentData?.getHighEntropyValues?.(['model']).then(v => { if (v.model) phoneGuess = v.model; }).catch(() => {});
 function shareData(){
   const r = shareRun, d = {
-    app: 20, result: {ok:'perfect', burnt:'burnt', raw:'unpopped'}[r.fb], stopped_by: r.al !== null ? 'alarm' : 'user',
-    mode: r.mode, threshold: r.thr, pops: r.pops, popping_started_s: r.st, alarm_s: r.al, stopped_s: r.end, sound_quality: r.lyd,
+    app: 22, result: {ok:'perfect', burnt:'burnt', raw:'unpopped'}[r.fb], stopped_by: r.al !== null ? 'alarm' : 'user',
+    mode: r.mode, threshold: r.thr, pops: r.pops, popping_started_s: r.st, alarm_s: r.al, alarm_lead_s: r.lead, stopped_s: r.end, sound_quality: r.lyd,
     phone: $('shPhone').value.trim(), popcorn: $('shBrand').value.trim(), microwave: $('shOven').value.trim(), watt: $('shWatt').value, bag: setup.bag, language: lang
   };
   for (const k in d) if (d[k] === '' || d[k] === null || d[k] === undefined) delete d[k];
@@ -366,6 +384,26 @@ $('shBtn').onclick = async () => {
   if (ok) $('share').hidden = true; else $('shMail').hidden = false;
   $('shMsg').textContent = ok ? T.shOk + ' ' + T.shCount + store.get('shared', 1) + '.' : T.shErr;
 };
+
+// --- «Fra andre kjøkken»: samletall fra delte poser (tools/community). Uten tall vises bare «her kommer det», aldri oppdiktede tall. ---
+const mmss = s => Math.floor(s / 60) + ':' + String(Math.round(s % 60)).padStart(2, '0');
+async function drawCommunity(){
+  let c; try{ const r = await fetch('community/stats.json'); if (!r.ok) return; c = await r.json(); }catch(e){ return; }
+  if (!Number.isInteger(c?.total) || !Array.isArray(c.groups)) return;
+  const list = $('cmList'), ready = c.groups.some(g => g.lo && g.hi); list.textContent = '';
+  $('cmText').textContent = ready ? T.cmNow : T.cmSoon;
+  for (const g of c.groups){
+    const li = document.createElement('li'), w = document.createElement('span'); w.textContent = g.watt + ' W'; li.append(w);
+    if (g.lo && g.hi){ const t = document.createElement('span'); t.className = 'time'; t.textContent = g.lo === g.hi ? mmss(g.lo) : mmss(g.lo) + '–' + mmss(g.hi); li.append(t); }
+    else {
+      const b = document.createElement('span'), i = document.createElement('i'), n = document.createElement('span');
+      b.className = 'bar'; b.setAttribute('aria-hidden', 'true'); i.style.width = Math.min(100, 100 * g.n / c.goal) + '%'; b.append(i); n.textContent = g.n + ' / ' + c.goal; li.append(b, n);
+    }
+    list.append(li);
+  }
+  list.hidden = !c.groups.length; $('cmTot').hidden = false; $('cmTot').textContent = c.total ? T.cmTotal + c.total : T.cmFirst;
+}
+drawCommunity();
 
 // --- Grafikk: popcorn som spretter ut av måleren ved hvert popp ---
 const fx = $('fx'), g2 = fx.getContext('2d'); let parts = [], fxOn = false;

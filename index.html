@@ -66,6 +66,15 @@ button{font:inherit;border:0;cursor:pointer;color:var(--ink)}
 .stats div{flex:1 1 22%;text-align:center}
 .idle .stats,.idle .meter{display:none}
 .promise{text-align:center;font-size:.88rem;font-weight:800;color:var(--ink);margin:8px 0 0}
+.stay{margin:14px 0 0;padding:9px 12px;background:var(--paper);border:3px solid var(--red);border-radius:14px;font-weight:800;font-size:.95rem;line-height:1.35;text-align:center}
+.status.ready{background:var(--red);color:#fff;border-radius:14px;padding:8px 12px}
+.openbag{max-width:30ch;font-weight:700;margin:.2em 0 0}
+/* Begeret skifter utseende etter modus */
+body{--stripe:#E0352B}
+body[data-mode=safe]{--stripe:#2B7FB8}
+body[data-mode=dare]{--stripe:#F07A13}
+.acc{display:none}
+body[data-mode=safe] .acc.safe,body[data-mode=classic] .acc.classic,body[data-mode=dare] .acc.dare{display:block}
 .tagline{font-family:Bagel,Nunito,sans-serif;font-size:1.15rem;line-height:1.2;text-align:center;color:var(--ink);margin:10px 0 4px}
 .desk{display:none}
 @media (hover:hover) and (pointer:fine) and (min-width:900px){.desk{display:flex;flex-direction:column;align-items:center;gap:8px;position:fixed;right:28px;top:28px;width:190px;background:var(--paper);border:3px solid var(--ink);border-radius:16px;padding:14px;box-shadow:4px 4px 0 var(--ink);text-align:center;font-weight:700;font-size:.9rem}.desk img{width:140px;height:140px}}
@@ -109,6 +118,14 @@ details summary{cursor:pointer;font-weight:800}
 #hook{width:100%;padding:10px;border-radius:10px;border:2px solid var(--ink);background:#fff;color:var(--ink);font:inherit}
 .ghost{margin-top:10px;background:transparent;border:2px solid var(--ink);border-radius:12px;padding:8px 12px;font-weight:800}
 #feedback{display:none}
+#cmText{margin:0}
+.cm{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+.cm[hidden]{display:none}
+.cm li{display:grid;grid-template-columns:5.2em 1fr auto;gap:10px;align-items:center;font-weight:800;font-variant-numeric:tabular-nums}
+.cm .bar{height:12px;background:#fff;border:2px solid var(--ink);border-radius:8px;overflow:hidden}
+.cm .bar i{display:block;height:100%;background:var(--butter)}
+.cm .time{grid-column:2/4;font-family:Bagel,Nunito,sans-serif;font-weight:400;font-size:1.25rem}
+.cmtot{margin:12px 0 0;font-weight:800}
 .share{margin-top:16px;padding-top:14px;border-top:3px dashed var(--ink)}
 .share h3{font-family:Bagel,Nunito,sans-serif;font-weight:400;font-size:1.15rem;margin:0}
 .share .grid2>div{min-width:0;display:flex;flex-direction:column;justify-content:flex-end}
@@ -145,7 +162,7 @@ footer p{margin:.3em 0}
     <svg class="bucket" viewBox="0 0 300 300" aria-hidden="true">
         <defs>
           <clipPath id="cup"><path d="M58 120 H242 L222 292 H78 Z"/></clipPath>
-          <pattern id="stripes" width="46" height="300" patternUnits="userSpaceOnUse"><rect width="23" height="300" fill="#E0352B"/><rect x="23" width="23" height="300" fill="#FFFDF6"/></pattern>
+          <pattern id="stripes" width="46" height="300" patternUnits="userSpaceOnUse"><rect width="23" height="300" style="fill:var(--stripe)"/><rect x="23" width="23" height="300" fill="#FFFDF6"/></pattern>
         </defs>
         <g id="pile"></g>
         <path d="M58 120 H242 L222 292 H78 Z" fill="url(#stripes)" stroke="#1F2A55" stroke-width="5" stroke-linejoin="round"/>
@@ -155,6 +172,11 @@ footer p{margin:.3em 0}
           <circle cx="178" cy="160" r="13" fill="#FFFDF6" stroke="#1F2A55" stroke-width="4"/>
           <circle id="pl" cx="122" cy="162" r="5" fill="#1F2A55"/>
           <circle id="pr" cx="178" cy="162" r="5" fill="#1F2A55"/>
+          <g fill="none" stroke="#1F2A55" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+            <g class="acc safe"><circle cx="122" cy="160" r="20"/><circle cx="178" cy="160" r="20"/><path d="M142 158q8-6 16 0M102 157l-18-5M198 157l18-5"/><path d="M136 190q14 10 28 0"/></g>
+            <g class="acc classic"><path d="M132 186q18 16 36 0"/></g>
+            <g class="acc dare"><path d="M100 136l34 12M200 136l-34 12" stroke-width="7"/><path d="M130 188q20 12 40-6"/></g>
+          </g>
         </g>
       </svg>
     <div class="tally" id="tally" aria-live="off"><b id="tP">0</b><span id="tL" data-i="tallyPops">pops</span><small id="tN"></small></div>
@@ -164,6 +186,7 @@ footer p{margin:.3em 0}
   <p class="thr-note"><span data-i="alarmAt">Alarm at</span> <b id="thrv"></b></p>
 
   <button class="primary" id="go">Start listening</button>
+  <p class="stay" data-i="stay">⚠️ Stay right by the microwave, ready to stop it fast. A few seconds can burn the bag.</p>
   <p class="promise" data-i="micPromise">🔒 The sound stays on your phone – nothing is recorded.</p>
   <button class="popnow" id="popnow" data-i="popNow" style="display:none">🍿 It’s popping now!</button>
   <div class="row" id="ctl" style="display:none;margin-top:12px"><button id="pause" data-i="pauseBtn">⏸ Pause</button><button id="cancel" data-i="cancelBtn">⏹ Cancel</button></div>
@@ -199,7 +222,7 @@ footer p{margin:.3em 0}
         <div><label for="shWatt" data-i="sWatt">Power</label><select id="shWatt"><option value="" data-i="unknown">Don’t know</option><option>600</option><option>700</option><option>800</option><option>900</option><option>1000</option><option value="1100+">1100+</option></select></div>
       </div>
       </details>
-      <details><summary data-i="shShow">See exactly what is sent</summary><pre id="shData" tabindex="0"></pre><p class="hint" data-i="shNote">Browser type and country are also registered, as for an ordinary visit. We can’t see who you are, so a sent result can’t be found and deleted later.</p></details>
+      <details><summary data-i="shShow">See exactly what is sent</summary><pre id="shData" tabindex="0"></pre><p class="hint" data-i="shNote">Browser type and country are also registered, as for an ordinary visit. We can’t see who you are, so a sent result can’t be found and deleted later. Others only ever see totals and typical times, never single bags.</p></details>
       <button id="shBtn" class="sharebtn" data-i="shBtn">Send result</button>
       <button id="shNo" class="linkbtn" data-i="shNo">Not now</button>
       <a id="shMail" class="linkbtn" data-i="shMail" hidden>Send by email instead</a>
@@ -236,6 +259,14 @@ footer p{margin:.3em 0}
     </details>
   </section>
 
+  <section class="panel" id="community">
+    <h2 data-i="cmH">From other kitchens</h2>
+    <p id="cmText" data-i="cmSoon">Coming here: how long popcorn really takes at different wattages, from bags shared by people like you.</p>
+    <ul class="cm" id="cmList" hidden></ul>
+    <p class="cmtot" id="cmTot" hidden></p>
+    <p class="hint" data-i="cmNote">We show the time for a wattage once 20 perfect bags have been shared. It’s a guide only, so always stay by the microwave.</p>
+  </section>
+
   <section class="about">
     <h2 data-i="aboutH">How PopNanny works</h2>
     <p data-i="about1">Microwave popcorn is done when the popping slows down to about two seconds between pops. PopNanny uses your phone's microphone to count the pops, tracks how fast they come, and shows a burn risk that rises as the popping fades. You choose how much risk to take: stop early and never burn a bag, or wait longer for fewer unpopped kernels.</p>
@@ -248,6 +279,8 @@ footer p{margin:.3em 0}
     <p data-i="a3">30–50 cm from the microwave door, with the screen on. Start PopNanny first, then the microwave.</p>
     <h3 data-i="q4">Does it get better over time?</h3>
     <p data-i="a4">Yes. Tell PopNanny how each bag turned out. It adjusts the alarm for your microwave and popcorn, in every mode, and remembers it in this browser.</p>
+    <h3 data-i="q5">Why does the alarm come while it’s still popping?</h3>
+    <p data-i="a5">On purpose. You need a few seconds to stop the microwave, and the bag keeps cooking a little. PopNanny first tells you to get ready, then sounds the alarm early. It learns how quickly you usually stop, and adjusts for that.</p>
   </section>
 
   <section class="panel">
@@ -280,11 +313,12 @@ footer p{margin:.3em 0}
   <div style="font-size:4.5rem">🍿</div>
   <h2 data-i="stop">Stop the microwave!</h2>
   <p id="alarmtxt"></p>
+  <p class="openbag" id="openbag" data-i="openBag">Then open the bag carefully (hot steam!). It keeps cooking while it’s closed.</p>
   <button id="ack" data-i="ack">Stopped</button>
 </div>
 
 <script defer src="https://stats.popnanny.com/script.js" data-website-id="e1426851-c8f2-448f-9bd7-b52b4920187d" data-domains="popnanny.com,www.popnanny.com" data-do-not-track="true"></script>
-<script src="i18n.js?v=20" defer></script>
-<script src="app.js?v=20" defer></script>
+<script src="i18n.js?v=22" defer></script>
+<script src="app.js?v=22" defer></script>
 </body>
 </html>
